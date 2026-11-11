@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
     <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -80,60 +81,50 @@
             </div>
         </header>
 
-        <section class="gretel-brief-column">
-            <div class="brief-meta-list">
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.client">CLIENTE</span><p>VIENTOS DE RUTA (VDR)</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.year">AÑO</span><p>2022</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.services">SERVICIOS</span><p data-i18n="p.vdr.svc">BRANDING / WEB DEV</p></div>
+        <!-- 01 · ENFOQUE + FICHA -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <p class="pg-body" data-i18n="p.vdr.desc1">Vientos de Ruta es una comunidad que busca compartir viajes y experiencias de cada rincón de Argentina. Diseñamos una marca que respira aventura y una plataforma web que sistematiza esta narrativa visual.</p>
             </div>
-            <div class="brief-description scroll-reveal">
-                <h2 class="mono-label" data-i18n="proj.lbl.approach">NUESTRO ENFOQUE</h2>
-                <p class="lectura-proyect" data-i18n="p.vdr.desc1">Vientos de Ruta es una comunidad que busca compartir viajes y experiencias de cada rincón de Argentina. Diseñamos una marca que respira aventura y una plataforma web que sistematiza esta narrativa visual.</p>
-            </div>
-        </section>
-
-        <section class="modular-grid-gallery">
-            <div class="gallery-row full">
-                <figure class="reveal-frame fit-contain"><img loading="lazy" decoding="async" src="/img/cover-vdr.jpg" alt="VDR Branding"></figure>
-            </div>
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-VD1.jpg" alt="VDR Visual 1"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-VD12.jpg" alt="VDR Visual 2"></figure>
-            </div>
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-VD13.jpg" alt="VDR Visual 3"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-VD14.jpg" alt="VDR Visual 4"></figure>
+            <div class="pg-meta scroll-reveal">
+                <div><span class="m-k" data-i18n="proj.lbl.client">CLIENTE</span><span class="m-v">Vientos de Ruta (VDR)</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2022</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.vdr.svc">BRANDING / WEB DEV</span></div>
             </div>
         </section>
 
-        <section class="gretel-brief-column scroll-reveal" style="padding-top: 0; padding-bottom: 60px;">
-            <div class="brief-description">
-                <h2 class="mono-label" data-i18n="proj.lbl.devdigital">DESARROLLO DIGITAL</h2>
-                <p class="lectura-proyect" data-i18n="p.vdr.desc2">Creamos una experiencia web optimizada para la visualización de contenido fotográfico, permitiendo a la comunidad explorar destinos mediante una interfaz intuitiva y dinámica.</p>
+        <!-- 02 · MARCA -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/cover-vdr.jpg" alt="VDR Branding"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD1.jpg" alt="VDR Visual 1"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD12.jpg" alt="VDR Visual 2"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD13.jpg" alt="VDR Visual 3"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD14.jpg" alt="VDR Visual 4"></figure>
+        </section>
+
+        <!-- 03 · DESARROLLO DIGITAL -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <h2 class="pg-h" data-i18n="proj.lbl.devdigital">Desarrollo digital</h2>
+                <p class="pg-body" data-i18n="p.vdr.desc2">Creamos una experiencia web optimizada para la visualización de contenido fotográfico, permitiendo a la comunidad explorar destinos mediante una interfaz intuitiva y dinámica.</p>
             </div>
         </section>
 
-        <section class="modular-grid-gallery" style="padding-bottom: 100px;">
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/vdr-1.png" alt="VDR Web 1"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/vdr-2.png" alt="VDR Web 2"></figure>
-            </div>
-
-            <div class="gallery-row full video-final-row">
-                <div class="scroll-reveal"> 
-                    <div class="video-container-fix">
-                        <video autoplay muted loop playsinline preload="metadata" class="video-native">
-                            <source src="/video/vientos-de-ruta.mp4" type="video/mp4">
-                            Tu navegador no admite video nativo.
-                        </video>
-                        <div class="video-click-blocker"></div>
-                    </div>
-                </div>
-            </div>
+        <section class="pg">
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/vdr-1.png" alt="VDR Web 1"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/vdr-2.png" alt="VDR Web 2"></figure>
         </section>
 
-        <section class="gretel-break">
-            <h3 class="break-text" data-i18n="p.vdr.quote">"Viajar es capturar la esencia de lo que nos rodea."</h3>
+        <!-- Banda de video full-bleed -->
+        <figure class="pg-band scroll-reveal">
+            <video autoplay muted loop playsinline preload="metadata">
+                <source src="/video/vientos-de-ruta.mp4" type="video/mp4">
+            </video>
+        </figure>
+
+        <!-- Cita -->
+        <section class="pg-quote">
+            <blockquote class="scroll-reveal" data-i18n="p.vdr.quote">"Viajar es capturar la esencia de lo que nos rodea."</blockquote>
         </section>
     </main>
 

@@ -26,9 +26,14 @@
 }
 
 .faq-inner {
-    width: min(1180px, 90vw);
+    width: 100%;
+    max-width: var(--grid-max);
     margin: 0 auto;
+    padding-inline: var(--grid-margin);   /* alinea el borde izquierdo con el resto del sitio */
+    box-sizing: border-box;
 }
+/* El contenido mantiene un ancho legible, alineado a la izquierda dentro de la grilla */
+.faq-head, .faq-list { max-width: 1180px; }
 
 /* ── Encabezado ── */
 .faq-head {

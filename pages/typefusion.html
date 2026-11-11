@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
     <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -68,7 +69,7 @@
         </a>
     </div>
 
-    <main class="archive-main-content gretel-container">
+    <main class="archive-main-content gretel-container pg-case">
         <header class="gretel-hero">
             <div class="hero-visual">
                 <img loading="eager" fetchpriority="high" decoding="async" src="/img/cover-typefusion.jpg" alt="Typefusion Cover" class="bg-video">
@@ -80,42 +81,35 @@
             </div>
         </header>
 
-        <section class="gretel-brief-column">
-            <div class="brief-meta-list">
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.project">PROYECTO</span><p>TYPEFUSION® / LAB</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.year">AÑO</span><p>2022</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.services">SERVICIOS</span><p data-i18n="p.tf.svc">UX/UI / PRODUCT DESIGN</p></div>
+        <!-- 01 · ENFOQUE + FICHA -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <p class="pg-body" data-i18n="p.tf.desc">typefusion® simplifica la búsqueda y combinación de fuentes mediante una interfaz funcional que optimiza el flujo de trabajo creativo.</p>
             </div>
-            <div class="brief-description scroll-reveal">
-                <h2 class="mono-label" data-i18n="proj.lbl.approach">NUESTRO ENFOQUE</h2>
-                <p class="lectura-proyect" data-i18n="p.tf.desc">typefusion® simplifica la búsqueda y combinación de fuentes mediante una interfaz funcional que optimiza el flujo de trabajo creativo.</p>
-            </div>
-        </section>
-
-        <section class="modular-grid-gallery">
-            <div class="gallery-row full">
-                <figure class="reveal-frame fit-contain"><img loading="lazy" decoding="async" src="/img/w-TF1.jpg" alt="Typefusion UI"></figure>
-            </div>
-
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-TF12.jpg" alt="TF 12"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-TF13.jpg" alt="TF 13"></figure>
-            </div>
-
-            <div class="gallery-row full video-final-row">
-                <div class="scroll-reveal"> <div class="video-container-fix">
-                        <video autoplay muted loop playsinline preload="metadata" class="video-native">
-                            <source src="/video/video-type.mp4" type="video/mp4">
-                            Tu navegador no admite video nativo.
-                        </video>
-                        <div class="video-click-blocker"></div>
-                    </div>
-                </div>
+            <div class="pg-meta scroll-reveal">
+                <div><span class="m-k" data-i18n="proj.lbl.project">PROYECTO</span><span class="m-v">Typefusion® / Lab</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2022</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.tf.svc">UX/UI / PRODUCT DESIGN</span></div>
             </div>
         </section>
 
-        <section class="gretel-break">
-            <h3 class="break-text" data-i18n="p.tf.quote">"La tipografía es el cimiento de la comunicación visual."</h3>
+        <!-- 02 · PRODUCTO -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-TF1.jpg" alt="Typefusion UI"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-TF12.jpg" alt="TF 12"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-TF13.jpg" alt="TF 13"></figure>
+        </section>
+
+        <!-- Banda de video full-bleed -->
+        <figure class="pg-band scroll-reveal">
+            <video autoplay muted loop playsinline preload="metadata">
+                <source src="/video/video-type.mp4" type="video/mp4">
+            </video>
+        </figure>
+
+        <!-- Cita -->
+        <section class="pg-quote">
+            <blockquote class="scroll-reveal" data-i18n="p.tf.quote">"La tipografía es el cimiento de la comunicación visual."</blockquote>
         </section>
     </main>
 

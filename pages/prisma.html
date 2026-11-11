@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
     <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -67,7 +68,7 @@
         </a>
     </div>
 
-    <main class="gretel-container">
+    <main class="gretel-container pg-case">
         <header class="gretel-hero">
             <div class="hero-visual">
                 <img loading="eager" fetchpriority="high" decoding="async" src="/img/cover-prisma.jpg" alt="Prisma Dashboard Hero" class="bg-video" style="object-fit: cover; width: 100%; height: 100%;">
@@ -79,48 +80,30 @@
             </div>
         </header>
 
-        <section class="gretel-brief-column">
-            <div class="brief-meta-list">
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.client">CLIENTE</span>
-                    <p>PRISMA SOLUTIONS</p>
-                </div>
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.year">AÑO</span>
-                    <p>2024</p>
-                </div>
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.services">SERVICIOS</span>
-                    <p data-i18n="p.prisma.svc">UX/UI / PRODUCT DESIGN</p>
-                </div>
+        <!-- 01 · ENFOQUE + FICHA -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <p class="pg-body" data-i18n="p.prisma.desc">Sistematizamos la visualización de datos complejos para transformarlos en una herramienta de decisión estratégica. Partimos de que la claridad informativa es el eje de todo ecosistema digital, por eso diseñamos una interfaz que prioriza la legibilidad sin resignar sofisticación técnica.</p>
             </div>
-
-            <div class="brief-description scroll-reveal">
-                <h2 class="mono-label" data-i18n="proj.lbl.approach">NUESTRO ENFOQUE</h2>
-                <p class="lectura-proyect" data-i18n="p.prisma.desc">Sistematizamos la visualización de datos complejos para transformarlos en una herramienta de decisión estratégica. Partimos de que la claridad informativa es el eje de todo ecosistema digital, por eso diseñamos una interfaz que prioriza la legibilidad sin resignar sofisticación técnica.</p>
+            <div class="pg-meta scroll-reveal">
+                <div><span class="m-k" data-i18n="proj.lbl.client">CLIENTE</span><span class="m-v">Prisma Solutions</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2024</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.prisma.svc">UX/UI / PRODUCT DESIGN</span></div>
             </div>
         </section>
 
-        <section class="modular-grid-gallery">
-            <div class="gallery-row full">
-                <figure class="reveal-frame fit-contain">
-                    <img loading="lazy" decoding="async" src="/img/w-pr1.jpg" alt="Prisma System Overview">
-                </figure>
-            </div>
-
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-pr14.jpg" alt="Interface Module"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-pr12.jpg" alt="Dashboard Detail"></figure>
-            </div>
-
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-pr1VS.jpg" alt="Data Visualization 1"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-pr12vs.jpg" alt="Data Visualization 2"></figure>
-            </div>
+        <!-- 02 · PRODUCTO -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-pr1.jpg" alt="Prisma System Overview"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-pr14.jpg" alt="Interface Module"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-pr12.jpg" alt="Dashboard Detail"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-pr1VS.jpg" alt="Data Visualization 1"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-pr12vs.jpg" alt="Data Visualization 2"></figure>
         </section>
 
-        <section class="gretel-break">
-            <h3 class="break-text" data-i18n="p.prisma.quote">"Transformamos flujos de información en experiencias visuales de alto rendimiento."</h3>
+        <!-- Cita -->
+        <section class="pg-quote">
+            <blockquote class="scroll-reveal" data-i18n="p.prisma.quote">"Transformamos flujos de información en experiencias visuales de alto rendimiento."</blockquote>
         </section>
     </main>
 

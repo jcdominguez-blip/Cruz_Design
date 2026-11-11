@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
     <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -68,7 +69,7 @@
         </a>
     </div>
 
-    <main class="gretel-container">
+    <main class="gretel-container pg-case">
         <header class="gretel-hero">
             <div class="hero-visual">
                 <img loading="eager" fetchpriority="high" decoding="async" src="/img/w-UF.jpg" alt="Unión Ferroviaria Cover" class="bg-video">
@@ -80,61 +81,44 @@
             </div>
         </header>
 
-        <section class="gretel-brief-column">
-            <div class="brief-meta-list">
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.client">CLIENTE</span>
-                    <p>UNIÓN FERROVIARIA</p>
-                </div>
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.year">AÑO</span>
-                    <p>2023</p>
-                </div>
-                <div class="meta-item">
-                    <span class="mono-label" data-i18n="proj.lbl.services">SERVICIOS</span>
-                    <p data-i18n="p.uf.svc">BRANDING / UX/UI / APP DESIGN</p>
-                </div>
+        <!-- 01 · ENFOQUE + FICHA -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <p class="pg-body" data-i18n="p.uf.desc1">Rediseñamos la identidad de una de las instituciones con más historia del país, alineando su legado ferroviario con una visión de futuro moderna, funcional y tecnológica.</p>
             </div>
-
-            <div class="brief-description scroll-reveal">
-                <h2 class="mono-label" data-i18n="proj.lbl.approach">NUESTRO ENFOQUE</h2>
-                <p class="lectura-proyect" data-i18n="p.uf.desc1">Rediseñamos la identidad de una de las instituciones con más historia del país, alineando su legado ferroviario con una visión de futuro moderna, funcional y tecnológica.</p>
+            <div class="pg-meta scroll-reveal">
+                <div><span class="m-k" data-i18n="proj.lbl.client">CLIENTE</span><span class="m-v">Unión Ferroviaria</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2023</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.uf.svc">BRANDING / UX/UI / APP DESIGN</span></div>
             </div>
         </section>
 
-        <section class="modular-grid-gallery">
-            <div class="gallery-row full">
-                <figure class="reveal-frame fit-contain"><img loading="lazy" decoding="async" src="/img/cover-union.jpg" alt="UF Branding 1"></figure>
-            </div>
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-UF-1.jpg" alt="UF Identity 2"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-4-UF.jpg" alt="UF Identity 3"></figure>
-            </div>
-            <div class="gallery-row full">
-                <figure class="reveal-frame long-frame fit-contain"><img loading="lazy" decoding="async" src="/img/w-3UF.jpg" alt="UF Detail"></figure>
+        <!-- 02 · IDENTIDAD -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/cover-union.jpg" alt="UF Branding 1"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-UF-1.jpg" alt="UF Identity 2"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-4-UF.jpg" alt="UF Identity 3"></figure>
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-3UF.jpg" alt="UF Detail"></figure>
+        </section>
+
+        <!-- 03 · DESARROLLO DIGITAL -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <h2 class="pg-h" data-i18n="proj.lbl.devdigital">Desarrollo digital</h2>
+                <p class="pg-body" data-i18n="p.uf.desc2">Optimizamos la conectividad sindical mediante el desarrollo de una aplicación móvil centrada en el usuario, facilitando gestiones, beneficios e información en tiempo real para cada trabajador.</p>
             </div>
         </section>
 
-        <section class="gretel-brief-column scroll-reveal" style="padding-top: 0;">
-            <div class="brief-description">
-                <h2 class="mono-label" data-i18n="proj.lbl.devdigital">DESARROLLO DIGITAL</h2>
-                <p class="lectura-proyect" data-i18n="p.uf.desc2">Optimizamos la conectividad sindical mediante el desarrollo de una aplicación móvil centrada en el usuario, facilitando gestiones, beneficios e información en tiempo real para cada trabajador.</p>
-            </div>
+        <section class="pg">
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-UFAPP4.jpg" alt="UF App Screen 1"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-UFAPP2.jpg" alt="UF App Screen 2"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-UFAPP.jpg" alt="UF App Screen 3"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-UFAPP3.jpg" alt="UF App Screen 4"></figure>
         </section>
 
-        <section class="modular-grid-gallery">
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-UFAPP4.jpg" alt="UF App Screen 1"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-UFAPP2.jpg" alt="UF App Screen 2"></figure>
-            </div>
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-UFAPP.jpg" alt="UF App Screen 3"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-UFAPP3.jpg" alt="UF App Screen 4"></figure>
-            </div>
-        </section>
-
-        <section class="gretel-break">
-            <h3 class="break-text" data-i18n="p.uf.quote">"Sistematizando la comunicación de la fuerza ferroviaria."</h3>
+        <!-- Cita -->
+        <section class="pg-quote">
+            <blockquote class="scroll-reveal" data-i18n="p.uf.quote">"Sistematizando la comunicación de la fuerza ferroviaria."</blockquote>
         </section>
     </main>
 

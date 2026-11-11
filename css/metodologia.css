@@ -13,7 +13,7 @@
 
 .metodo-page {
     --m-bg:          #FFFDF3;   /* crema corporativo */
-    --m-surface:     #FFFFFF;
+    --m-surface:     #FFFDF3;
     --m-ink:         #1D1E1C;   /* tinta = bg-dark corporativo */
     --m-ink-soft:    rgba(29, 30, 28, 0.60);
     --m-ink-mid:     rgba(29, 30, 28, 0.45);

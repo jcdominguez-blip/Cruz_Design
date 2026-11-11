@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
     <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -68,7 +69,7 @@
         </a>
     </div>
 
-    <main class="archive-main-content gretel-container">
+    <main class="archive-main-content gretel-container pg-case">
         <header class="gretel-hero">
             <div class="hero-visual">
                 <img loading="eager" fetchpriority="high" decoding="async" src="/img/w-AUR14.png" alt="Aurea Hero" class="bg-video" style="object-fit: cover; width: 100%; height: 100%;">
@@ -80,47 +81,38 @@
             </div>
         </header>
 
-        <section class="gretel-brief-column">
-            <div class="brief-meta-list">
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.project">PROYECTO</span><p>AUREA® / DIGITAL</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.year">AÑO</span><p>2024</p></div>
-                <div class="meta-item"><span class="mono-label" data-i18n="proj.lbl.services">SERVICIOS</span><p data-i18n="p.aurea.svc">EDITORIAL / BRANDING</p></div>
+        <!-- 01 · ENFOQUE + FICHA -->
+        <section class="pg">
+            <div class="pg-text scroll-reveal">
+                <p class="pg-body" data-i18n="p.aurea.desc">Aurea® es un proyecto independiente de divulgación científica. Partimos de una premisa: para informar de manera accesible, el diseño debe generar impacto. Elaboramos un sistema visual que garantiza una lectura clara sin resignar atención, convirtiendo el aprendizaje en una experiencia dinámica donde la ciencia se vuelve cercana para todos.</p>
             </div>
-
-            <div class="brief-description scroll-reveal">
-                <h2 class="mono-label" data-i18n="proj.lbl.approach">NUESTRO ENFOQUE</h2>
-                <p class="lectura-proyect" data-i18n="p.aurea.desc">Aurea® es un proyecto independiente de divulgación científica. Partimos de una premisa: para informar de manera accesible, el diseño debe generar impacto. Elaboramos un sistema visual que garantiza una lectura clara sin resignar atención, convirtiendo el aprendizaje en una experiencia dinámica donde la ciencia se vuelve cercana para todos.</p>
-            </div>
-        </section>
-
-        <section class="modular-grid-gallery">
-            <div class="gallery-row full">
-                <figure class="reveal-frame fit-contain"><img loading="lazy" decoding="async" src="/img/cover-aurea.jpg" alt="Aurea Brand"></figure>
-            </div>
-
-            <div class="gallery-row split-equal">
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-AUR12.png" alt="Aurea Layout"></figure>
-                <figure class="reveal-frame aspect-framed fit-contain"><img loading="lazy" decoding="async" src="/img/w-AUR13.png" alt="Aurea Detail"></figure>
-            </div>
-
-            <div class="gallery-row full video-final-row">
-                <div class="scroll-reveal">
-                    <div class="video-mask-clean reveal-frame">
-                        <div class="video-wrapper-clean">
-                            <iframe 
-                                src="https://www.youtube.com/embed/38dfV63i0hY?autoplay=1&mute=1&loop=1&playlist=38dfV63i0hY&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3" 
-                                frameborder="0" 
-                                allow="autoplay; encrypted-media">
-                            </iframe>
-                        </div>
-                        <div class="video-click-blocker"></div>
-                    </div>
-                </div>
+            <div class="pg-meta scroll-reveal">
+                <div><span class="m-k" data-i18n="proj.lbl.project">PROYECTO</span><span class="m-v">Aurea® / Digital</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2024</span></div>
+                <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.aurea.svc">EDITORIAL / BRANDING</span></div>
             </div>
         </section>
 
-        <section class="gretel-break">
-            <h3 class="break-text" data-i18n="p.aurea.quote">"Donde el conocimiento se vuelve una experiencia visual dinámica."</h3>
+        <!-- 02 · SISTEMA EDITORIAL -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/cover-aurea.jpg" alt="Aurea Brand"></figure>
+            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-AUR12.png" alt="Aurea Layout"></figure>
+            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-AUR13.png" alt="Aurea Detail"></figure>
+        </section>
+
+        <!-- Video 16:9 -->
+        <section class="pg">
+            <figure class="pg-fig span-wide scroll-reveal" style="position:relative; aspect-ratio:16/9;">
+                <iframe
+                    src="https://www.youtube.com/embed/38dfV63i0hY?autoplay=1&mute=1&loop=1&playlist=38dfV63i0hY&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3"
+                    style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+                    allow="autoplay; encrypted-media"></iframe>
+            </figure>
+        </section>
+
+        <!-- Cita -->
+        <section class="pg-quote">
+            <blockquote class="scroll-reveal" data-i18n="p.aurea.quote">"Donde el conocimiento se vuelve una experiencia visual dinámica."</blockquote>
         </section>
     </main>
 
