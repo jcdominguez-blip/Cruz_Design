@@ -1,0 +1,92 @@
+/* ============================================================================
+   VIEW TRANSITIONS — morph foto→header entre páginas de proyecto (pda.archi).
+   ----------------------------------------------------------------------------
+   El elemento compartido se llama 'project-media':
+     · destino → el hero .hero-visual (nombre fijo acá abajo).
+     · origen  → la foto del "próximo proyecto" (la nombra project-transition.js
+       en el click, y des-nombra el hero para que no haya dos iguales a la vez).
+   El opt-in cross-document (@view-transition) lo inyecta project-transition.js
+   en un <style> aparte para poder desactivarlo en las navegaciones del loader.
+   ============================================================================ */
+
+/* El hero es el destino del morph (nombre fijo; sólo actúa durante una VT). */
+.hero-visual, .projv2-hero-image { view-transition-name: project-media; }
+
+/* Curva y duración del morph del media compartido. */
+::view-transition-group(project-media) {
+    animation-duration: 0.74s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(project-media),
+::view-transition-new(project-media) {
+    animation-duration: 0.74s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* La raíz (resto de la página) hace un fade corto por debajo del morph. */
+::view-transition-group(root) { animation-duration: 0.5s; }
+
+/* ── Sección "próximo proyecto" ──────────────────────────────────────────── */
+.next-project {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: clamp(380px, 76vh, 860px);
+    overflow: hidden;
+    text-decoration: none;
+    color: #FFFDF3;
+    background: #151515;
+    cursor: pointer;
+}
+.np-media { position: absolute; inset: 0; }
+.np-media img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.next-project:hover .np-media img { transform: scale(1.045); }
+
+.np-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: clamp(28px, 5vw, 90px);
+    background: linear-gradient(to top, rgba(16, 16, 15, 0.62), rgba(16, 16, 15, 0) 56%);
+}
+.np-cue {
+    font-family: "Geist", sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+    color: rgba(255, 253, 243, 0.82);
+    margin: 0 0 0.55em;
+}
+.np-title {
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 7vw, 6rem);
+    letter-spacing: -0.038em;
+    line-height: 0.96;
+    margin: 0;
+}
+
+/* ── Line-mask reveal (firma pda.archi) — lo arma java/line-reveal.js ──────── */
+.lr-mask { display: block; overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+@supports not (overflow: clip) { .lr-mask { overflow: hidden; } }
+.lr-line {
+    display: block;
+    transform: translateY(112%);
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+.lr-in .lr-line { transform: translateY(0); }
+
+/* Heroes de Vimeo: el iframe entra con fade para que, durante el morph, se vea
+   primero la cover de fondo del .hero-visual (evita el aterrizaje en negro). */
+.hero-visual .vimeo-wrapper { opacity: 0; animation: heroMediaIn 0.7s 0.45s ease forwards; }
+@keyframes heroMediaIn { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .np-media img, .np-arrow { transition: none; }
+    .lr-line { transform: none !important; transition: none !important; }
+    ::view-transition-group(project-media),
+    ::view-transition-old(project-media),
+    ::view-transition-new(project-media) { animation-duration: 0.01ms; }
+}

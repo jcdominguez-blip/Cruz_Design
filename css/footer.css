@@ -1,0 +1,156 @@
+/* ============================================================================
+   SITE FOOTER — componente único (inyectado por java/site-footer.js).
+   Estética pda.archi: CTA grande + columnas + reconocimientos + barra legal.
+   Dark corporativo (#1D1E1C) · crema (#FFFDF3). Sin amarillo (design system 2026).
+   Tipografías del sitio (Typekit): display "Geist" · mono "cofo-sans-mono-variable".
+   Una sola fuente de verdad → se ve igual en todas las páginas.
+   ============================================================================ */
+.site-footer {
+    --sf-bg:    #FFFDF3;              /* crema del design system */
+    --sf-ink:   #1D1E1C;              /* tinta oscura */
+    --sf-mut:   rgba(29, 30, 28, 0.56);
+    --sf-line:  rgba(29, 30, 28, 0.14);
+    --sf-margin: clamp(20px, 5vw, 72px);
+    --sf-display: "Geist", "Chivo", sans-serif;
+    --sf-mono: "cofo-sans-mono-variable", ui-monospace, monospace;
+    --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: var(--sf-bg);
+    color: var(--sf-ink);
+    padding: clamp(60px, 9vw, 130px) var(--sf-margin) clamp(26px, 3vw, 40px);
+    position: relative;
+    isolation: isolate;
+}
+.site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+.sf-inner { max-width: 1680px; margin: 0 auto; }
+
+/* Blindaje de color de enlaces: nunca el azul de Bootstrap (ni visited/hover). */
+.site-footer a,
+.site-footer a:link,
+.site-footer a:visited,
+.site-footer a:hover,
+.site-footer a:focus,
+.site-footer a:active { color: var(--sf-ink); text-decoration: none; }
+.site-footer .sf-legal-left a,
+.site-footer .sf-legal-left a:visited { color: var(--sf-mut); }
+.site-footer .sf-legal-left a:hover,
+.site-footer .sf-legal-left a:focus { color: var(--sf-ink); }
+
+/* ── CTA ──────────────────────────────────────────────────────────────── */
+.sf-cta {
+    border-bottom: 1px solid var(--sf-line);
+    padding-bottom: clamp(44px, 6vw, 86px);
+    margin-bottom: clamp(44px, 5vw, 72px);
+}
+.sf-cta-link { display: inline-block; text-decoration: none; color: var(--sf-ink); }
+.sf-cta-title {
+    font-family: var(--sf-display);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    font-size: clamp(2.6rem, 8vw, 7rem);
+    margin: 0;
+}
+.sf-line { display: block; }
+
+/* ── Grid de columnas ─────────────────────────────────────────────────── */
+.sf-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+    gap: clamp(28px, 3vw, 52px);
+    margin-bottom: clamp(50px, 6vw, 92px);
+}
+.sf-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.sf-col-title {
+    font-family: var(--sf-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sf-mut);
+    margin-bottom: 12px;
+}
+.sf-col a, .sf-col p {
+    font-family: var(--sf-display);
+    font-size: clamp(1rem, 1.15vw, 1.16rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--sf-ink);
+    text-decoration: none;
+    line-height: 1.5;
+    margin: 0;
+}
+.sf-col p { color: var(--sf-mut); }
+.sf-col a { position: relative; width: fit-content; }
+.sf-col a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s var(--sf-ease);
+}
+.sf-col a:hover::after { transform: scaleX(1); transform-origin: left center; }
+#footer-clock { font-variant-numeric: tabular-nums; }
+
+/* Reconocimientos */
+.sf-awards { gap: 15px; }
+.sf-badge {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--sf-ink);
+    opacity: 0.82; transition: opacity 0.3s var(--sf-ease);
+}
+.sf-badge::after { display: none; }
+.sf-badge:hover { opacity: 1; }
+.sf-badge svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
+.sf-badge span {
+    font-family: var(--sf-mono);
+    font-size: 10.5px; letter-spacing: 0.03em; line-height: 1.3;
+}
+
+/* ── Barra legal ──────────────────────────────────────────────────────── */
+.sf-legal {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    padding-top: clamp(22px, 2.5vw, 32px);
+    border-top: 1px solid var(--sf-line);
+}
+.sf-legal-left {
+    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    font-family: var(--sf-mono);
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--sf-mut);
+}
+.sf-legal-left a { color: var(--sf-mut); text-decoration: none; transition: color 0.3s var(--sf-ease); }
+.sf-legal-left a:hover { color: var(--sf-ink); }
+.sf-seal { height: 34px; width: auto; opacity: 0.9; }
+
+/* ── Reveal al entrar en viewport ─────────────────────────────────────── */
+.site-footer .sf-line,
+.site-footer .sf-grid,
+.site-footer .sf-legal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.9s var(--sf-ease), transform 0.9s var(--sf-ease);
+}
+.site-footer.is-in .sf-line { opacity: 1; transform: none; }
+.site-footer.is-in .sf-cta-title .sf-line:nth-child(1) { transition-delay: 0.05s; }
+.site-footer.is-in .sf-cta-title .sf-line:nth-child(2) { transition-delay: 0.15s; }
+.site-footer.is-in .sf-grid  { opacity: 1; transform: none; transition-delay: 0.12s; }
+.site-footer.is-in .sf-legal { opacity: 1; transform: none; transition-delay: 0.2s; }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 880px) {
+    .sf-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+}
+@media (max-width: 540px) {
+    .sf-grid { grid-template-columns: 1fr; gap: 30px; }
+    .sf-legal { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-footer * { transition: none !important; }
+    .site-footer .sf-line,
+    .site-footer .sf-grid,
+    .site-footer .sf-legal { opacity: 1 !important; transform: none !important; }
+}

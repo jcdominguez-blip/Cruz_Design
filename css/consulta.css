@@ -466,7 +466,7 @@ html:has(.consulta-page) {
 }
 .cs-error-mailto:hover {
     filter: brightness(1.05);
-    box-shadow: 0 8px 22px rgba(242, 195, 53, .28);
+    box-shadow: 0 8px 22px rgba(255, 253, 243, .28);
     transform: translateY(-1px);
 }
 
@@ -657,3 +657,6 @@ html:has(.consulta-page) {
 .cs-check input:checked + .cs-check-box { background: var(--crema); border-color: var(--crema); }
 .cs-error-mailto { background: var(--crema); }
 .cs-modal-home:hover { background: var(--crema); color: var(--bg-dark); }
+
+/* === 2026: sin eyebrows/cintillos === */
+.cs-eyebrow, .cs-modal-eyebrow { display: none !important; }

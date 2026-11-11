@@ -317,6 +317,9 @@
         if (evt.button !== 0 || evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey) return false;
         if (a.target && a.target !== '' && a.target !== '_self') return false;
         if (a.hasAttribute('download')) return false;
+        // El "próximo proyecto" usa View Transitions nativas (morph foto→header):
+        // navega nativo, sin el overlay del loader.
+        if (a.closest('[data-vt-next]')) return false;
         const raw = a.getAttribute('href');
         if (!raw) return false;
         if (raw.startsWith('#')) return false;
@@ -364,6 +367,11 @@
     function navigate(url) {
         if (navigating) return;
         navigating = true;
+
+        // Las navegaciones del loader NO deben disparar View Transitions
+        // (tienen su propio overlay). Desactivamos el opt-in cross-document.
+        var vtOptIn = document.getElementById('cruz-vt-optin');
+        if (vtOptIn) vtOptIn.disabled = true;
 
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const theme = themeFor(url);

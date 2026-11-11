@@ -1319,7 +1319,7 @@ body.hero-cream #hero-credit a { color: rgba(29, 30, 28, 0.55); border-bottom-co
   margin-bottom: 16px;
   overflow: hidden;
   border-radius: 8px 8px 0 0; /* Acompaña el radio de la card glass */
-  border-bottom: 1px solid rgba(242, 195, 53, 0.3); /* Línea amarilla sutil */
+  border-bottom: 1px solid rgba(255, 253, 243, 0.3); /* Línea amarilla sutil */
   background-color: rgba(17, 17, 16, 0.6); /* Semitransparente para no romper el glass */
 }
 
@@ -4045,7 +4045,7 @@ body[data-bg] .footer-global .footer-line[data-reveal].is-visible {
 }
 
 .service-block:hover {
-    background-color: rgba(242, 195, 53, 0.03);
+    background-color: rgba(255, 253, 243, 0.03);
 }
 
 /* La regla del stagger (0,2,0) sobreescribe el transition de .service-block.
@@ -4654,7 +4654,7 @@ h2.section-display-title {
 
 /* Sutil tinte amarillo al hover en la columna (sin caja, solo wash) */
 .sv4-col:hover {
-    background: rgba(242, 195, 53, 0.025);
+    background: rgba(255, 253, 243, 0.025);
 }
 
 /* ── Canvas wrapper ── */
@@ -5236,7 +5236,7 @@ h2.section-display-title {
     height: auto;
     margin-top: 250px;
 
-    /* --- 1. COLOR AMARILLO (#f2c335) --- */
+    /* --- 1. COLOR AMARILLO (#FFFDF3) --- */
     /* Usamos un filtro para transformar el gris del SVG al amarillo corporativo */
     filter: brightness(0) saturate(100%) invert(82%) sepia(37%) saturate(1093%) hue-rotate(354deg) brightness(103%) contrast(93%);
 
@@ -5758,7 +5758,7 @@ body[data-bg="light"] .we-side-tag-img--black { opacity: 1; }
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   transition: background .2s, transform .2s;
 }
-.pj-close:hover{ background: rgba(242,195,53,.28); transform: rotate(90deg); }
+.pj-close:hover{ background: rgba(255, 253, 243,.28); transform: rotate(90deg); }
 
 /* Con la card abierta (body.card-open) ocultamos el hint de scroll del hero
    (#click-hint). El indicador del cursor (.cx-scroll) NO se oculta: se
@@ -5970,3 +5970,7 @@ body.card-open #click-hint{ opacity: 0 !important; pointer-events: none !importa
 @media (max-width: 768px) {
   .proceso-panel-inner { padding-left: 0; }
 }
+
+/* === 2026: sin eyebrows/cintillos === */
+.studio-eyebrow, .sva-eyebrow, .proceso-eyebrow, .faq-eyebrow,
+.mono-tag[data-i18n="work.eyebrow"], .mono-label[data-i18n="contact.label"] { display: none !important; }

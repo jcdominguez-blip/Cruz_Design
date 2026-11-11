@@ -45,13 +45,13 @@
 .project-name { font-family: var(--font-header); font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h); color: var(--crema); margin: 0; }
 .tag-outline { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: var(--crema); border: 1px solid var(--crema); padding: 5px 12px; border-radius: 20px; text-transform: uppercase; }
 
-/* LIST STYLE & HOVER AMARILLO (acento institucional #F2C335) */
+/* LIST STYLE & HOVER AMARILLO (acento institucional #FFFDF3) */
 .list-row { display: grid; grid-template-columns: 2.5fr 1.5fr 1fr 1fr; padding: 30px 0; border-bottom: 1px solid rgba(255, 253, 243, 0.1); transition: 0.4s; }
 .l-name { font-family: var(--font-header); font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h); color: var(--crema); transition: color 0.4s; }
 .l-cat, .l-year, .l-link { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.06em; color: rgba(255, 253, 243, 0.5); transition: 0.4s; }
 .l-link { text-align: right; color: var(--crema); }
 
-.project-item:hover .list-row { background: rgba(242, 195, 53, 0.04); }
+.project-item:hover .list-row { background: rgba(255, 253, 243, 0.04); }
 .project-item:hover .l-name, .project-item:hover .l-link { color: var(--amarillo-acento) !important; }
 .project-item:hover .l-link { transform: translateX(8px); }
 

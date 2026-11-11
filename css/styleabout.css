@@ -3,7 +3,7 @@
    Manifiesto corporativo dark. Design system del sitio:
      · Títulos → var(--font-header) (Geist)  · Cuerpo → var(--font-reading) (IBM Plex Sans)
      · Mono    → var(--font-mono)   (Cofo Sans Mono)
-     · Fondo oscuro corporativo #1D1E1C · texto crema #FFFDF3 · acento #F2C335
+     · Fondo oscuro corporativo #1D1E1C · texto crema #FFFDF3 · acento #FFFDF3
    Animaciones (GSAP + ScrollTrigger) en java/about.js. Smooth scroll: Lenis.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -13,7 +13,7 @@
     --a-ink-soft: rgba(255, 253, 243, 0.7);
     --a-ink-faint: rgba(255, 253, 243, 0.42);
     --a-line:    rgba(255, 253, 243, 0.12);
-    --a-accent:  #F2C335;
+    --a-accent:  #FFFDF3;
     --a-heading: var(--font-header, 'Geist', sans-serif);
     --a-body:    var(--font-reading, 'IBM Plex Sans', sans-serif);
     --a-mono:    var(--font-mono, 'cofo-sans-mono-variable', monospace);
@@ -261,7 +261,7 @@ body.about-page {
     stroke: var(--a-bg);
     stroke-opacity: 1;
     stroke-width: 2px;
-    filter: drop-shadow(0 0 14px rgba(242, 195, 53, 0.45));
+    filter: drop-shadow(0 0 14px rgba(255, 253, 243, 0.45));
 }
 
 /* Nombres: contraste según el relleno.
@@ -508,3 +508,6 @@ body.about-page {
     .team-photo img { transition: none !important; }
     .about-page [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* === 2026: sin eyebrows/cintillos === */
+.about-eyebrow, .golden-hint { display: none !important; }

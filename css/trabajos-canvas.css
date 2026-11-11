@@ -190,7 +190,7 @@ body.cg-active.cg-zoom-mode { cursor: default; }
     color: var(--amarillo-acento);
     text-decoration: none;
     padding-bottom: 3px;
-    border-bottom: 1px solid rgba(242, 195, 53, 0.4);
+    border-bottom: 1px solid rgba(255, 253, 243, 0.4);
     transition: border-color 0.3s ease, color 0.3s ease;
     will-change: transform, opacity;
 }
@@ -279,7 +279,7 @@ body.cg-active.cg-zoom-mode { cursor: default; }
 }
 .cg-sound:hover { color: var(--crema); }
 .cg-sound em { font-style: normal; }
-.cg-sound.is-on { color: var(--amarillo-acento); border-color: rgba(242, 195, 53, 0.35); }
+.cg-sound.is-on { color: var(--amarillo-acento); border-color: rgba(255, 253, 243, 0.35); }
 
 /* ── Botón cerrar (flecha) ── */
 .cg-close {

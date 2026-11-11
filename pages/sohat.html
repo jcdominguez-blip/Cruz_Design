@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://use.typekit.net/dfq7pmd.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styleproyect.css?v=16">
+    <link rel="stylesheet" href="/css/styleproyect.css?v=17">
+    <link rel="stylesheet" href="/css/view-transition.css?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
     <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png?v=2">
@@ -19,7 +20,7 @@
     <link rel="stylesheet" href="/css/cursor.css?v=13">
     <link rel="canonical" href="https://www.cruzestudio.com.ar/sohat">
     <!-- i18n: defer al final del head → corre antes que los scripts defer del body -->
-    <script defer src="/java/i18n-dict.js?v=1"></script>
+    <script defer src="/java/i18n-dict.js?v=2"></script>
     <script defer src="/java/i18n.js?v=1"></script>
 </head>
 <body class="project-page">
@@ -130,12 +131,15 @@
         </section>
     </main>
 
-    <footer class="footer-project-nav">
-        <a href="/suuam" class="next-link">
-            <span class="mono-label-footer" data-i18n="proj.lbl.next">SIGUIENTE PROYECTO</span>
-            <h2 class="next-title-display">SUUAM® →</h2>
-        </a>
-    </footer>
+    <a class="next-project" data-vt-next href="/suuam" aria-label="Próximo proyecto: SUUAM">
+        <div class="np-media" data-vt-media>
+            <img loading="lazy" decoding="async" src="/img/w-tp1.jpg" alt="SUUAM">
+        </div>
+        <div class="np-overlay">
+            <p class="np-cue">Próximo proyecto</p>
+            <h2 class="np-title">SUUAM</h2>
+        </div>
+    </a>
 
     <script src="/java/script.js?v=13"></script>
         <script>
@@ -225,6 +229,9 @@ const io = new IntersectionObserver((entries) => {
 </footer>
 <script defer src="/java/footer.js?v=1"></script>
 <script defer src="/java/media-loader.js?v=1"></script>
+<script defer src="/java/site-footer.js?v=2"></script>
 
+<script defer src="/java/project-transition.js?v=1"></script>
+<script defer src="/java/line-reveal.js?v=1"></script>
 </body>
 </html>

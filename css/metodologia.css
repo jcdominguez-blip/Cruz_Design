@@ -4,7 +4,7 @@
      · Títulos  → var(--font-header)   (Geist)
      · Cuerpo   → var(--font-reading)  (IBM Plex Sans)
      · Mono     → var(--font-mono)     (Cofo Sans Mono)  · etiquetas, nº, tags
-     · Tinta    → #1D1E1C (bg-dark corporativo)  ·  Acento → #F2C335 (amarillo)
+     · Tinta    → #1D1E1C (bg-dark corporativo)  ·  Acento → #FFFDF3 (amarillo)
      · Base clara (crema corporativo), separadores hairline, mucho whitespace.
    Interacción: línea de progreso que se "prende" al scrollear y activa los 4
    pasos en secuencia (ref. wearemotto.com/motto-method).  java/metodologia.js
@@ -20,8 +20,8 @@
     --m-ink-faint:   rgba(29, 30, 28, 0.28);
     --m-line:        rgba(29, 30, 28, 0.10);
     --m-line-2:      rgba(29, 30, 28, 0.16);
-    --m-accent:      #F2C335;   /* amarillo institucional (único acento) */
-    --m-accent-soft: rgba(242, 195, 53, 0.16);
+    --m-accent:      #FFFDF3;   /* amarillo institucional (único acento) */
+    --m-accent-soft: rgba(255, 253, 243, 0.16);
 
     --m-heading: var(--font-header, 'Geist', sans-serif);
     --m-body:    var(--font-reading, 'IBM Plex Sans', sans-serif);
@@ -436,3 +436,6 @@ body.metodo-page {
     .mtd-input input, .mtd-input label, .mtd-submit,
     .mtd-submit .material-symbols-outlined { transition: none !important; }
 }
+
+/* === 2026: sin eyebrows/cintillos === */
+.mtd-eyebrow { display: none !important; }

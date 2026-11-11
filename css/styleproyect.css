@@ -1244,4 +1244,6 @@ img, video { max-width: 100%; }
 }
 .ml-pct::after { content: "%"; }
 @keyframes ml-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ml-cross { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ml-cross { animation: none; } }
+/* === 2026: sin eyebrows/cintillos (regla de diseño, toda la web) === */
+.hero-tagline, .projv2-hero-eyebrow { display: none !important; }
