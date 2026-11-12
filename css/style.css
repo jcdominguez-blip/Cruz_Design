@@ -124,6 +124,14 @@ html {
     width: 100%;
 }
 
+/* ── Scrollbar minimalista (estilo suizo): fino, cuadrado, monocromo ── */
+* { scrollbar-width: thin; scrollbar-color: rgba(94, 94, 85, 0.5) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: rgba(94, 94, 85, 0.5); border: 0; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(94, 94, 85, 0.82); }
+::-webkit-scrollbar-corner { background: transparent; }
+
 /* Activa el desplazamiento suave en toda la web */
 html {
     scroll-behavior: smooth;
@@ -882,8 +890,8 @@ body::after {
   font-family: var(--font-header);
   font-weight: 700;
   /* Display del hero, proporcionado a lienzos grandes (escalón 1800/1920 abajo).
-     En MacBook/laptops (≤1799px) queda un poco más contenido; los monitores grandes lo recuperan. */
-  font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem);   /* 40 → ~88–92px en laptop (→104/116 en desktop) */
+     En MacBook/laptops (≤1799px) queda más contenido (−2pt); los monitores grandes lo recuperan. */
+  font-size: clamp(2.5rem, 1rem + 4.35vw, 5.125rem);   /* 40 → ~79–82px en laptop (→104/116 en desktop) */
   line-height: 1.04;
   letter-spacing: -0.035em;
   color: inherit;               /* hereda el color del hero */
@@ -932,7 +940,9 @@ body::after {
 
 /* Reveal palabra por palabra: cada .hs-word entra con slide + blur + opacity. */
 .hs-line { display: block; }
-.hs-inner { display: block; }
+/* Balancea cada línea del titular: en laptop, "Integramos diseño" / "y estrategia para".
+   En desktop (donde cada línea entra completa) no tiene efecto. */
+.hs-inner { display: block; text-wrap: balance; }
 .hs-word {
   display: inline-block;
   will-change: transform, opacity, filter;
