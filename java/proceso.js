@@ -21,7 +21,6 @@
     if (!steps.length) return;
 
     // Pinneamos TODO el bloque (título + menú + contenido), como el Bertch Timeline.
-    var progressBar = document.querySelector('.proc-progress i');   // pda.archi: línea scaleX 0→1 con el pin
     var pinEl = flow.closest('.proceso-inner') || flow;
 
     var N = steps.length;
@@ -62,8 +61,6 @@
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: function (self) {
-          if (progressBar) progressBar.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
-
           setActive(Math.floor(self.progress * N) + 1);
         }
       });

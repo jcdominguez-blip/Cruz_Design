@@ -2582,10 +2582,10 @@ html.reveal-fallback [data-rh].visible .section-display-title .text-reveal > spa
    yPercent) sin que asomen bordes dentro del contenedor. */
 .pw-img {
     position: absolute;
-    top: -10%;          /* pda.archi: --parallax-top -10% */
+    top: -9%;
     left: 0;
     width: 100%;
-    height: 120%;       /* pda.archi: --parallax-h 120% */
+    height: 118%;
     object-fit: cover;
     display: block;
     will-change: transform;
@@ -6034,72 +6034,3 @@ body.card-open #click-hint{ opacity: 0 !important; pointer-events: none !importa
 /* === 2026: sin eyebrows/cintillos === */
 .studio-eyebrow, .sva-eyebrow, .proceso-eyebrow, .faq-eyebrow,
 .mono-tag[data-i18n="work.eyebrow"], .mono-label[data-i18n="contact.label"] { display: none !important; }
-
-/* ============================================================================
-   SCROLL ESTILO PDA.ARCHI (propuesta-mejoras-2026) — medido cuadro a cuadro.
-   Motion: java/pda-scroll.js · java/featured-work.js (intro) · studio-scroll.js
-   (salida) · proceso.js (progreso).
-   ============================================================================ */
-
-/* ── Intro de Proyectos destacados: Trenes full-bleed → card ─────────────── */
-.pw-intro { position: relative; z-index: 2; }
-.pw-intro-stage { position: relative; height: 100vh; overflow: hidden; }
-.pw-intro-card {
-    position: absolute; inset: 0; display: block;
-    clip-path: inset(20px);
-    will-change: clip-path;
-}
-.pw-intro-media { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
-.pw-intro-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pw-intro-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); opacity: 0; pointer-events: none; }
-.pw-intro-title {
-    position: absolute; z-index: 2;
-    left: var(--grid-margin); right: var(--grid-margin); bottom: 9vh;
-    margin: 0; color: var(--crema); pointer-events: none;
-    max-width: 14ch;
-}
-.pw-intro-meta {
-    position: absolute; z-index: 1; left: 0; right: 0; top: 50%;
-    transform: translateY(-50%);
-    display: grid; grid-template-columns: 1fr auto 34% auto 1fr; align-items: center;
-    column-gap: 18px; padding: 0 var(--grid-margin);
-    color: var(--crema); pointer-events: none;
-    font-family: "Geist", sans-serif; font-size: clamp(0.95rem, 1.1vw, 1.1rem);
-}
-.pwi-name { grid-column: 1; }
-.pwi-pill { grid-column: 2; }
-.pwi-pill--r { grid-column: 4; }
-.pwi-year { grid-column: 5; justify-self: end; }
-.pwi-pill {
-    font-family: "cofo-sans-mono-variable", monospace; font-size: 10px; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--bg-dark); background: var(--crema);
-    padding: 4px 8px; border-radius: 100px; display: inline-block;
-}
-.pw-intro-meta > * { opacity: 0; }          /* las muestra la contracción */
-.sw-head-row .sw-eyebrow { align-self: center; }
-@media (max-width: 900px) {
-    .pw-intro-stage { height: auto; padding: 24px var(--grid-margin) 0; }
-    .pw-intro-card { position: relative; aspect-ratio: 4 / 3; clip-path: none; }
-    .pw-intro-title { position: static; margin: 0 0 20px; }
-    .pw-intro-stage { display: flex; flex-direction: column; }
-    .pw-intro-title { order: 1; }
-    .pw-intro-card { order: 2; }
-    .pw-intro-meta { order: 3; }
-    .pw-intro-meta { position: static; transform: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 0 0; }
-    .pw-intro-meta > * { opacity: 1; }
-    .pwi-year { margin-left: auto; }
-}
-
-/* ── Proceso: línea de progreso del pin ─────────────────────────────────── */
-.proceso-index { position: relative; }
-.proc-progress { display: block; position: relative; height: 1px; margin-bottom: 26px; background: rgba(255, 253, 243, 0.14); overflow: hidden; }
-.proc-progress i { position: absolute; inset: 0; background: var(--crema); transform: scaleX(0); transform-origin: 0 50%; }
-@media (max-width: 900px) { .proc-progress { display: none; } }
-
-/* ── Footer: entra desde -20% (se recorta dentro de su caja) ─────────────── */
-.footer-global { overflow: hidden; }
-
-@media (prefers-reduced-motion: reduce) {
-    .pw-intro-card { clip-path: none; }
-    .pw-intro-meta > * { opacity: 1; }
-}
