@@ -5,8 +5,11 @@
      · destino → el hero .hero-visual (nombre fijo acá abajo).
      · origen  → la foto del "próximo proyecto" (la nombra project-transition.js
        en el click, y des-nombra el hero para que no haya dos iguales a la vez).
-   El opt-in cross-document (@view-transition) lo inyecta project-transition.js
-   en un <style> aparte para poder desactivarlo en las navegaciones del loader.
+   NOV-2026: el morph está RETIRADO. Nadie inyecta el opt-in @view-transition,
+   así que las reglas ::view-transition-* de abajo quedan inertes. Toda
+   navegación (incluido proyecto → proyecto vía "próximo proyecto") usa las
+   persianas "Curtains: Blinds" de java/page-loader.js. Lo vigente de este
+   archivo son los estilos de .next-project y del line-reveal.
    ============================================================================ */
 
 /* El hero es el destino del morph (nombre fijo; sólo actúa durante una VT). */

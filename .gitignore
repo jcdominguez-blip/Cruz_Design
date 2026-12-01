@@ -17,3 +17,6 @@ Thumbs.db
 
 # Contiene la API key de EnvíaloSimple — NO commitear (vive solo en el server)
 suscribir.php
+
+# Paquetes de deploy
+*.zip
