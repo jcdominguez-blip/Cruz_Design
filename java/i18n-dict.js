@@ -61,6 +61,7 @@ window.CRUZ_I18N = {
     /* ── Proyectos destacados ── */
     'work.eyebrow': 'PROYECTOS SELECCIONADOS',
     'work.title': 'Proyectos destacados.',
+    'work.more': '// MÁS PROYECTOS',
     'work.viewall': 'Ver todos los proyectos',
     'tag.branding': 'Branding',
     'tag.identity': 'Identidad',
@@ -519,6 +520,7 @@ window.CRUZ_I18N = {
     /* ── Proyectos destacados ── */
     'work.eyebrow': 'SELECTED PROJECTS',
     'work.title': 'Featured projects.',
+    'work.more': '// MORE PROJECTS',
     'work.viewall': 'View all projects',
     'tag.branding': 'Branding',
     'tag.identity': 'Identity',

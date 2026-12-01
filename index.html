@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     
-    <link rel="stylesheet" href="/css/style.css?v=50">
+    <link rel="stylesheet" href="/css/style.css?v=51">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
     <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96x96.png?v=2">
@@ -300,10 +300,34 @@
 
     <section class="selected-work dark-version" id="featured-works" data-theme="dark">
         <div class="pw-silk" aria-hidden="true"></div>
+
+        <!-- INTRO (ref. pda.archi): Trenes entra a pantalla completa con el
+             titular encima, se fija y se CONTRAE hasta ser la primera card.
+             Motion: java/featured-work.js → initIntro(). -->
+        <div class="pw-intro" data-pw-intro>
+            <div class="pw-intro-stage">
+                <a class="pw-intro-card" href="/trenescargas" aria-label="Trenes Argentinos Cargas">
+                    <div class="pw-intro-media">
+                        <video class="pw-intro-video" autoplay muted loop playsinline preload="metadata" poster="/img/cover-tac.webp">
+                            <source src="/video/tac-video-proyecto.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <span class="pw-intro-shade" aria-hidden="true"></span>
+                </a>
+                <h2 class="pw-intro-title section-display-title" data-i18n="work.title">Proyectos destacados.</h2>
+                <div class="pw-intro-meta">
+                    <span class="pwi-name">Trenes Argentinos Cargas</span>
+                    <span class="pwi-pill" data-i18n="tag.branding">Branding</span>
+                    <span class="pwi-pill pwi-pill--r" data-i18n="tag.wayfinding">Señalética</span>
+                    <span class="pwi-year">2018 — 2025</span>
+                </div>
+            </div>
+        </div>
+
         <div class="sw-inner">
             <div class="sw-header scroll-reveal" data-rh>
                 <div class="sw-head-row">
-                    <h2 class="sw-title section-display-title" data-split data-i18n="work.title">Proyectos destacados.</h2>
+                    <span class="mono-tag sw-eyebrow" data-i18n="work.more">// MÁS PROYECTOS</span>
                     <a href="/trabajos" class="pw-viewall link-location" data-i18n="work.viewall">Ver todos los proyectos</a>
                 </div>
             </div>
@@ -312,18 +336,6 @@
                  se "abre" al entrar en pantalla (java/featured-work.js) -->
             <div class="pw-grid">
                 <article class="pw-item pw-item--1">
-                    <a class="pw-media" href="/trenescargas" aria-label="Trenes Argentinos Cargas">
-                        <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/tac-index.png" alt="Trenes Argentinos Cargas"></span>
-                    </a>
-                    <a class="pw-info" href="/trenescargas">
-                        <div class="pw-caprow">
-                            <h3 class="pw-name">Trenes Argentinos Cargas</h3>
-                            <span class="pw-cat"><span data-i18n="tag.branding">Branding</span><span data-i18n="tag.identity">Identidad</span><span data-i18n="tag.wayfinding">Señalética</span></span>
-                        </div>
-                        <p class="pw-desc" data-i18n="work.tac.desc">La logística federal requiere un sistema visual que traduzca el rendimiento y la escala de la operación.</p>
-                    </a>
-                </article>
-                <article class="pw-item pw-item--2">
                     <a class="pw-media" href="/fleni-kine" aria-label="Fleni Kine">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/casos/fleni-kine/fleni-01.webp" alt="Fleni Kine"></span>
                     </a>
@@ -335,7 +347,7 @@
                         <p class="pw-desc" data-i18n="work.fleni.desc">Precisión clínica en cada carga de datos: marca y producto digital para la kinesiología de Fleni.</p>
                     </a>
                 </article>
-                <article class="pw-item pw-item--3">
+                <article class="pw-item pw-item--2">
                     <a class="pw-media" href="/crd" aria-label="CRD Capital">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/casos/crd/crd-papeleria.webp" alt="CRD Capital"></span>
                     </a>
@@ -347,7 +359,7 @@
                         <p class="pw-desc" data-i18n="work.crd.desc">Inteligencia financiera sin ruido: marca, branding y web para un gestor de inversiones regulado.</p>
                     </a>
                 </article>
-                <article class="pw-item pw-item--4">
+                <article class="pw-item pw-item--3">
                     <a class="pw-media" href="/sc" aria-label="Municipalidad de San Cristóbal">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/sc-index.png" alt="Municipalidad de San Cristóbal"></span>
                     </a>
@@ -359,7 +371,7 @@
                         <p class="pw-desc" data-i18n="work.sc.desc">Revitalización del escudo y del sistema de marca para una identidad institucional cercana.</p>
                     </a>
                 </article>
-                <article class="pw-item pw-item--5">
+                <article class="pw-item pw-item--4">
                     <a class="pw-media" href="/monotributo-facil" aria-label="Monotributo Fácil">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/casos/monotributo-facil/mf-portada.webp" alt="Monotributo Fácil"></span>
                     </a>
@@ -371,7 +383,7 @@
                         <p class="pw-desc" data-i18n="work.mf.desc">Sacarle el estrés a los impuestos: una marca directa para un servicio contable que vive en WhatsApp.</p>
                     </a>
                 </article>
-                <article class="pw-item pw-item--6">
+                <article class="pw-item pw-item--5">
                     <a class="pw-media" href="/rovex" aria-label="Rovex">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/rovex-index.png" alt="Rovex"></span>
                     </a>
@@ -383,7 +395,7 @@
                         <p class="pw-desc" data-i18n="work.rovex.desc">Identidad sólida para maquinaria vial: precisión industrial traducida a sistema visual.</p>
                     </a>
                 </article>
-                <article class="pw-item pw-item--7">
+                <article class="pw-item pw-item--6">
                     <a class="pw-media" href="/suuam" aria-label="SUUAM">
                         <span class="pw-img-wrap"><img class="pw-img" loading="lazy" decoding="async" src="/img/suuam-index.png" alt="SUUAM"></span>
                     </a>
@@ -522,6 +534,7 @@
                  Pin + cambio de paso: java/proceso.js (GSAP ScrollTrigger). -->
             <div class="proceso-flow" data-proc-flow>
                 <aside class="proceso-index">
+                    <span class="proc-progress" aria-hidden="true"><i></i></span>
                     <ol class="pidx-list">
                         <li class="pidx-item is-active" data-idx="1"><span class="pidx-num">01</span><span class="pidx-name" data-i18n="proc.01.title">Entender</span></li>
                         <li class="pidx-item" data-idx="2"><span class="pidx-num">02</span><span class="pidx-name" data-i18n="proc.02.title">Encontrar la idea</span></li>
@@ -792,6 +805,7 @@
 <script defer src="/java/intro-loader.js?v=24"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 
 <!-- ═══ Motor de animación único: GSAP 3.13 (ScrollTrigger + SplitText, gratis
      desde 3.13). Barba, AutoAnimate, Motion 10, jQuery, Popper y Bootstrap JS
@@ -806,17 +820,16 @@
      secciones siguientes. Si los otros pin-triggers (type.js para why-us)
      se calculan con posiciones viejas, why-us pinea prematuramente y tapa
      servicios. -->
-<script defer src="/java/studio-scroll.js?v=24"></script>
-<script defer src="/java/featured-work.js?v=24"></script>
+<script defer src="/java/studio-scroll.js?v=25"></script>
+<script defer src="/java/featured-work.js?v=25"></script>
 <script defer src="/java/services-accordion.js?v=24"></script>
 <script defer src="/java/text-reveal.js?v=24"></script>
 <script defer src="/java/reveal-headers.js?v=24"></script>
-<script defer src="/java/split-reveal.js?v=24"></script>
 <script defer src="/java/type.js?v=24"></script>
 <script defer src="/java/cursor-preview.js?v=24"></script>
 <script defer src="/java/theme-watcher.js?v=24"></script>
 <script defer src="/java/faq.js?v=25"></script>
-<script defer src="/java/proceso.js?v=5"></script>
+<script defer src="/java/proceso.js?v=6"></script>
 
 <a href="https://wa.me/5491161105751?text=Hola%20Cruz%20Estudio,%20me%20gustaría%20consultar%20por%20un%20proyecto." class="whatsapp-fixed" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:nav.whatsapp" aria-label="Contacto por WhatsApp">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -826,7 +839,8 @@
 <script defer src="/java/nav-contrast.js?v=24"></script>
 <script defer src="/java/cursor.js?v=26"></script>
 <script defer src="/java/lib/lenis.min.js?v=24"></script>
-<script defer src="/java/smooth-scroll.js?v=25"></script>
+<script defer src="/java/smooth-scroll.js?v=26"></script>
+<script defer src="/java/pda-scroll.js?v=1"></script>
 <!-- Reveal del footer: columnas fade-in-up con stagger + línea "line draw"
      (mismo recurso que about/metodología) -->
 <script>
@@ -855,7 +869,6 @@
     els.forEach(function (e) { io.observe(e); });
 })();
 </script>
-<script defer src="/java/motion-fx.js?v=2"></script>
 <script defer src="/java/site-footer.js?v=2"></script>
 </body>
 </html>
