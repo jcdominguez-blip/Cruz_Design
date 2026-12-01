@@ -4,6 +4,7 @@
 
 # Editor / herramientas
 .claude/
+.mcp.json
 .agents/
 .vscode/
 .idea/
@@ -20,3 +21,6 @@ suscribir.php
 
 # Paquetes de deploy
 *.zip
+
+# Dependencias npm (las libs que usa el sitio se copian a java/lib)
+node_modules/

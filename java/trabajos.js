@@ -33,9 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => setView(btn.getAttribute('data-view')));
     });
 
-    // Vista por defecto: EXPLORAR (inmersiva) en TODOS los dispositivos.
-    if (window.CruzCanvas) setView('canvas');
-    else setView('grid');
+    // Vista por defecto (propuesta-mejoras-2026): LISTA = índice completo de
+    // casos, sin repeticiones y con preview al hover. EXPLORAR queda a un click.
+    setView('list');
 
     /* ---------- 2. MENÚ HAMBURGUESA (match index) ---------- */
     const menuToggle = document.getElementById('mobile-menu');

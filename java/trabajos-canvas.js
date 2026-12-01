@@ -35,6 +35,21 @@
 
     // ── DATOS: 13 proyectos (portada + copy provisto + link al case) ──
     var CX_PROJECTS = [
+        { num: '14', img: '/img/casos/crd/crd-papeleria.webp', href: '/crd',
+          client: 'CRD Capital',
+          title: 'Inteligencia financiera sin ruido.',
+          desc: 'Marca gráfica, branding y web UX/UI para un gestor de inversiones regulado por la CNV: claridad visual como argumento de confianza.',
+          ficha: ['Branding', 'UX/UI Web', '2026'] },
+        { num: '15', img: '/img/casos/monotributo-facil/mf-portada.webp', href: '/monotributo-facil',
+          client: 'Monotributo Fácil',
+          title: 'Sacarle el estrés a los impuestos.',
+          desc: 'Marca, branding y estrategia de comunicación para un servicio contable que vive en WhatsApp: velocidad en el trato, seriedad en cada operación.',
+          ficha: ['Branding', 'Comunicación', '2026'] },
+        { num: '16', img: '/img/casos/fleni-kine/fleni-01.webp', href: '/fleni-kine',
+          client: 'Fleni Kine',
+          title: 'Precisión clínica en cada carga de datos.',
+          desc: 'Marca gráfica y producto UX/UI para digitalizar el registro de pacientes del área de kinesiología de Fleni.',
+          ficha: ['Marca', 'Producto UX/UI', '2026'] },
         { num: '01', img: '/img/cover-tac.jpg', href: '/trenescargas',
           client: 'Trenes Argentinos Cargas',
           title: 'Sistematización visual para la mayor red logística nacional.',
@@ -104,6 +119,15 @@
 
     // Traducción EN de los proyectos (title · desc · ficha). Se aplica sobre CX_PROJECTS.
     var CX_PROJECTS_EN = {
+        '14': { title: 'Financial intelligence without the noise.',
+                desc: 'Logo, branding and UX/UI website for a CNV-regulated investment manager: visual clarity as the case for trust.',
+                ficha: ['Branding', 'UX/UI Web', '2026'] },
+        '15': { title: 'Taking the stress out of taxes.',
+                desc: 'Brand, branding and communication strategy for an accounting service that lives on WhatsApp: fast in every chat, rigorous in every transaction.',
+                ficha: ['Branding', 'Communication', '2026'] },
+        '16': { title: 'Clinical precision in every data entry.',
+                desc: 'Logo and UX/UI product to digitize patient records for Fleni’s physiotherapy department.',
+                ficha: ['Logo', 'Product UX/UI', '2026'] },
         '01': { title: 'Visual systematization for the country’s largest logistics network.',
                 desc: 'We developed a robust, scalable visual ecosystem that unifies the entity’s communication, projecting absolute order, institutional weight and operational efficiency.',
                 ficha: ['Branding', 'Web Design', '2025'] },

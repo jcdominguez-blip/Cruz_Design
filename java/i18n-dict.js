@@ -7,8 +7,8 @@
 window.CRUZ_I18N = {
   es: {
     /* ── Meta ── */
-    'meta.title': 'Cruz Estudio',
-    'meta.desc': 'Somos un estudio especializado en identidades corporativas, con experiencia en proyectos destacados como Trenes Argentinos Cargas, la Municipalidad de San Cristóbal Y Unión Ferroviaria entre otras empresas y organizacines.',
+    'meta.title': 'Cruz Estudio — Branding y estrategia para sectores complejos',
+    'meta.desc': 'Estudio de branding en Buenos Aires. Identidad, estrategia y producto digital para instituciones, industria, finanzas y salud: Trenes Argentinos Cargas, Fleni, CRD Capital y más.',
 
     /* ── Loader intro ── */
     'loader.desc': 'Cruz Estudio — diseño y estrategia visual. Construimos identidades sólidas: branding, sistemas visuales y experiencias digitales para marcas que buscan conectar, competir y perdurar.',
@@ -34,10 +34,10 @@ window.CRUZ_I18N = {
     'hero.s2.l2': 'estrategia para que',
     'hero.s2.l3': 'tu marca <span class="hl">compita</span>.',
     // Hero estático 2026 (titular único + bajada)
-    'hero.title.l1': 'Estudio de branding y comunicación.',
-    'hero.title.l2': 'Integramos diseño y estrategia para',
-    'hero.title.l3': 'potenciar marcas.',
-    'hero.lead': 'Transformamos y desarrollamos marcas para las empresas que construyen el futuro de la tecnología, la cultura y la innovación.',
+    'hero.title.l1': 'Branding para sectores complejos.',
+    'hero.title.l2': 'Convertimos lo técnico en',
+    'hero.title.l3': 'marcas claras.',
+    'hero.lead': 'Estrategia, identidad y producto digital para instituciones, industria, finanzas y salud. De Trenes Argentinos Cargas a Fleni.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICk EN LA ESFERA]',
 
@@ -68,6 +68,12 @@ window.CRUZ_I18N = {
     'tag.govbrand': 'Marca gestión',
     'tag.visualsystem': 'Sistema visual',
     'tag.digital': 'Digital',
+    'tag.uxui': 'UX/UI',
+    'tag.commstrat': 'Estrategia de comunicación',
+    'tag.product': 'Producto UX/UI',
+    'work.crd.desc': 'Inteligencia financiera sin ruido: marca, branding y web para un gestor de inversiones regulado.',
+    'work.mf.desc': 'Sacarle el estrés a los impuestos: una marca directa para un servicio contable que vive en WhatsApp.',
+    'work.fleni.desc': 'Precisión clínica en cada carga de datos: marca y producto digital para la kinesiología de Fleni.',
     'tag.industrial': 'Industrial',
     'work.tac.desc': 'La logística federal requiere un sistema visual que traduzca el rendimiento y la escala de la operación.',
     'work.sc.desc': 'Revitalización del escudo y del sistema de marca para una identidad institucional cercana.',
@@ -400,13 +406,49 @@ window.CRUZ_I18N = {
     'consulta.modal.home': 'VOLVER AL INICIO',
     'consulta.modal.close': 'CERRAR',
 
+
+    /* ── Casos v2 (CRD · Monotributo Fácil · Fleni Kine) ── */
+    "case.sector": "Sector",
+    "case.scope": "Alcance",
+    "case.live": "Ver sitio en vivo",
+    "case.about": "Presentación del caso",
+    "case.problem": "El problema a resolver",
+    "case.solution": "La resolución",
+    "p.crd.sector": "Finanzas & inversiones",
+    "p.crd.thesis": "Inteligencia financiera sin ruido",
+    "p.crd.lead": "Construir claridad donde el mercado solo ofrece pantallas complejas.",
+    "p.crd.scope0": "Marca gráfica",
+    "p.crd.scope1": "Branding",
+    "p.crd.scope2": "Diseño UX/UI Web",
+    "p.crd.t1": "CRD es un gestor de inversiones regulado por la Comisión Nacional de Valores que propone una lógica distinta para el ahorrista: carteras administradas por planes según el horizonte de cada persona (<em>Resguardo</em>, <em>Equilibrio</em> y <em>Expansión</em>), con rebalanceo profesional y acompañamiento humano real. En lugar de ofrecer un catálogo abrumador de instrumentos financieros, CRD ordena la foto patrimonial para que el usuario decida con tranquilidad y control.",
+    "p.crd.t2": "El mercado financiero minorista oscila entre dos extremos poco efectivos: plataformas saturadas de gráficos que paralizan a quien busca invertir, o bancos tradicionales percibidos como distantes y burocráticos. CRD necesitaba nacer con una identidad institucional sólida que respaldara su marco regulatorio (CNV, BCR, Caja de Valores) sin resultar fría, y con una web capaz de explicar en segundos por qué invertir por planes es más simple y seguro que hacerlo en soledad.",
+    "p.crd.t3": "Diseñamos el ecosistema completo de punta a punta: marca gráfica, sistema de branding y arquitectura web UX/UI. Construimos una firma institucional sobria y directa, apoyada en una grilla editorial limpia y una jerarquía tipográfica que traduce conceptos financieros complejos en decisiones entendibles. El sitio web ordena los tres planes de inversión, transparenta la regulación y muestra el producto en acción sin fricción, convirtiendo la claridad visual en el principal argumento de confianza comercial.",
+    "p.monotributo-facil.sector": "Servicios contables digitales",
+    "p.monotributo-facil.thesis": "Sacarle el estrés a los impuestos",
+    "p.monotributo-facil.lead": "Cercanía inmediata con respaldo profesional real.",
+    "p.monotributo-facil.scope0": "Marca gráfica",
+    "p.monotributo-facil.scope1": "Branding",
+    "p.monotributo-facil.scope2": "Estrategia de comunicación",
+    "p.monotributo-facil.scope3": "Estilo de comunicación",
+    "p.monotributo-facil.t1": "Monotributo Fácil resuelve un dolor cotidiano de miles de trabajadores independientes y emprendedores en Argentina: facturar con CAE oficial, consultar deudas en ARCA/AFIP, generar VEPs y recibir alertas sin instalar aplicaciones ni pelear con portales engorrosos. Todo ocurre directo desde WhatsApp, con la supervisión real de contadores públicos matriculados.",
+    "p.monotributo-facil.t2": "El rubro contable suele quedar atrapado entre la solemnidad intimidante de los estudios tradicionales y la informalidad de soluciones digitales que generan desconfianza al momento de compartir datos fiscales sensibles. Monotributo Fácil necesitaba construir una identidad y una voz capaces de comunicar dos cosas a la vez: velocidad absoluta en el trato diario y seriedad técnica detrás de cada operación.",
+    "p.monotributo-facil.t3": "Desarrollamos desde cero la marca gráfica, el sistema de branding, la estrategia y el estilo gráfico de comunicación. Planteamos una identidad clara, directa y desprovista de tecnicismos innecesarios, estructurada para rendir en el entorno donde vive el producto: pantallas móviles, chats y campañas digitales. La narrativa y el código visual ponen el foco en el alivio operativo —<em>«en segundos, sin vueltas y con contadores reales»</em>— logrando diferenciarse de inmediato en un mercado saturado de mensajes grises.",
+    "p.fleni-kine.sector": "Salud & producto digital",
+    "p.fleni-kine.thesis": "Precisión clínica en cada carga de datos",
+    "p.fleni-kine.lead": "Digitalizar el trabajo cotidiano del kinesiólogo sin sumar fricción.",
+    "p.fleni-kine.scope0": "Diseño de marca gráfica",
+    "p.fleni-kine.scope1": "Diseño de producto (UX/UI)",
+    "p.fleni-kine.t1": "Fleni Kine es una aplicación interna desarrollada para el sector de kinesiología con un objetivo operativo concreto: reemplazar los formularios tradicionales de carga y registro de pacientes por una herramienta digital ágil, estructurada y confiable.",
+    "p.fleni-kine.t2": "Los formularios manuales o rígidos ralentizan la atención clínica, multiplican errores de carga y dispersan información crítica en el seguimiento diario de cada paciente. El desafío no era solo crear una interfaz «prolija», sino diseñar un producto que respondiera al ritmo real del consultorio —donde cada segundo cuenta— acompañado de una marca gráfica alineada al estándar de excelencia médica de la institución.",
+    "p.fleni-kine.t3": "Abordamos el proyecto unificando diseño de marca gráfica y diseño de producto (UX/UI). Creamos una firma visual clara, sobria y contemporánea que integra el producto dentro del universo de salud, y diseñamos flujos de carga intuitivos, limpios y libres de ruido visual. Cada pantalla prioriza la legibilidad, la jerarquía de campos y la rapidez de registro para que el profesional concentre su atención en el paciente y no en el sistema.",
+
     /* @@ES_END@@ — insertar nuevas páginas ANTES de esta línea */
   },
 
   en: {
     /* ── Meta ── */
-    'meta.title': 'Cruz Estudio — Strategic branding & visual design',
-    'meta.desc': 'We are a studio specialized in corporate identities, with experience on standout projects such as Trenes Argentinos Cargas, the Municipality of San Cristóbal and Unión Ferroviaria, among other companies and organizations.',
+    'meta.title': 'Cruz Estudio — Branding and strategy for complex industries',
+    'meta.desc': 'Branding studio in Buenos Aires. Identity, strategy and digital product for institutions, industry, finance and healthcare: Trenes Argentinos Cargas, Fleni, CRD Capital and more.',
 
     /* ── Loader intro ── */
     'loader.desc': 'Cruz Estudio — visual design and strategy. We build solid identities: branding, visual systems and digital experiences for brands that want to connect, compete and endure.',
@@ -432,10 +474,10 @@ window.CRUZ_I18N = {
     'hero.s2.l2': 'strategy so your',
     'hero.s2.l3': 'brand can <span class="hl">compete</span>.',
     // Static hero 2026 (single headline + lead)
-    'hero.title.l1': 'A branding and communication studio.',
-    'hero.title.l2': 'We integrate design and strategy',
-    'hero.title.l3': 'to power brands.',
-    'hero.lead': 'We transform and develop brands for the companies building the future of technology, culture and innovation.',
+    'hero.title.l1': 'Branding for complex industries.',
+    'hero.title.l2': 'We turn the technical',
+    'hero.title.l3': 'into clear brands.',
+    'hero.lead': 'Strategy, identity and digital product for institutions, industry, finance and healthcare. From Trenes Argentinos Cargas to Fleni.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICK THE SPHERE]',
 
@@ -466,6 +508,12 @@ window.CRUZ_I18N = {
     'tag.govbrand': 'Government brand',
     'tag.visualsystem': 'Visual system',
     'tag.digital': 'Digital',
+    'tag.uxui': 'UX/UI',
+    'tag.commstrat': 'Communication strategy',
+    'tag.product': 'Product UX/UI',
+    'work.crd.desc': 'Financial intelligence without the noise: brand, branding and website for a regulated investment manager.',
+    'work.mf.desc': 'Taking the stress out of taxes: a direct brand for an accounting service that lives on WhatsApp.',
+    'work.fleni.desc': 'Clinical precision in every data entry: brand and digital product for Fleni’s physiotherapy department.',
     'tag.industrial': 'Industrial',
     'work.tac.desc': 'Federal logistics demands a visual system that conveys the performance and scale of the operation.',
     'work.sc.desc': 'A revitalized coat of arms and brand system for a closer institutional identity.',
@@ -797,6 +845,42 @@ window.CRUZ_I18N = {
     'consulta.modal.body': 'Your message is with us now. We’ll write to you within 24–48 business hours to arrange a first conversation.',
     'consulta.modal.home': 'BACK TO HOME',
     'consulta.modal.close': 'CLOSE',
+
+
+    /* ── Case v2 (CRD · Monotributo Fácil · Fleni Kine) ── */
+    "case.sector": "Industry",
+    "case.scope": "Scope",
+    "case.live": "Visit live site",
+    "case.about": "About the project",
+    "case.problem": "The challenge",
+    "case.solution": "The solution",
+    "p.crd.sector": "Finance & investments",
+    "p.crd.thesis": "Financial intelligence without the noise",
+    "p.crd.lead": "Building clarity where the market only offers complex screens.",
+    "p.crd.scope0": "Logo design",
+    "p.crd.scope1": "Branding",
+    "p.crd.scope2": "UX/UI web design",
+    "p.crd.t1": "CRD is an investment manager regulated by Argentina’s National Securities Commission that offers savers a different approach: portfolios managed through plans based on each person’s time horizon (<em>Resguardo</em>, <em>Equilibrio</em> and <em>Expansión</em>), with professional rebalancing and real human guidance. Instead of an overwhelming catalog of financial instruments, CRD organizes the full picture of your assets so you can decide with peace of mind and control.",
+    "p.crd.t2": "Retail finance swings between two ineffective extremes: platforms crowded with charts that paralyze would-be investors, or traditional banks seen as distant and bureaucratic. CRD needed to launch with a solid institutional identity that backed its regulatory framework (CNV, BCR, Caja de Valores) without feeling cold, and a website able to explain in seconds why investing through plans is simpler and safer than going it alone.",
+    "p.crd.t3": "We designed the entire ecosystem end to end: logo, branding system and UX/UI web architecture. We built a restrained, direct institutional signature, supported by a clean editorial grid and a typographic hierarchy that turns complex financial concepts into understandable decisions. The website lays out the three investment plans, makes the regulation transparent and shows the product in action without friction, turning visual clarity into the main argument for commercial trust.",
+    "p.monotributo-facil.sector": "Digital accounting services",
+    "p.monotributo-facil.thesis": "Taking the stress out of taxes",
+    "p.monotributo-facil.lead": "Instant closeness with real professional backing.",
+    "p.monotributo-facil.scope0": "Logo design",
+    "p.monotributo-facil.scope1": "Branding",
+    "p.monotributo-facil.scope2": "Communication strategy",
+    "p.monotributo-facil.scope3": "Communication style",
+    "p.monotributo-facil.t1": "Monotributo Fácil solves an everyday pain point for thousands of freelancers and entrepreneurs in Argentina: issuing official invoices, checking tax debts with the tax authority (ARCA/AFIP), generating payment slips and receiving alerts without installing apps or fighting clunky portals. Everything happens directly on WhatsApp, supervised by real certified public accountants.",
+    "p.monotributo-facil.t2": "Accounting tends to be stuck between the intimidating formality of traditional firms and the informality of digital solutions that feel untrustworthy when sharing sensitive tax data. Monotributo Fácil needed an identity and a voice able to convey two things at once: absolute speed in everyday interactions and technical rigor behind every transaction.",
+    "p.monotributo-facil.t3": "We developed the logo, branding system, strategy and visual communication style from scratch. We proposed a clear, direct identity free of unnecessary jargon, built to perform where the product lives: mobile screens, chats and digital campaigns. The narrative and visual code focus on operational relief —<em>“in seconds, no hassle, with real accountants”</em>— standing out immediately in a market full of gray messaging.",
+    "p.fleni-kine.sector": "Healthcare & digital product",
+    "p.fleni-kine.thesis": "Clinical precision in every data entry",
+    "p.fleni-kine.lead": "Digitizing the physiotherapist’s daily work without adding friction.",
+    "p.fleni-kine.scope0": "Logo design",
+    "p.fleni-kine.scope1": "Product design (UX/UI)",
+    "p.fleni-kine.t1": "Fleni Kine is an internal app developed for the physiotherapy department with a concrete operational goal: replacing traditional patient intake and record forms with an agile, structured and reliable digital tool.",
+    "p.fleni-kine.t2": "Manual or rigid forms slow down clinical care, multiply data entry errors and scatter critical information in each patient’s daily follow-up. The challenge was not just to create a “neat” interface, but to design a product that matched the real pace of the practice —where every second counts— together with a logo aligned with the institution’s standard of medical excellence.",
+    "p.fleni-kine.t3": "We approached the project by bringing together logo design and product design (UX/UI). We created a clear, restrained and contemporary visual signature that places the product within the healthcare world, and designed intuitive, clean data entry flows free of visual noise. Every screen prioritizes legibility, field hierarchy and speed of entry so professionals can focus on the patient, not the system.",
 
     /* @@EN_END@@ — insertar nuevas páginas ANTES de esta línea */
   }

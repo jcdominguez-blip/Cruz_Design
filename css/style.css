@@ -2659,6 +2659,11 @@ html.reveal-fallback [data-rh].visible .section-display-title .text-reveal > spa
     .pw-item--2 { grid-column: 8 / 13; margin-top: 120px; }
     .pw-item--3 { grid-column: 1 / 6; }
     .pw-item--4 { grid-column: 8 / 13; margin-top: 120px; }
+    .pw-item--5 { grid-column: 1 / 6; }
+    .pw-item--6 { grid-column: 8 / 13; margin-top: 120px; }
+    /* 7º (impar): cierra la grilla centrado y un poco más ancho */
+    .pw-item--7 { grid-column: 3 / 11; margin-top: 40px; }
+    .pw-item--7 .pw-media { aspect-ratio: 16 / 9; }
 
     .pw-item .pw-media { aspect-ratio: 4 / 3; }
 }

@@ -1,32 +1,16 @@
 /* ============================================================================
-   VIEW TRANSITIONS — morph foto→header entre páginas de proyecto (pda.archi).
+   VIEW TRANSITIONS — morph foto de card → hero del caso.
    ----------------------------------------------------------------------------
    El elemento compartido se llama 'project-media':
-     · destino → el hero .hero-visual (nombre fijo acá abajo).
-     · origen  → la foto del "próximo proyecto" (la nombra project-transition.js
-       en el click, y des-nombra el hero para que no haya dos iguales a la vez).
-   NOV-2026: el morph está RETIRADO. Nadie inyecta el opt-in @view-transition,
-   así que las reglas ::view-transition-* de abajo quedan inertes. Toda
-   navegación (incluido proyecto → proyecto vía "próximo proyecto") usa las
-   persianas "Curtains: Blinds" de java/page-loader.js. Lo vigente de este
-   archivo son los estilos de .next-project y del line-reveal.
+     · destino → el hero del caso (nombre fijo acá abajo).
+     · origen  → la imagen de la card clickeada (la nombra java/page-loader.js
+       en el click y des-nombra el hero propio para que no haya dos iguales).
+   El opt-in @view-transition y las curvas/duraciones viven en page-loader.js
+   (propuesta-mejoras-2026), junto con la revelación por el signo de Cruz.
    ============================================================================ */
 
 /* El hero es el destino del morph (nombre fijo; sólo actúa durante una VT). */
-.hero-visual, .projv2-hero-image { view-transition-name: project-media; }
-
-/* Curva y duración del morph del media compartido. */
-::view-transition-group(project-media) {
-    animation-duration: 0.74s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(project-media),
-::view-transition-new(project-media) {
-    animation-duration: 0.74s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* La raíz (resto de la página) hace un fade corto por debajo del morph. */
-::view-transition-group(root) { animation-duration: 0.5s; }
+.hero-visual, .projv2-hero-image, .cv-hero-media { view-transition-name: project-media; }
 
 /* ── Sección "próximo proyecto" ──────────────────────────────────────────── */
 .next-project {

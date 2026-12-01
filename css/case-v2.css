@@ -1,0 +1,227 @@
+/* ============================================================================
+   CASO v2 — plantilla de caso de estudio (propuesta-mejoras-2026).
+   Referencias: Motto (marquesina con el nombre + ficha + media que se expande
+   al scrollear), Gretel (lectura larga y sobria), Obys (la cruz como firma).
+   Se apoya en styleproyect.css + proyecto-grid.css (tokens .pg-case).
+   Todo aislado bajo .cv-* para no tocar las fichas existentes.
+   ============================================================================ */
+
+.cv-page {
+    --cv-margin: clamp(20px, 5vw, 96px);
+    --cv-gap: clamp(16px, 2.2vw, 40px);
+    --cv-crema: #FFFDF3;
+    --cv-mut: rgba(255, 253, 243, 0.56);
+    --cv-line: rgba(255, 253, 243, 0.16);
+    --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color: var(--cv-crema);
+}
+
+/* ── Marquesina con el nombre del proyecto ─────────────────────────────── */
+.cv-hero { padding-top: clamp(96px, 12vh, 140px); }
+.cv-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--cv-line);
+    padding-bottom: clamp(8px, 1.2vw, 18px);
+}
+.cv-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    font-size: clamp(4.2rem, 13vw, 15rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    animation: cv-marquee 34s linear infinite;
+    will-change: transform;
+}
+.cv-marquee-track > span { display: inline-block; padding-right: 0.06em; }
+.cv-cross {
+    display: inline-block;
+    width: 0.42em; height: 0.42em;
+    flex: 0 0 auto;
+    color: var(--cv-crema);
+    animation: cv-spin 12s linear infinite;
+}
+@keyframes cv-marquee { to { transform: translateX(-50%); } }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+
+/* ── Intro: tesis + ficha ─────────────────────────────────────────────── */
+.cv-intro {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: clamp(36px, 5vw, 80px) var(--cv-margin) clamp(48px, 6vw, 96px);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--cv-gap);
+    row-gap: 40px;
+    align-items: start;
+}
+.cv-thesis { grid-column: 1 / 8; }
+.cv-eyebrow {
+    font-family: "cofo-sans-mono-variable", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cv-mut);
+    margin: 0 0 22px;
+}
+.cv-thesis h1 {
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0;
+    text-wrap: balance;
+}
+.cv-thesis .cv-lead {
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--cv-mut);
+    margin: 24px 0 0;
+    max-width: 34ch;
+}
+.cv-meta {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: 24px;
+    margin: 0;
+}
+.cv-meta dt {
+    font-family: "cofo-sans-mono-variable", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cv-mut);
+    margin-bottom: 8px;
+}
+.cv-meta dd { margin: 0; font-weight: 500; line-height: 1.45; }
+.cv-meta ul { list-style: none; margin: 0; padding: 0; }
+.cv-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Media principal: arranca dentro de los márgenes y se expande ─────── */
+.cv-hero-media {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 92vh;
+    overflow: hidden;
+    background: var(--cv-bg, #111);
+    clip-path: inset(0 var(--cv-margin) round 6px);
+}
+.cv-hero-media.is-full { clip-path: inset(0 0 round 0); }
+.cv-hero-media img,
+.cv-hero-media video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.cv-hero-media.is-contain img,
+.cv-hero-media.is-contain video { object-fit: contain; }
+
+/* ── Texto del caso: presentación / problema / resolución ─────────────── */
+.cv-text {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: clamp(72px, 10vw, 170px) var(--cv-margin);
+    display: grid;
+    gap: clamp(48px, 6vw, 96px);
+}
+.cv-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--cv-gap);
+    border-top: 1px solid var(--cv-line);
+    padding-top: 22px;
+}
+.cv-row h2 {
+    grid-column: 1 / 4;
+    font-family: "cofo-sans-mono-variable", ui-monospace, monospace;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cv-mut);
+    margin: 6px 0 0;
+}
+.cv-row h2 span { color: var(--cv-crema); margin-right: 10px; }
+.cv-row p {
+    grid-column: 5 / 12;
+    font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* ── Galería ──────────────────────────────────────────────────────────── */
+.cv-gallery {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 0 var(--cv-margin) clamp(72px, 10vw, 170px);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--cv-gap);
+}
+.cv-fig {
+    grid-column: 1 / -1;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ar, 16 / 9);
+    background: var(--bg, #161616);
+    border-radius: 4px;
+}
+.cv-fig.half { grid-column: span 6; }
+.cv-fig img, .cv-fig video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.cv-fig.is-contain img { object-fit: contain; }
+
+/* ── Link al sitio en vivo ────────────────────────────────────────────── */
+.cv-live {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--cv-line);
+    border-bottom: 1px solid var(--cv-line);
+    color: var(--cv-crema);
+    text-decoration: none;
+    font-family: "cofo-sans-mono-variable", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.cv-live strong {
+    font-family: "Geist", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 3.4rem);
+    letter-spacing: -0.03em;
+    text-transform: none;
+    transition: transform .6s var(--cv-ease);
+}
+.cv-live:hover strong { transform: translateX(-12px); }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+    .cv-thesis, .cv-meta { grid-column: 1 / -1; }
+    .cv-meta { grid-template-columns: 1fr 1fr; }
+    .cv-row h2, .cv-row p { grid-column: 1 / -1; }
+    .cv-row h2 { margin-bottom: 14px; }
+    .cv-fig.half { grid-column: 1 / -1; }
+    .cv-hero-media { aspect-ratio: 4 / 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-marquee-track, .cv-cross { animation: none; }
+    .cv-hero-media { clip-path: none; }
+}

@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
    //    es nombre propio, no se traduce). El idioma se sincroniza con el switch
    //    del nav vía localStorage 'cruz-lang', igual que trabajos-canvas.js/about.js.
     const PROJECTS = [
+      { label: 'FINANZAS · UX/UI',        labelEn: 'FINANCE · UX/UI',       title: 'CRD Capital',                    desc: 'Inteligencia financiera sin ruido.',           descEn: 'Financial intelligence without the noise.',     img: '/img/casos/crd/crd-papeleria.webp', url: '/crd' },
+      { label: 'IDENTIDAD · COMUNICACIÓN', labelEn: 'IDENTITY · COMMUNICATION', title: 'Monotributo Fácil',           desc: 'Sacarle el estrés a los impuestos.',          descEn: 'Taking the stress out of taxes.',               img: '/img/casos/monotributo-facil/mf-portada.webp', url: '/monotributo-facil' },
+      { label: 'SALUD · PRODUCTO',        labelEn: 'HEALTHCARE · PRODUCT',  title: 'Fleni Kine',                     desc: 'Precisión clínica en cada carga de datos.',   descEn: 'Clinical precision in every data entry.',       img: '/img/casos/fleni-kine/fleni-01.webp', url: '/fleni-kine' },
       { label: 'BRANDING · IDENTIDAD',   labelEn: 'BRANDING · IDENTITY',   title: 'Trenes Argentinos Cargas',       desc: 'Rediseño del sistema visual ferroviario.',    descEn: 'Redesign of the railway visual system.',        img: '/img/tac-index.png',            url: '/trenescargas' },
       { label: 'MARCA GESTIÓN',          labelEn: 'GOVERNMENT BRANDING',   title: 'Municipalidad de San Cristóbal', desc: 'Revitalización del escudo y marca gestión.',  descEn: 'Revitalization of the crest and civic brand.',  img: '/img/sc-index.png',             url: '/sc' },
       { label: 'BRANDING · IDENTIDAD',   labelEn: 'BRANDING · IDENTITY',   title: 'SUUAM',                          desc: 'Identidad de alto rendimiento gráfico.',      descEn: 'High-performance graphic identity.',            img: '/img/suuam-index.png',          url: '/suuam' },
@@ -558,7 +561,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // (snapshot) hacia la forma destino → se retoma suave tras abrir/cerrar card.
     // Híbrido: formas geométricas por morph de vértices (cruz/diamante/cubo) +
     // modelos 3D reales (cara, cerebro) re-muestreados. Vuelve a la esfera entre cada una.
-    const MORPH_SEQ  = ['cross', 'sphere', 'face', 'sphere', 'brain', 'sphere', 'diamond', 'sphere', 'cube', 'sphere'];
+    // propuesta-mejoras-2026: fuera 'face' (modelo de terceros, CC BY) y 'brain'
+    // (licencia sin confirmar). El keyvisual queda 100% propio: signo de cruz
+    // + formas geométricas.
+    const MORPH_SEQ  = ['cross', 'sphere', 'diamond', 'sphere', 'cross', 'sphere', 'cube', 'sphere'];
     const MORPH_HOLD = 3.0;    // segundos que se sostiene cada forma
     const MORPH_TIME = 1.15;   // segundos de la transición
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -596,7 +602,8 @@ document.addEventListener("DOMContentLoaded", () => {
         modelReady[name] = true;
       }).catch(err => { if (window.console) console.warn('[hero] no cargó morph (' + name + '):', err); });
     }
-    Object.keys(MODELS).forEach(loadModel);
+    // Solo se bajan los modelos que estén en la secuencia (hoy ninguno).
+    Object.keys(MODELS).filter(n => MORPH_SEQ.indexOf(n) !== -1).forEach(loadModel);
 
     let morphActive = false, morphTween = null, morphTimer = null;
     let seqIdx = 0, pendingTarget = null, curShapeName = 'sphere';
