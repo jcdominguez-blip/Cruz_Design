@@ -1,36 +1,33 @@
 /* ==========================================================================
-   PAGE TRANSITION — "Signo Cruz" (propuesta-mejoras-2026).
+   PAGE TRANSITION — "Fundido editorial" (ref. pda.archi).
    --------------------------------------------------------------------------
-   Reemplaza a las persianas "Curtains: Blinds" (ver commit f969898).
-   Un solo lenguaje, con dos niveles:
+   Sutil y fluida: sin cortinas ni máscaras.
+     · SALIDA  · la página actual se desvanece rápido y sube apenas.
+     · ENTRADA · la nueva aparece con un fundido corto subiendo desde abajo;
+                 encima corren los reveals propios de cada página (titulares
+                 por línea, imágenes que se abren) → se siente continuo.
 
-   1) VIEW TRANSITIONS nativas entre documentos (Chrome/Edge 126+, Safari 18.2+)
-      · Navegación general: la página nueva se revela A TRAVÉS del signo de
-        Cruz Estudio, que crece desde el centro hasta cubrir todo (máscara).
-        La vieja retrocede apenas (escala + opacidad).
-      · Card de proyecto → caso: la imagen de la card VIAJA y se convierte en
-        el hero del caso (elemento compartido 'project-media'). Root con
-        fundido corto para no competir con el morph.
-      · Sin interceptar clicks: navegación nativa = back/forward, prefetch y
-        bfcache funcionan como siempre.
-
-   2) FALLBACK JS (Firefox y navegadores sin VT entre documentos)
-      · Salida: un panel tinta cubre la pantalla con el mismo signo creciendo.
-      · Entrada: la página nace cubierta y el signo se contrae hasta desaparecer.
+   1) VIEW TRANSITIONS nativas entre documentos (Chrome/Edge 126+, Safari 18.2+).
+      Sin interceptar clicks: back/forward, prefetch y bfcache intactos.
+   2) FALLBACK (Firefox y otros): el mismo fundido con Web Animations API.
       Handoff por sessionStorage (FLAG).
-
    Extra: speculation rules (prefetch al hover) → navegación casi instantánea.
-   Reduced motion → navegación directa, sin efectos.
+   Reduced motion → navegación directa.
+
+   MORPH = true reactiva el "elemento compartido" (la imagen de la card viaja
+   al hero del caso). Hoy apagado a pedido: se busca la transición más sutil.
    ========================================================================== */
 (function () {
     'use strict';
 
-    const FLAG = 'cruz-page-transitioning';     // fallback: la próxima página entra cubierta
+    const FLAG = 'cruz-page-transitioning';     // fallback: la próxima página entra oculta
     const PFLAG = 'cruz-vt-project';            // VT: la navegación fue card → caso
-    const COLOR = '#1D1E1C';                    // tinta institucional
-    const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
-    const OUT_MS = 720;
-    const IN_MS = 680;
+    const MORPH = false;
+    const EASE_OUT = 'cubic-bezier(0.4, 0, 1, 1)';      // salida: acelera y se va
+    const EASE_IN = 'cubic-bezier(0.22, 1, 0.36, 1)';   // entrada: llega y se asienta
+    const OUT_MS = 380;
+    const IN_MS = 750;
+    const IN_DELAY = 140;
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const VT = !reduce && ('onpagereveal' in window) &&
@@ -42,10 +39,6 @@
     const BASE = selfScript
         ? selfScript.src.replace(/java\/page-loader\.js(\?.*)?$/, '')
         : (location.origin + '/');
-    const MARK = BASE + 'img/signo-cruz.svg';
-    // El rombo central del signo está en (50%, 59.5%) del SVG: anclando la
-    // máscara ahí, al crecer queda siempre centrado y termina cubriendo todo.
-    const MASK_POS = '50% 59.5%';
 
     // Elementos que, por CSS, ya se llaman 'project-media' (heroes de caso).
     const NAMED_SEL = '.hero-visual, .projv2-hero-image, .cv-hero-media';
@@ -54,11 +47,6 @@
     const MEDIA_SEL = '[data-vt-media] img, .pw-img, .visual-box img, .pj-media, img, video';
 
     /* ---- 1. CSS ---- */
-    const maskGrow = (a, b) => `
-        from { -webkit-mask-size: ${a} auto; mask-size: ${a} auto; }
-        45%  { -webkit-mask-size: 150vmax auto; mask-size: 150vmax auto; }
-        to   { -webkit-mask-size: ${b} auto; mask-size: ${b} auto; }`;
-
     let css = `
         /* Nav legible al scrollear en fichas de proyecto (evita que el logo
            se monte sobre los titulares). */
@@ -68,65 +56,39 @@
             backdrop-filter: blur(14px) saturate(1.2) !important;
             transition: background-color .4s ease;
         }
-        /* Fallback: pre-cover para que la página destino no "flashee". */
-        html.is-incoming::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 2147483601;
-            background: ${COLOR};
-            pointer-events: none;
-        }
-        .cruz-wipe {
-            position: fixed;
-            inset: 0;
-            z-index: 2147483600;
-            background: ${COLOR};
-            pointer-events: none;
-            visibility: hidden;
-            -webkit-mask: url("${MARK}") ${MASK_POS} / 0 auto no-repeat;
-            mask: url("${MARK}") ${MASK_POS} / 0 auto no-repeat;
-        }
-        .cruz-wipe.is-active { visibility: visible; pointer-events: auto; }
+        /* Fallback: la página destino nace oculta (sin flash) y se funde. */
+        html.is-incoming body { opacity: 0; }
     `;
 
     if (VT) css += `
         @view-transition { navigation: auto; }
 
-        /* Navegación general: la nueva página aparece dentro del signo. */
-        ::view-transition-group(root) { animation-duration: 1.05s; }
+        ::view-transition-group(root) { animation-duration: ${IN_MS + IN_DELAY}ms; }
         ::view-transition-old(root) {
-            animation: cruz-vt-recede 1.05s ${EASE} both;
+            animation: cruz-vt-out ${OUT_MS}ms ${EASE_OUT} both;
         }
         ::view-transition-new(root) {
-            -webkit-mask: url("${MARK}") ${MASK_POS} / 0 auto no-repeat;
-            mask: url("${MARK}") ${MASK_POS} / 0 auto no-repeat;
-            animation: cruz-vt-mark 1.05s ${EASE} both;
+            animation: cruz-vt-in ${IN_MS}ms ${IN_DELAY}ms ${EASE_IN} both;
         }
-        @keyframes cruz-vt-mark { ${maskGrow('0vmax', '2600vmax')} }
-        @keyframes cruz-vt-recede { to { transform: scale(0.94); opacity: 0.4; } }
-
-        /* Card → caso: el protagonista es la imagen que viaja. */
-        html.vt-project::view-transition-old(root) { animation: cruz-vt-fadeout .45s ease both; }
-        html.vt-project::view-transition-new(root) {
-            -webkit-mask: none; mask: none;
-            animation: cruz-vt-fadein .6s .2s ease both;
-        }
-        @keyframes cruz-vt-fadeout { to { opacity: 0; } }
-        @keyframes cruz-vt-fadein { from { opacity: 0; } }
-
+        @keyframes cruz-vt-out { to { opacity: 0; transform: translateY(-14px); } }
+        @keyframes cruz-vt-in { from { opacity: 0; transform: translateY(22px); } }
+    ` + (MORPH ? `
+        html.vt-project::view-transition-old(root) { animation: cruz-vt-out .38s ${EASE_OUT} both; }
         ::view-transition-group(project-media) {
             animation-duration: .85s;
-            animation-timing-function: ${EASE};
+            animation-timing-function: ${EASE_IN};
         }
         ::view-transition-old(project-media),
         ::view-transition-new(project-media) {
             width: 100%; height: 100%;
             object-fit: cover;
             animation-duration: .85s;
-            animation-timing-function: ${EASE};
+            animation-timing-function: ${EASE_IN};
         }
-    `;
+    ` : `
+        /* Sin morph: el hero viaja junto con el resto de la página. */
+        ${NAMED_SEL} { view-transition-name: none !important; }
+    `);
 
     const style = document.createElement('style');
     style.id = 'cruz-page-loader-style';
@@ -167,7 +129,7 @@
     }
 
     function prepareProjectMorph(trigger) {
-        if (!VT) return;
+        if (!VT || !MORPH) return;
         const media = mediaFor(trigger);
         projectNav = !!media;
         if (!media) return;
@@ -209,28 +171,14 @@
         });
     }
 
-    /* ---- 4. Fallback: overlay con el signo ---- */
-    let overlay = null;
-    function ensureOverlay() {
-        if (overlay) return overlay;
-        overlay = document.createElement('div');
-        overlay.className = 'cruz-wipe';
-        overlay.setAttribute('aria-hidden', 'true');
-        (document.body || document.documentElement).appendChild(overlay);
-        return overlay;
-    }
-    function animateMask(from, to, ms) {
-        const ov = ensureOverlay();
-        const kf = (s) => ({ WebkitMaskSize: s + ' auto', maskSize: s + ' auto' });
-        const anim = ov.animate(
-            [kf(from), Object.assign(kf('150vmax'), { offset: 0.45 }), kf(to)],
-            { duration: ms, easing: EASE, fill: 'both' }
-        );
+    /* ---- 4. Fallback: fundido del <body> con Web Animations API ---- */
+    function fade(el, frames, ms, easing, delay) {
+        const anim = el.animate(frames, { duration: ms, delay: delay || 0, easing, fill: 'both' });
         return new Promise((resolve) => {
             let done = false;
             const fin = () => { if (!done) { done = true; resolve(); } };
             anim.finished.then(fin, fin);
-            setTimeout(fin, ms + 200);   // failsafe
+            setTimeout(fin, ms + (delay || 0) + 200);   // failsafe
         });
     }
 
@@ -316,8 +264,7 @@
         navigating = true;
         if (reduce) { window.location.href = url; return; }
         try { fetch(url, { credentials: 'same-origin' }).catch(() => {}); } catch (_) {}
-        ensureOverlay().classList.add('is-active');
-        animateMask('0vmax', '2600vmax', OUT_MS).then(() => {
+        fade(document.body, [{ opacity: 1 }, { opacity: 0 }], OUT_MS, EASE_OUT).then(() => {
             try { sessionStorage.setItem(FLAG, '1'); } catch (_) {}
             window.location.href = url;
         });
@@ -329,13 +276,9 @@
         ensureTHREE().catch(() => {}); // precarga THREE en background
 
         if (incoming) {
-            const ov = ensureOverlay();
-            ov.style.webkitMaskSize = ov.style.maskSize = '2600vmax auto';
-            ov.classList.add('is-active');
             document.documentElement.classList.remove('is-incoming');
-            requestAnimationFrame(() => {
-                animateMask('2600vmax', '0vmax', IN_MS).then(() => ov.classList.remove('is-active'));
-            });
+            fade(document.body, [{ opacity: 0 }, { opacity: 1 }], IN_MS, EASE_IN, IN_DELAY)
+                .then(() => document.body.getAnimations().forEach((a) => a.cancel()));
         }
 
         // Nav sólida al scrollear (solo fichas de proyecto).
@@ -398,10 +341,7 @@
             document.querySelectorAll('[style*="view-transition-name"]').forEach((el) => {
                 el.style.viewTransitionName = '';
             });
-            if (overlay) {
-                overlay.getAnimations().forEach((a) => a.cancel());
-                overlay.classList.remove('is-active');
-            }
+            document.body.getAnimations().forEach((a) => a.cancel());
         });
     }
 

@@ -35,6 +35,11 @@
 
     // ── DATOS: 13 proyectos (portada + copy provisto + link al case) ──
     var CX_PROJECTS = [
+        { num: '16', img: '/img/casos/fleni-kine/fleni-01.webp', href: '/fleni-kine',
+          client: 'Fleni Kine',
+          title: 'Precisión clínica en cada carga de datos.',
+          desc: 'Marca gráfica y producto UX/UI para digitalizar el registro de pacientes del área de kinesiología de Fleni.',
+          ficha: ['Marca', 'Producto UX/UI', '2026'] },
         { num: '14', img: '/img/casos/crd/crd-papeleria.webp', href: '/crd',
           client: 'CRD Capital',
           title: 'Inteligencia financiera sin ruido.',
@@ -45,11 +50,6 @@
           title: 'Sacarle el estrés a los impuestos.',
           desc: 'Marca, branding y estrategia de comunicación para un servicio contable que vive en WhatsApp: velocidad en el trato, seriedad en cada operación.',
           ficha: ['Branding', 'Comunicación', '2026'] },
-        { num: '16', img: '/img/casos/fleni-kine/fleni-01.webp', href: '/fleni-kine',
-          client: 'Fleni Kine',
-          title: 'Precisión clínica en cada carga de datos.',
-          desc: 'Marca gráfica y producto UX/UI para digitalizar el registro de pacientes del área de kinesiología de Fleni.',
-          ficha: ['Marca', 'Producto UX/UI', '2026'] },
         { num: '01', img: '/img/cover-tac.jpg', href: '/trenescargas',
           client: 'Trenes Argentinos Cargas',
           title: 'Sistematización visual para la mayor red logística nacional.',
