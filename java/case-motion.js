@@ -38,12 +38,22 @@
             });
         }
 
+        // 0) Hero: la imagen contra-desplaza mientras la página cae (medido en
+        //    pda.archi: translate(0, 20%) scale(1.1) → 0, misma curva y duración
+        //    que la transición). Arranca ya, sin esperar fuentes.
+        var PDA = window.cruzPdaEase || 'expo.out';
+        var PDA_S = ((window.CRUZ_PDA && window.CRUZ_PDA.ms) || 1908) / 1000;
+        var heroMedia = root.querySelector('.gretel-hero .hero-visual > img, .gretel-hero .hero-visual > video, .gretel-hero .hero-visual .vimeo-wrapper');
+        // En pda el contenedor del hero compensa con -20%; acá no hay contenedor
+        // extra, así que se escala un poco más para que nunca quede un hueco arriba.
+        if (heroMedia) gsap.fromTo(heroMedia, { yPercent: 14, scale: 1.3 }, { yPercent: 0, scale: 1, duration: PDA_S, ease: PDA, clearProps: 'transform' });
+
         document.fonts.ready.then(function () {
-            // 1) Hero
+            // 1) Hero: titular por líneas (110% → 0) y tagline, como en pda.
             var title = root.querySelector('.gretel-hero .display-title');
-            if (title) lines(title, { delay: 0.25 });
+            if (title) lines(title, { duration: 1.5, stagger: 0.1, ease: 'expo.out', delay: 0.05 });
             var tag = root.querySelector('.gretel-hero .hero-tagline');
-            if (tag) gsap.from(tag, { y: 16, autoAlpha: 0, duration: 0.9, ease: 'power3.out', delay: 0.7 });
+            if (tag) gsap.from(tag, { yPercent: 100, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: 0.35 });
 
             // 2) Titulares de sección + cita
             root.querySelectorAll('.pg-h, .pg-quote blockquote').forEach(function (h) {

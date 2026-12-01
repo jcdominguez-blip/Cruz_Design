@@ -1,37 +1,59 @@
 /* ==========================================================================
-   PAGE TRANSITION — "Fundido editorial" (ref. pda.archi).
+   PAGE TRANSITION — réplica de pda.archi (/projets → /projet/*).
    --------------------------------------------------------------------------
-   Sutil y fluida: sin cortinas ni máscaras.
-     · SALIDA  · la página actual se desvanece rápido y sube apenas.
-     · ENTRADA · la nueva aparece con un fundido corto subiendo desde abajo;
-                 encima corren los reveals propios de cada página (titulares
-                 por línea, imágenes que se abren) → se siente continuo.
+   Medido cuadro a cuadro en pda.archi (registro de estilos por frame):
+     · La página NUEVA cae desde arriba: translateY(-100%) → 0.
+     · La página VIEJA se hunde a la vez: translateY(0) → 20rem (parallax).
+     · Misma curva y duración para ambas: 1908 ms, curva propia (rápida al
+       principio, ~83% al 25% del tiempo, cola larga) → codificada con
+       linear() a partir de los puntos medidos (PDA_POINTS).
+     · La barra de navegación NO se mueve (queda fija, se funde en el lugar).
+     · Dentro de la página nueva (java/case-motion.js): la imagen del hero
+       contra-desplaza (translateY 20% + scale 1.1 → 0) con la misma curva y
+       los titulares suben línea por línea.
 
-   1) VIEW TRANSITIONS nativas entre documentos (Chrome/Edge 126+, Safari 18.2+).
+   1) VIEW TRANSITIONS entre documentos (Chrome/Edge 126+, Safari 18.2+).
       Sin interceptar clicks: back/forward, prefetch y bfcache intactos.
-   2) FALLBACK (Firefox y otros): el mismo fundido con Web Animations API.
-      Handoff por sessionStorage (FLAG).
-   Extra: speculation rules (prefetch al hover) → navegación casi instantánea.
+   2) FALLBACK (Firefox y otros): la página nueva cae desde arriba con WAAPI.
+   Extra: speculation rules (prefetch al hover) → la nueva página está lista
+   al click, así la caída arranca sin espera.
    Reduced motion → navegación directa.
-
-   MORPH = true reactiva el "elemento compartido" (la imagen de la card viaja
-   al hero del caso). Hoy apagado a pedido: se busca la transición más sutil.
    ========================================================================== */
 (function () {
     'use strict';
 
-    const FLAG = 'cruz-page-transitioning';     // fallback: la próxima página entra oculta
+    const FLAG = 'cruz-page-transitioning';     // fallback: la próxima página entra desde arriba
     const PFLAG = 'cruz-vt-project';            // VT: la navegación fue card → caso
-    const MORPH = false;
-    const EASE_OUT = 'cubic-bezier(0.4, 0, 1, 1)';      // salida: acelera y se va
-    const EASE_IN = 'cubic-bezier(0.22, 1, 0.36, 1)';   // entrada: llega y se asienta
-    const OUT_MS = 380;
-    const IN_MS = 750;
-    const IN_DELAY = 140;
+    const MORPH = false;                        // elemento compartido card → hero (apagado)
+
+    // Curva medida en pda.archi: [tiempo %, progreso].
+    const PDA_POINTS = [[0, 0], [0.9, 0.0028], [3.9, 0.0427], [6.6, 0.076], [9.2, 0.1322], [11.8, 0.2241],
+        [14.5, 0.3542], [17.1, 0.494], [19.7, 0.6217], [22.2, 0.7259], [24.9, 0.8091], [27.5, 0.8621],
+        [30.1, 0.8947], [33, 0.9191], [36.3, 0.9428], [41.5, 0.9641], [46.7, 0.9766], [52, 0.9846],
+        [57.2, 0.9897], [62.5, 0.9932], [67.7, 0.9957], [73, 0.9973], [78.2, 0.9984], [82.5, 0.9991],
+        [87.8, 0.9995], [93, 0.9998], [100, 1]];
+    const PDA_MS = 1908;
+    const PDA_SINK = '20rem';
+    const PDA_LINEAR = 'linear(' + PDA_POINTS.map(([x, y]) => y + ' ' + x + '%').join(', ') + ')';
+    // La misma curva como función (para GSAP / JS): progreso lineal → progreso PDA.
+    window.cruzPdaEase = function (t) {
+        const x = t * 100;
+        for (let i = 1; i < PDA_POINTS.length; i++) {
+            const [x1, y1] = PDA_POINTS[i];
+            if (x <= x1) {
+                const [x0, y0] = PDA_POINTS[i - 1];
+                return y0 + (y1 - y0) * ((x - x0) / (x1 - x0));
+            }
+        }
+        return 1;
+    };
+    window.CRUZ_PDA = { linear: PDA_LINEAR, ms: PDA_MS };
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const VT = !reduce && ('onpagereveal' in window) &&
         typeof document.startViewTransition === 'function';
+    const LINEAR_OK = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)');
+    const EASE = LINEAR_OK ? PDA_LINEAR : 'cubic-bezier(0.16, 1, 0.3, 1)';
 
     /* ---- 0. Base path (root del sitio) ---- */
     const selfScript = document.currentScript ||
@@ -56,34 +78,33 @@
             backdrop-filter: blur(14px) saturate(1.2) !important;
             transition: background-color .4s ease;
         }
-        /* Fallback: la página destino nace oculta (sin flash) y se funde. */
-        html.is-incoming body { opacity: 0; }
+        /* Fallback: la página destino nace fuera de cuadro (arriba). */
+        html.is-incoming body { transform: translateY(-100vh); }
     `;
 
     if (VT) css += `
         @view-transition { navigation: auto; }
 
-        ::view-transition-group(root) { animation-duration: ${IN_MS + IN_DELAY}ms; }
-        ::view-transition-old(root) {
-            animation: cruz-vt-out ${OUT_MS}ms ${EASE_OUT} both;
-        }
-        ::view-transition-new(root) {
-            animation: cruz-vt-in ${IN_MS}ms ${IN_DELAY}ms ${EASE_IN} both;
-        }
-        @keyframes cruz-vt-out { to { opacity: 0; transform: translateY(-14px); } }
-        @keyframes cruz-vt-in { from { opacity: 0; transform: translateY(22px); } }
+        ::view-transition-group(root) { animation-duration: ${PDA_MS}ms; }
+        ::view-transition-old(root),
+        ::view-transition-new(root) { mix-blend-mode: normal; }
+        ::view-transition-old(root) { animation: cruz-pda-sink ${PDA_MS}ms ${EASE} both; }
+        ::view-transition-new(root) { animation: cruz-pda-drop ${PDA_MS}ms ${EASE} both; }
+        @keyframes cruz-pda-sink { from { transform: translateY(0); } to { transform: translateY(${PDA_SINK}); } }
+        @keyframes cruz-pda-drop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+        /* La navegación queda quieta (como en pda): grupo propio, fundido en el lugar. */
+        .navbar-brand.navbar-modern { view-transition-name: cruz-nav; }
+        ::view-transition-group(cruz-nav) { animation-duration: .5s; z-index: 2; }
     ` + (MORPH ? `
-        html.vt-project::view-transition-old(root) { animation: cruz-vt-out .38s ${EASE_OUT} both; }
         ::view-transition-group(project-media) {
-            animation-duration: .85s;
-            animation-timing-function: ${EASE_IN};
+            animation-duration: ${PDA_MS}ms;
+            animation-timing-function: ${EASE};
         }
         ::view-transition-old(project-media),
         ::view-transition-new(project-media) {
             width: 100%; height: 100%;
             object-fit: cover;
-            animation-duration: .85s;
-            animation-timing-function: ${EASE_IN};
         }
     ` : `
         /* Sin morph: el hero viaja junto con el resto de la página. */
@@ -263,8 +284,9 @@
         }
         navigating = true;
         if (reduce) { window.location.href = url; return; }
-        try { fetch(url, { credentials: 'same-origin' }).catch(() => {}); } catch (_) {}
-        fade(document.body, [{ opacity: 1 }, { opacity: 0 }], OUT_MS, EASE_OUT).then(() => {
+        // Sin VT no hay forma de ver las dos páginas juntas: la vieja se hunde
+        // un instante (mismo gesto que en pda) y la nueva cae desde arriba.
+        fade(document.body, [{ transform: 'translateY(0)' }, { transform: 'translateY(6rem)', opacity: 0.6 }], 260, 'cubic-bezier(0.4, 0, 1, 1)').then(() => {
             try { sessionStorage.setItem(FLAG, '1'); } catch (_) {}
             window.location.href = url;
         });
@@ -277,7 +299,7 @@
 
         if (incoming) {
             document.documentElement.classList.remove('is-incoming');
-            fade(document.body, [{ opacity: 0 }, { opacity: 1 }], IN_MS, EASE_IN, IN_DELAY)
+            fade(document.body, [{ transform: 'translateY(-100vh)' }, { transform: 'translateY(0)' }], PDA_MS, EASE)
                 .then(() => document.body.getAnimations().forEach((a) => a.cancel()));
         }
 
