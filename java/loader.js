@@ -21,7 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 2. LOADER V2 SISTEMATIZADO ---
     let progress = 0;
     const loadInterval = setInterval(() => {
-        progress += Math.floor(Math.random() * 10) + 1;
+        // UX (dic-2026): +6..9 por tick → ~550ms fijos (antes 400–1000ms al azar).
+        progress += 6 + Math.floor(Math.random() * 4);
         if (progress >= 100) {
             progress = 100;
             clearInterval(loadInterval);
@@ -37,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (loader) loader.classList.add('hidden');
                     finish();
                 }
-            }, 400);
+            }, 150);
         }
         // Actualizar número fantasma
         if (percentage) percentage.textContent = String(progress).padStart(2, '0');

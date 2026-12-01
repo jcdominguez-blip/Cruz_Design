@@ -460,22 +460,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const tl = gsap.timeline();
       // 1) Barrido crema (abajo → arriba) que queda de fondo del hero.
-      if (heroSweep) tl.to(heroSweep, { clipPath: 'inset(0% 0 0 0)', duration: 0.95, ease: 'power3.inOut' }, 0);
+      if (heroSweep) tl.to(heroSweep, { clipPath: 'inset(0% 0 0 0)', duration: 0.8, ease: 'power3.inOut' }, 0);
       // 2) La esfera vira a oscuro mientras llega el crema (el desplazamiento a la
       //    derecha + escala lo interpola el render loop hacia sphereState).
-      tl.to(mat.color, { r: RGB_DARK.r, g: RGB_DARK.g, b: RGB_DARK.b, duration: 1.0, ease: 'power2.inOut' }, 0.15);
+      tl.to(mat.color, { r: RGB_DARK.r, g: RGB_DARK.g, b: RGB_DARK.b, duration: 0.8, ease: 'power2.inOut' }, 0.1);
       // 3) Titular palabra por palabra + bajada.
-      tl.set(heroText, { opacity: 1 }, 0.5);
-      tl.set(heroStatement, { opacity: 1 }, 0.5);
+      tl.set(heroText, { opacity: 1 }, 0.3);
+      tl.set(heroStatement, { opacity: 1 }, 0.3);
       tl.to(wordsOf(heroStatement), {
         yPercent: 0, opacity: 1, filter: 'blur(0px)',
-        duration: 0.9, stagger: 0.05, ease: 'power4.out'
-      }, 0.55);
-      if (heroLead) tl.to(heroLead, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, 0.95);
+        duration: 0.85, stagger: 0.035, ease: 'power4.out'
+      }, 0.35);
+      if (heroLead) tl.to(heroLead, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, 0.65);
       // 4) Datos (LOCATION / LIVE DATA / SAY HELLO) con scramble.
-      tl.add(() => { revealStaticPair(); revealLiveData(); }, 0.7);
+      tl.add(() => { revealStaticPair(); revealLiveData(); }, 0.5);
       // 5) Arranca el ciclo de morph del keyvisual (rota + cambia de forma).
-      tl.add(() => startMorphCycle(), 1.15);
+      tl.add(() => startMorphCycle(), 0.9);
     }
     window.cruzStartHeroReveal = startHeroReveal;
     
@@ -818,12 +818,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const isMobile = window.innerWidth <= 768;
       const TWO_PI = Math.PI * 2;
-      const TURNS = isMobile ? 1.1 : 1.6;       // vueltas alrededor de la esfera
+      const TURNS = isMobile ? 0.6 : 0.85;      // vueltas (≈ misma velocidad angular que antes, en menos tiempo)
       introCfg.azStart  = -(TWO_PI * TURNS);
       introCfg.radStart = isMobile ? 12 : 16;   // distancia inicial (orbita lejana)
       introCfg.elDown   = isMobile ? 0.75 : 0.95; // cuánto arranca por debajo
       introCfg.elUp     = isMobile ? 0.7  : 0.95; // cuánto sube por encima
-      introState.p = 0;
+      introState.p = 0; introState.revealed = false;
       applyIntroCamera();
 
       // Bloqueo de scroll e interacción durante el recorrido
@@ -832,20 +832,34 @@ document.addEventListener("DOMContentLoaded", () => {
       renderer.domElement.style.pointerEvents = 'none';
       window.scrollTo(0, 0);
 
-      gsap.to(introState, {
+      // UX (dic-2026): la toma pasó de 6.2s a 2.6s (mobile 5.0 → 2.2) y el
+      // reveal del hero arranca al 82% del recorrido (no al final) → el titular
+      // se lee ~3.5s después de cargar en lugar de ~7.5s. El scroll se libera
+      // ahí mismo y cualquier gesto del usuario acelera la toma (x4).
+      const releaseAndReveal = () => {
+        if (introState.revealed) return;
+        introState.revealed = true;
+        document.body.style.overflow = '';
+        startHeroReveal(false);
+      };
+      const introTween = gsap.to(introState, {
         p: 1,
-        duration: isMobile ? 5.0 : 6.2,
+        duration: isMobile ? 2.2 : 2.6,
         ease: 'power2.inOut',
+        onUpdate() { if (introState.p > 0.82) releaseAndReveal(); },
         onComplete() {
           introActive = false;
           camera.position.set(0, 0, REST_Z);
           camera.lookAt(0, 0, 0);
-          document.body.style.overflow = ''; // siempre termina desbloqueado
           renderer.domElement.style.pointerEvents = 'none'; // esfera decorativa (sin interacción)
-          // Cámara aterrizada (círculo centrado sobre negro) → barrido crema + reveal.
-          startHeroReveal(false);
+          releaseAndReveal();
+          SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, skip));
         }
       });
+      // Saltear: wheel / touch / tecla / click → la toma termina rápido (sin corte).
+      const SKIP_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      const skip = () => { introTween.timeScale(4); SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, skip)); };
+      SKIP_EVENTS.forEach(ev => window.addEventListener(ev, skip, { passive: true }));
     }
 
     function scheduleIntro() {
@@ -883,6 +897,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const spacerEl = document.getElementById('spacer');
     const updateHeroVisible = () => {
       heroVisible = !spacerEl || spacerEl.getBoundingClientRect().bottom > 0;
+      // Tapado por el contenido: se ocultan las capas fijas del hero para que no
+      // se transparenten en secciones con fondo translúcido (ej. Contacto 85%).
+      document.body.classList.toggle('hero-covered', !heroVisible);
       if (!heroRevealed) return;
       // Dentro del hero manda el crema (nav oscura); fuera, el contenido oscuro
       // retoma el contraste genérico (nav-contrast.js).

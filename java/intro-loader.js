@@ -36,6 +36,6 @@
         setTimeout(() => {
             loader.classList.add('hidden');
             if (typeof done === 'function') done();
-        }, 1050);
+        }, 720);   // = transición CSS de #loader.intro-out
     };
 })();

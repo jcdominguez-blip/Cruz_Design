@@ -306,16 +306,16 @@ html:has(body.card-open) {
    hero arranca a la vez (evento cruz:intro-exit) → reveal continuo, sin salto. */
 #loader.intro-out {
     opacity: 0;
-    transition: opacity 1.05s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 #loader.intro-out .intro-stage {
     transform: scale(1.12);
-    transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 #loader.intro-out .intro-counter,
 #loader.intro-out .intro-desc {
     opacity: 0;
-    transition: opacity 0.55s ease;
+    transition: opacity 0.4s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6061,3 +6061,14 @@ html.pcmp-on .pw-item.is-in .pw-media { clip-path: inset(0 0 0 0); }
 
 /* El reveal por letras reemplaza al fundido CSS de los rótulos de header. */
 html.pcmp-on.js-ready [data-rh] .mono-tag { opacity: 1; transform: none; }
+
+/* Hero tapado por el contenido (lo marca hero-3d.js): sus capas fijas se ocultan
+   para que no se transparenten detrás de secciones translúcidas (Contacto 85%). */
+body.hero-covered #silk-bg,
+body.hero-covered #hero-invert-bg,
+body.hero-covered #hero-sweep,
+body.hero-covered #canvas-wrap,
+body.hero-covered #hero-text,
+body.hero-covered #stat-strip,
+body.hero-covered #hero-credit,
+body.hero-covered #proj-overlay { visibility: hidden; }
