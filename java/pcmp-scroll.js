@@ -45,6 +45,8 @@
         if (hasSplit) gsap.registerPlugin(SplitText);
         initBackground(gsap);   // lee los colores originales ANTES de activar pcmp-on
         document.documentElement.classList.add('pcmp-on');
+        // El Silk global recalcula sus zonas claras con las reglas de este modo.
+        window.dispatchEvent(new Event('resize'));
         initNav(gsap);
 
         document.fonts.ready.then(function () {

@@ -165,7 +165,14 @@
         // la trabada en MacBook). Ahora se cachea sólo las secciones claras una vez.
         let lightSecs = null;
         function collectLightSecs() {
-            const all = document.querySelectorAll('.site-content-wrapper > section, .site-content-wrapper > footer');
+            // Fondo estilo pcmp (pcmp-scroll.js): las secciones son transparentes y
+            // comparten un único color; el Silk sólo se ve cuando ese color es oscuro
+            // → todas van por la rama oscura (misma textura, sin cortes). Sólo el
+            // footer conserva su zona clara.
+            const pcmp = document.documentElement.classList.contains('pcmp-on');
+            const all = document.querySelectorAll(pcmp
+                ? '.site-content-wrapper > footer'
+                : '.site-content-wrapper > section, .site-content-wrapper > footer');
             lightSecs = Array.prototype.filter.call(all, sec =>
                 luminance(getComputedStyle(sec).backgroundColor) >= 0.5);
         }

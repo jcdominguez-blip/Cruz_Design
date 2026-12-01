@@ -6043,25 +6043,40 @@ body.card-open #click-hint{ opacity: 0 !important; pointer-events: none !importa
 :root { --cruz-bg: 29 30 28; }
 
 /* Fondo compartido que hace tween entre secciones (oscuro ↔ crema). */
-/* Como en pcmp: TODAS las secciones comparten el mismo color sólido → nunca
-   hay corte entre una y otra; el cambio de color es uno solo para la página. */
+/* Como en pcmp: UN SOLO fondo para toda la página. El color compartido va en el
+   contenedor y las secciones son transparentes → nunca hay corte entre ellas. */
+html.pcmp-on .site-content-wrapper { background-color: rgb(var(--cruz-bg)) !important; }
 html.pcmp-on .trusted-by,
 html.pcmp-on .services-accordion,
 html.pcmp-on .faq-section,
 html.pcmp-on .selected-work.dark-version,
 html.pcmp-on .proceso-section,
-html.pcmp-on .contact-section { background-color: rgb(var(--cruz-bg)) !important; }
+html.pcmp-on .contact-section { background-color: transparent !important; }
 /* #contact / #featured-works traían "transition: all .5s": su fondo quedaba medio
    segundo atrasado respecto del resto y aparecía un corte durante el cambio. */
 html.pcmp-on #contact,
 html.pcmp-on #featured-works { transition: none !important; }
 
-/* Los Silk oscuros de cada sección aparecen con fundido recién cuando su
-   sección es la activa (y el fondo ya viró a tinta) → sin degradé/corte. */
+/* La textura oscura (Silk) es UNA sola para todas las secciones: el Silk global
+   (#silk-content, fijo detrás del contenido) aparece cuando el fondo es oscuro y
+   se esconde sobre crema. Los Silk propios de cada sección se apagan (tenían
+   bordes difuminados y tonos distintos → se notaba el corte entre negros). */
 html.pcmp-on .section-silk,
-html.pcmp-on .pw-silk { opacity: 0; transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
-html.pcmp-on .is-bg-active > .section-silk,
-html.pcmp-on .is-bg-active > .pw-silk { opacity: 1; }
+html.pcmp-on .pw-silk { display: none !important; }
+html.pcmp-on #silk-content { opacity: 0; transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+html.pcmp-on.pcmp-bg-dark #silk-content { opacity: 1; }
+/* El grano de "Proyectos destacados" (ruido SVG al 16%) pasa a la capa compartida:
+   todo lo oscuro tiene exactamente la misma textura; la sección ya no lo pinta. */
+html.pcmp-on .selected-work.dark-version::before { content: none; }
+html.pcmp-on #silk-content::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 260px 260px;
+}
 
 /* Imágenes de proyectos: se abren desde los costados hacia afuera (pcmp:
    inset(0 20%) → inset(0)), salida rápida. */
