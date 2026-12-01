@@ -173,3 +173,20 @@
 @media (prefers-reduced-motion: reduce) {
     .lr-line { transform: none !important; transition: none !important; }
 }
+
+/* ============================================================================
+   SISTEMA ÚNICO DE FICHAS (propuesta-mejoras-2026) — base: Trenes Argentinos.
+   · Pares de imágenes con formato fijo por par (--ar: 16/10 · 1/1 · 4/5)
+     → las filas siempre alinean, sin importar el tamaño original.
+   · Galerías (secciones sólo de imágenes): mismo aire vertical que horizontal.
+   · Las animaciones de revelado las hace java/case-motion.js.
+   ============================================================================ */
+.pg.pg--gallery { row-gap: var(--pg-col-gap); }
+.pg-fig[style*="--ar"] { aspect-ratio: var(--ar); }
+.pg-fig[style*="--ar"] img,
+.pg-fig[style*="--ar"] video { height: 100%; object-fit: cover; }
+.pg-band { will-change: clip-path; }
+.pg-band img, .pg-band video { will-change: transform; }
+.pg-text + .pg-fig.span-left, .pg-text--right + .pg-fig.span-left { margin-top: 0; }
+.pg-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.pg-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
-    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=4">
     <link rel="stylesheet" href="/css/view-transition.css?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -19,9 +19,10 @@
     <script src="/java/page-loader.js?v=30"></script>
     <link rel="stylesheet" href="/css/nav-menu.css?v=28">
     <link rel="stylesheet" href="/css/cursor.css?v=13">
+    <meta name="description" content="Vientos de Ruta es una comunidad que busca compartir viajes y experiencias de cada rincón de Argentina. Diseñamos una marca que respira aventura y una…">
     <link rel="canonical" href="https://www.cruzestudio.com.ar/vientos-de-ruta">
     <!-- i18n: defer al final del head → corre antes que los scripts defer del body -->
-    <script defer src="/java/i18n-dict.js?v=2"></script>
+    <script defer src="/java/i18n-dict.js?v=5"></script>
     <script defer src="/java/i18n.js?v=1"></script>
 </head>
 <body class="project-page site-wrapper">
@@ -69,63 +70,64 @@
         </a>
     </div>
 
-    <main class="archive-main-content gretel-container">
+    <main class="archive-main-content gretel-container pg-case">
         <header class="gretel-hero">
-            <div class="hero-visual">
-                <img loading="eager" fetchpriority="high" decoding="async" src="/img/vdr-header.png" alt="VDR Header" class="bg-video">
-                <div class="hero-overlay"></div>
-            </div>
-            <div class="hero-content">
-                <h1 class="display-title">Vientos<br>de Ruta</h1>
-                <p class="hero-tagline" data-i18n="p.vdr.tag">// EXPLORANDO LA IDENTIDAD FEDERAL</p>
-            </div>
+        <div class="hero-visual">
+        <img loading="eager" fetchpriority="high" decoding="async" src="/img/vdr-header.png" alt="VDR Header" class="bg-video">
+        <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+        <h1 class="display-title">Vientos<br>de Ruta</h1>
+        <p class="hero-tagline" data-i18n="p.vdr.tag">// EXPLORANDO LA IDENTIDAD FEDERAL</p>
+        </div>
         </header>
 
-        <!-- 01 · ENFOQUE + FICHA -->
+        <!-- 01 · CONTEXTO + FICHA -->
+
         <section class="pg">
-            <div class="pg-text scroll-reveal">
+
+            <div class="pg-text">
+                <h2 class="pg-h">Explorando la identidad federal.</h2>
                 <p class="pg-body" data-i18n="p.vdr.desc1">Vientos de Ruta es una comunidad que busca compartir viajes y experiencias de cada rincón de Argentina. Diseñamos una marca que respira aventura y una plataforma web que sistematiza esta narrativa visual.</p>
             </div>
-            <div class="pg-meta scroll-reveal">
+
+            <div class="pg-meta">
                 <div><span class="m-k" data-i18n="proj.lbl.client">CLIENTE</span><span class="m-v">Vientos de Ruta (VDR)</span></div>
                 <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2022</span></div>
                 <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.vdr.svc">BRANDING / WEB DEV</span></div>
             </div>
+
         </section>
 
-        <!-- 02 · MARCA -->
-        <section class="pg">
-            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/cover-vdr.jpg" alt="VDR Branding"></figure>
-            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD1.jpg" alt="VDR Visual 1"></figure>
-            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD12.jpg" alt="VDR Visual 2"></figure>
-            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD13.jpg" alt="VDR Visual 3"></figure>
-            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-VD14.jpg" alt="VDR Visual 4"></figure>
+        <figure class="pg-band">
+            <img loading="lazy" decoding="async" src="/img/cover-vdr.jpg" alt="VDR Branding">
+        </figure>
+
+        <section class="pg pg--gallery">
+            <figure class="pg-fig span-left" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-VD1.jpg" alt="VDR Visual 1"></figure>
+            <figure class="pg-fig span-right" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-VD12.jpg" alt="VDR Visual 2"></figure>
+            <figure class="pg-fig span-left" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-VD13.jpg" alt="VDR Visual 3"></figure>
+            <figure class="pg-fig span-right" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-VD14.jpg" alt="VDR Visual 4"></figure>
         </section>
 
-        <!-- 03 · DESARROLLO DIGITAL -->
         <section class="pg">
-            <div class="pg-text scroll-reveal">
+            <div class="pg-text pg-text--right">
                 <h2 class="pg-h" data-i18n="proj.lbl.devdigital">Desarrollo digital</h2>
                 <p class="pg-body" data-i18n="p.vdr.desc2">Creamos una experiencia web optimizada para la visualización de contenido fotográfico, permitiendo a la comunidad explorar destinos mediante una interfaz intuitiva y dinámica.</p>
             </div>
+            <figure class="pg-fig span-left" style="--ar:4/5"><img loading="lazy" decoding="async" src="/img/vdr-1.png" alt="VDR Web 1"></figure>
+            <figure class="pg-fig span-right" style="--ar:4/5"><img loading="lazy" decoding="async" src="/img/vdr-2.png" alt="VDR Web 2"></figure>
         </section>
 
-        <section class="pg">
-            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/vdr-1.png" alt="VDR Web 1"></figure>
-            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/vdr-2.png" alt="VDR Web 2"></figure>
+        <section class="pg-quote">
+            <blockquote data-i18n="p.vdr.quote">"Viajar es capturar la esencia de lo que nos rodea."</blockquote>
         </section>
 
-        <!-- Banda de video full-bleed -->
-        <figure class="pg-band scroll-reveal">
+        <figure class="pg-band">
             <video autoplay muted loop playsinline preload="metadata">
                 <source src="/video/vientos-de-ruta.mp4" type="video/mp4">
             </video>
         </figure>
-
-        <!-- Cita -->
-        <section class="pg-quote">
-            <blockquote class="scroll-reveal" data-i18n="p.vdr.quote">"Viajar es capturar la esencia de lo que nos rodea."</blockquote>
-        </section>
     </main>
 
     <a class="next-project" data-vt-next href="/sohat" aria-label="Próximo proyecto: SoHat">
@@ -228,7 +230,9 @@ const io = new IntersectionObserver((entries) => {
 <script defer src="/java/media-loader.js?v=1"></script>
 <script defer src="/java/site-footer.js?v=2"></script>
 
-<script defer src="/java/project-transition.js?v=3"></script>
-<script defer src="/java/line-reveal.js?v=1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="/java/case-motion.js?v=1"></script>
 </body>
 </html>

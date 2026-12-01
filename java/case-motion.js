@@ -1,0 +1,95 @@
+/* ============================================================================
+   CASE MOTION — animaciones de revelado de TODAS las fichas de caso
+   (sistema Trenes Argentinos Cargas · proyecto-grid.css).
+   GSAP 3.13 + ScrollTrigger + SplitText.
+
+   · Hero: el display-title sube línea por línea (máscara) + tagline.
+   · Titulares de sección (.pg-h) y cita: líneas con máscara al entrar.
+   · Cuerpo, listas, ficha y epígrafes: suben con fundido, escalonados.
+   · Figuras (pares, anchas, ilustraciones): se abren desde abajo (clip) y la
+     imagen se asienta (scale 1.12 → 1).
+   · Bandas full-bleed: arrancan dentro de los márgenes y se expanden a todo el
+     ancho atadas al scroll (+ parallax suave de la imagen).
+   Sin GSAP o con reduced-motion: todo visible y estático.
+   ============================================================================ */
+(function () {
+    'use strict';
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function boot() {
+        var gsap = window.gsap;
+        var root = document.querySelector('.pg-case');
+        if (!gsap || !window.ScrollTrigger || !root || reduce) return;
+        gsap.registerPlugin(ScrollTrigger);
+        var hasSplit = !!window.SplitText;
+        if (hasSplit) gsap.registerPlugin(SplitText);
+
+        var EXPO = 'expo.out';
+        var margin = function () { return Math.round(Math.min(96, Math.max(20, innerWidth * 0.05))); };
+
+        // Líneas con máscara (titulares). Si no hay SplitText, sube el bloque entero.
+        function lines(el, vars) {
+            if (!hasSplit) return gsap.from(el, Object.assign({ y: 40, autoAlpha: 0, duration: 1, ease: EXPO }, vars));
+            return SplitText.create(el, {
+                type: 'lines', mask: 'lines', autoSplit: true,
+                onSplit: function (self) {
+                    return gsap.from(self.lines, Object.assign({ yPercent: 110, duration: 1.15, stagger: 0.08, ease: EXPO }, vars));
+                }
+            });
+        }
+
+        document.fonts.ready.then(function () {
+            // 1) Hero
+            var title = root.querySelector('.gretel-hero .display-title');
+            if (title) lines(title, { delay: 0.25 });
+            var tag = root.querySelector('.gretel-hero .hero-tagline');
+            if (tag) gsap.from(tag, { y: 16, autoAlpha: 0, duration: 0.9, ease: 'power3.out', delay: 0.7 });
+
+            // 2) Titulares de sección + cita
+            root.querySelectorAll('.pg-h, .pg-quote blockquote').forEach(function (h) {
+                lines(h, { scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+            });
+        });
+
+        // 3) Texto, listas, ficha, epígrafes
+        ScrollTrigger.batch(root.querySelectorAll('.pg-body, .pg-list li, .pg-meta > div, .pg-band-cap, .pg-cap'), {
+            start: 'top 90%', once: true,
+            onEnter: function (els) {
+                gsap.from(els, { y: 28, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'power3.out', overwrite: true });
+            }
+        });
+
+        // 4) Figuras: apertura desde abajo + imagen que se asienta
+        ScrollTrigger.batch(root.querySelectorAll('.pg-fig, .pg-illus'), {
+            start: 'top 88%', once: true,
+            onEnter: function (els) {
+                gsap.fromTo(els, { clipPath: 'inset(100% 0% 0% 0%)' },
+                    { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, stagger: 0.12, ease: EXPO, clearProps: 'clipPath' });
+                els.forEach(function (fig, i) {
+                    var m = fig.querySelector('img, video');
+                    if (m) gsap.fromTo(m, { scale: 1.12 }, { scale: 1, duration: 1.6, delay: i * 0.12, ease: EXPO, clearProps: 'transform' });
+                });
+            }
+        });
+        // Estado inicial sin parpadeo para las figuras que todavía no entraron.
+        root.querySelectorAll('.pg-fig, .pg-illus').forEach(function (f) {
+            if (f.getBoundingClientRect().top > innerHeight * 0.88) f.style.clipPath = 'inset(100% 0% 0% 0%)';
+        });
+
+        // 5) Bandas full-bleed: de márgenes a todo el ancho con el scroll
+        root.querySelectorAll('.pg-band').forEach(function (band) {
+            gsap.fromTo(band,
+                { clipPath: function () { var m = margin(); return 'inset(0px ' + m + 'px 0px ' + m + 'px round 6px)'; } },
+                { clipPath: 'inset(0px 0px 0px 0px round 0px)', ease: 'none',
+                  scrollTrigger: { trigger: band, start: 'top 90%', end: 'top 15%', scrub: 0.6, invalidateOnRefresh: true } });
+            var m = band.querySelector('img, video');
+            if (m) gsap.fromTo(m, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none',
+                scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
+        });
+
+        window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();

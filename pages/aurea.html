@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styleproyect.css?v=17">
-    <link rel="stylesheet" href="/css/proyecto-grid.css?v=3">
+    <link rel="stylesheet" href="/css/proyecto-grid.css?v=4">
     <link rel="stylesheet" href="/css/view-transition.css?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=2">
@@ -19,9 +19,10 @@
     <script src="/java/page-loader.js?v=30"></script>
     <link rel="stylesheet" href="/css/nav-menu.css?v=28">
     <link rel="stylesheet" href="/css/cursor.css?v=13">
+    <meta name="description" content="Aurea® es un proyecto independiente de divulgación científica. Partimos de una premisa: para informar de manera accesible, el diseño debe generar…">
     <link rel="canonical" href="https://www.cruzestudio.com.ar/aurea">
     <!-- i18n: defer al final del head → corre antes que los scripts defer del body -->
-    <script defer src="/java/i18n-dict.js?v=2"></script>
+    <script defer src="/java/i18n-dict.js?v=5"></script>
     <script defer src="/java/i18n.js?v=1"></script>
 </head>
 <body class="project-page site-wrapper">
@@ -71,48 +72,48 @@
 
     <main class="archive-main-content gretel-container pg-case">
         <header class="gretel-hero">
-            <div class="hero-visual">
-                <img loading="eager" fetchpriority="high" decoding="async" src="/img/w-AUR14.png" alt="Aurea Hero" class="bg-video" style="object-fit: cover; width: 100%; height: 100%;">
-                <div class="hero-overlay"></div>
-            </div>
-            <div class="hero-content">
-                <h1 class="display-title">Aurea<sup>®</sup><br>Magazine</h1>
-                <p class="hero-tagline" data-i18n="p.aurea.tag">// DIVULGACIÓN CIENTÍFICA Y DISEÑO EDITORIAL</p>
-            </div>
+        <div class="hero-visual">
+        <img loading="eager" fetchpriority="high" decoding="async" src="/img/w-AUR14.png" alt="Aurea Hero" class="bg-video" style="object-fit: cover; width: 100%; height: 100%;">
+        <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+        <h1 class="display-title">Aurea<sup>®</sup><br>Magazine</h1>
+        <p class="hero-tagline" data-i18n="p.aurea.tag">// DIVULGACIÓN CIENTÍFICA Y DISEÑO EDITORIAL</p>
+        </div>
         </header>
 
-        <!-- 01 · ENFOQUE + FICHA -->
+        <!-- 01 · CONTEXTO + FICHA -->
+
         <section class="pg">
-            <div class="pg-text scroll-reveal">
+
+            <div class="pg-text">
+                <h2 class="pg-h">Divulgación científica y diseño editorial.</h2>
                 <p class="pg-body" data-i18n="p.aurea.desc">Aurea® es un proyecto independiente de divulgación científica. Partimos de una premisa: para informar de manera accesible, el diseño debe generar impacto. Elaboramos un sistema visual que garantiza una lectura clara sin resignar atención, convirtiendo el aprendizaje en una experiencia dinámica donde la ciencia se vuelve cercana para todos.</p>
             </div>
-            <div class="pg-meta scroll-reveal">
+
+            <div class="pg-meta">
                 <div><span class="m-k" data-i18n="proj.lbl.project">PROYECTO</span><span class="m-v">Aurea® / Digital</span></div>
                 <div><span class="m-k" data-i18n="proj.lbl.year">AÑO</span><span class="m-v">2024</span></div>
                 <div><span class="m-k" data-i18n="proj.lbl.services">SERVICIOS</span><span class="m-v" data-i18n="p.aurea.svc">EDITORIAL / BRANDING</span></div>
             </div>
+
         </section>
 
-        <!-- 02 · SISTEMA EDITORIAL -->
-        <section class="pg">
-            <figure class="pg-fig span-wide scroll-reveal"><img loading="lazy" decoding="async" src="/img/cover-aurea.jpg" alt="Aurea Brand"></figure>
-            <figure class="pg-fig span-left scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-AUR12.png" alt="Aurea Layout"></figure>
-            <figure class="pg-fig span-right scroll-reveal"><img loading="lazy" decoding="async" src="/img/w-AUR13.png" alt="Aurea Detail"></figure>
+        <figure class="pg-band">
+            <img loading="lazy" decoding="async" src="/img/cover-aurea.jpg" alt="Aurea Brand">
+        </figure>
+
+        <section class="pg-quote">
+            <blockquote data-i18n="p.aurea.quote">"Donde el conocimiento se vuelve una experiencia visual dinámica."</blockquote>
         </section>
 
-        <!-- Video 16:9 -->
-        <section class="pg">
-            <figure class="pg-fig span-wide scroll-reveal" style="position:relative; aspect-ratio:16/9;">
-                <iframe
+        <section class="pg pg--gallery">
+            <figure class="pg-fig span-left" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-AUR12.png" alt="Aurea Layout"></figure>
+            <figure class="pg-fig span-right" style="--ar:16/10"><img loading="lazy" decoding="async" src="/img/w-AUR13.png" alt="Aurea Detail"></figure>
+            <figure class="pg-fig span-wide"><div class="pg-embed"><iframe
                     src="https://www.youtube.com/embed/38dfV63i0hY?autoplay=1&mute=1&loop=1&playlist=38dfV63i0hY&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3"
                     style="position:absolute; inset:0; width:100%; height:100%; border:0;"
-                    allow="autoplay; encrypted-media"></iframe>
-            </figure>
-        </section>
-
-        <!-- Cita -->
-        <section class="pg-quote">
-            <blockquote class="scroll-reveal" data-i18n="p.aurea.quote">"Donde el conocimiento se vuelve una experiencia visual dinámica."</blockquote>
+                    allow="autoplay; encrypted-media"></iframe></div></figure>
         </section>
     </main>
 
@@ -216,7 +217,9 @@ const io = new IntersectionObserver((entries) => {
 <script defer src="/java/media-loader.js?v=1"></script>
 <script defer src="/java/site-footer.js?v=2"></script>
 
-<script defer src="/java/project-transition.js?v=3"></script>
-<script defer src="/java/line-reveal.js?v=1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="/java/case-motion.js?v=1"></script>
 </body>
 </html>
