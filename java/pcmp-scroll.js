@@ -120,17 +120,22 @@
         var tweenTo = function (c) {
             gsap.to(color, { r: c[0], g: c[1], b: c[2], duration: 0.8, ease: 'expo.out', overwrite: true, onUpdate: paint });
         };
+        // Sección activa (la que manda el color) → enciende su Silk propio.
+        var setActive = function (sec) {
+            sections.forEach(function (s) { s.classList.toggle('is-bg-active', s === sec); });
+        };
         // Estado inicial (por si se entra a mitad de página).
         var active = sections[0];
         sections.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.6) active = s; });
         var c0 = themeColor(active); color.r = c0[0]; color.g = c0[1]; color.b = c0[2]; paint();
+        setActive(active);
 
         sections.forEach(function (sec, i) {
             if (i === 0) return;
             ScrollTrigger.create({
                 trigger: sec, start: 'top 60%',
-                onEnter: function () { tweenTo(themeColor(sec)); },
-                onLeaveBack: function () { tweenTo(themeColor(sections[i - 1])); }
+                onEnter: function () { tweenTo(themeColor(sec)); setActive(sec); },
+                onLeaveBack: function () { tweenTo(themeColor(sections[i - 1])); setActive(sections[i - 1]); }
             });
         });
     }

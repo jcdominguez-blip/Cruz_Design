@@ -23,6 +23,7 @@
 
         // Loader salteado (sesión ya vista): ocultar de una sin animación.
         if (document.documentElement.classList.contains('skip-loader')) {
+            document.documentElement.classList.remove('is-intro');
             loader.classList.add('hidden');
             if (typeof done === 'function') done();
             return;
@@ -31,6 +32,8 @@
         // Avisamos al hero para que el vuelo de cámara arranque YA, mientras el
         // loader se desvanece encima → la transición se siente continua.
         window.dispatchEvent(new Event('cruz:intro-exit'));
+        // La interfaz (nav, badges, WhatsApp) aparece cuando la esfera ya llegó.
+        setTimeout(() => document.documentElement.classList.remove('is-intro'), 1700);
 
         loader.classList.add('intro-out');
         setTimeout(() => {

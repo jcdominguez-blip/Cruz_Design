@@ -284,6 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // texto NO son scrubbeados: se disparan por umbral y se reproducen solos,
     // dejando el H1 estático y legible durante toda la banda de la fase.
     const sphereState = { scale: 1, offsetX: 0, opacity: 0.5 };
+    const spinState = { v: 0.0013 };   // velocidad de giro (el loader gira más rápido)
     let curScale = 1, curOffsetX = 0, curOpacity = 0.5;
 
     const heroText      = document.getElementById('hero-text');
@@ -792,73 +793,81 @@ document.addEventListener("DOMContentLoaded", () => {
     // reposo (0,0,REST_Z) mirando al origen. Solo en la primera impresión.
     const REST_Z = 5.5;
     let introActive = false, introDone = false;
-    // Recorrido paramétrico: un único progreso p (0→1) define toda la toma.
-    const introState = { p: 0 };
-    const introCfg = { azStart: 0, radStart: REST_Z, elDown: 0.9, elUp: 0.95 };
-
-    function applyIntroCamera() {
-      const p = introState.p;
-      // Azimut: orbita varias vueltas y aterriza de frente (az → 0)
-      const az  = introCfg.azStart * (1 - p);
-      // Elevación: arranca por DEBAJO, sube rodeando por ENCIMA y baja al centro
-      const el  = -introCfg.elDown * (1 - p) + introCfg.elUp * Math.sin(p * Math.PI);
-      // Radio: orbita lejos casi todo el trayecto y hace ZOOM IN sobre el final
-      const rad = introCfg.radStart + (REST_Z - introCfg.radStart) * Math.pow(p, 2.2);
-      camera.position.set(
-        rad * Math.cos(el) * Math.sin(az),
-        rad * Math.sin(el),
-        rad * Math.cos(el) * Math.cos(az)
-      );
-      camera.lookAt(0, 0, 0);
+    // ── INTRO (dic-2026): la esfera ES el loader ───────────────────
+    // Mientras el contador va de 01 a 100, la esfera gira en el centro al mismo
+    // tamaño que tenía el signo de Cruz (cámara lejos). Al llegar a 100% la
+    // cámara se acerca y la esfera crece y se desplaza hasta su encuadre del
+    // hero; recién cuando se asienta entra el barrido crema + titular + bajada.
+    // Un solo objeto continuo de punta a punta → sin salto loader / hero.
+    const LOADER_SPIN = 0.011, REST_SPIN = 0.0013;
+    function loaderDistance() {
+      // Tamaño en pantalla = el del signo anterior: clamp(40px, 5vw, 76px).
+      const target = Math.min(76, Math.max(40, window.innerWidth * 0.05));
+      const frac = target / window.innerHeight;                    // diámetro / alto
+      const viewH = 2 * Math.tan((camera.fov * Math.PI / 180) / 2); // alto visible por unidad de distancia
+      return 4 / (viewH * frac);                                     // esfera de radio 2 → diámetro 4
     }
+    function setLoaderPose() {
+      camera.position.set(0, 0, loaderDistance());
+      camera.lookAt(0, 0, 0);
+      sphereState.offsetX = 0; curOffsetX = 0;
+      sphereState.scale = 1;   curScale = 1;
+      sphereState.opacity = 0.95; curOpacity = 0.95;
+      spinState.v = LOADER_SPIN;
+    }
+    const loaderPose = !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.documentElement.classList.contains('skip-loader') && !!document.getElementById('loader');
+    if (loaderPose) setLoaderPose();
 
     function startIntro() {
       if (introDone || introActive) return;
       introDone = true; introActive = true;
-
       const isMobile = window.innerWidth <= 768;
-      const TWO_PI = Math.PI * 2;
-      const TURNS = isMobile ? 0.6 : 0.85;      // vueltas (≈ misma velocidad angular que antes, en menos tiempo)
-      introCfg.azStart  = -(TWO_PI * TURNS);
-      introCfg.radStart = isMobile ? 12 : 16;   // distancia inicial (orbita lejana)
-      introCfg.elDown   = isMobile ? 0.75 : 0.95; // cuánto arranca por debajo
-      introCfg.elUp     = isMobile ? 0.7  : 0.95; // cuánto sube por encima
-      introState.p = 0; introState.revealed = false;
-      applyIntroCamera();
+      if (!loaderPose) setLoaderPose();
 
-      // Bloqueo de scroll e interacción durante el recorrido
-      const prevOverflow = document.body.style.overflow;
+      // Encuadre final calculado con la cámara en reposo.
+      const farZ = camera.position.z;
+      camera.position.z = REST_Z; computeFraming(); camera.position.z = farZ;
+
       document.body.style.overflow = 'hidden';
       renderer.domElement.style.pointerEvents = 'none';
       window.scrollTo(0, 0);
 
-      // UX (dic-2026): la toma pasó de 6.2s a 2.6s (mobile 5.0 → 2.2) y el
-      // reveal del hero arranca al 82% del recorrido (no al final) → el titular
-      // se lee ~3.5s después de cargar en lugar de ~7.5s. El scroll se libera
-      // ahí mismo y cualquier gesto del usuario acelera la toma (x4).
+      let revealed = false;
       const releaseAndReveal = () => {
-        if (introState.revealed) return;
-        introState.revealed = true;
+        if (revealed) return;
+        revealed = true;
         document.body.style.overflow = '';
         startHeroReveal(false);
       };
-      const introTween = gsap.to(introState, {
-        p: 1,
-        duration: isMobile ? 2.2 : 2.6,
-        ease: 'power2.inOut',
-        onUpdate() { if (introState.p > 0.82) releaseAndReveal(); },
+
+      // El tamaño aparente es ∝ 1/distancia: animamos ESE tamaño (no la z) para
+      // que el crecimiento se perciba parejo desde el primer cuadro (sin "pausa").
+      const s0 = REST_Z / farZ;
+      const cam = { s: s0 };
+      const ZOOM = isMobile ? 1.7 : 2.0;
+      const tl = gsap.timeline({
         onComplete() {
           introActive = false;
           camera.position.set(0, 0, REST_Z);
           camera.lookAt(0, 0, 0);
-          renderer.domElement.style.pointerEvents = 'none'; // esfera decorativa (sin interacción)
           releaseAndReveal();
           SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, skip));
         }
       });
-      // Saltear: wheel / touch / tecla / click → la toma termina rápido (sin corte).
+      // 1) Acercamiento: arranca y llega suave (power3.inOut) sobre el tamaño visible.
+      tl.to(cam, { s: 1, duration: ZOOM, ease: 'power3.inOut',
+                   onUpdate() { camera.position.set(0, 0, REST_Z / cam.s); camera.lookAt(0, 0, 0); } }, 0)
+      // 2) La esfera viaja a su lugar del hero (derecha + escala) mientras crece.
+        .to(sphereState, { offsetX: restOffsetX, scale: restScale, duration: ZOOM * 0.85, ease: 'power3.inOut' }, ZOOM * 0.12)
+      // 3) El giro del loader se calma hasta el giro de reposo.
+        .to(spinState, { v: REST_SPIN, duration: ZOOM, ease: 'power2.out' }, 0)
+      // 4) Asentada → barrido crema + titular + bajada (animación existente).
+        .add(releaseAndReveal, ZOOM * 0.92);
+
+      // Saltear: wheel / touch / tecla / click → termina rápido (sin corte).
       const SKIP_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-      const skip = () => { introTween.timeScale(4); SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, skip)); };
+      const skip = () => { tl.timeScale(3); SKIP_EVENTS.forEach(ev => window.removeEventListener(ev, skip)); };
       SKIP_EVENTS.forEach(ev => window.addEventListener(ev, skip, { passive: true }));
     }
 
@@ -918,7 +927,7 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(animate);
       if (!heroVisible && !introActive) return;  // fuera del hero: no renderiza
       time+=0.003;
-      sphere.rotation.y+=0.0013;
+      sphere.rotation.y+=spinState.v;
       sphere.rotation.x=Math.sin(time*.28)*.04;
 
       // Esfera: se desplaza suave a su encuadre (derecha) y escala de reposo.
@@ -932,8 +941,6 @@ document.addEventListener("DOMContentLoaded", () => {
       curOpacity += (sphereState.opacity - curOpacity) * 0.05;
       mat.opacity = Math.max(0.04, curOpacity + Math.sin(time * 0.7) * 0.03);
 
-      // Durante la intro, la cámara sigue el recorrido orbital
-      if (introActive) applyIntroCamera();
 
       renderer.render(scene,camera);
     })();

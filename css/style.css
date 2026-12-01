@@ -6043,13 +6043,25 @@ body.card-open #click-hint{ opacity: 0 !important; pointer-events: none !importa
 :root { --cruz-bg: 29 30 28; }
 
 /* Fondo compartido que hace tween entre secciones (oscuro ↔ crema). */
-/* Misma opacidad que tenía cada sección: sólidas (crema / gris / tinta) y
-   contacto al 85% sobre el Silk. */
+/* Como en pcmp: TODAS las secciones comparten el mismo color sólido → nunca
+   hay corte entre una y otra; el cambio de color es uno solo para la página. */
 html.pcmp-on .trusted-by,
 html.pcmp-on .services-accordion,
 html.pcmp-on .faq-section,
-html.pcmp-on .selected-work.dark-version { background-color: rgb(var(--cruz-bg)) !important; }
-html.pcmp-on .contact-section { background-color: rgb(var(--cruz-bg) / 0.85) !important; }
+html.pcmp-on .selected-work.dark-version,
+html.pcmp-on .proceso-section,
+html.pcmp-on .contact-section { background-color: rgb(var(--cruz-bg)) !important; }
+/* #contact / #featured-works traían "transition: all .5s": su fondo quedaba medio
+   segundo atrasado respecto del resto y aparecía un corte durante el cambio. */
+html.pcmp-on #contact,
+html.pcmp-on #featured-works { transition: none !important; }
+
+/* Los Silk oscuros de cada sección aparecen con fundido recién cuando su
+   sección es la activa (y el fondo ya viró a tinta) → sin degradé/corte. */
+html.pcmp-on .section-silk,
+html.pcmp-on .pw-silk { opacity: 0; transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+html.pcmp-on .is-bg-active > .section-silk,
+html.pcmp-on .is-bg-active > .pw-silk { opacity: 1; }
 
 /* Imágenes de proyectos: se abren desde los costados hacia afuera (pcmp:
    inset(0 20%) → inset(0)), salida rápida. */
@@ -6072,3 +6084,25 @@ body.hero-covered #hero-text,
 body.hero-covered #stat-strip,
 body.hero-covered #hero-credit,
 body.hero-covered #proj-overlay { visibility: hidden; }
+
+/* ============================================================================
+   INTRO (dic-2026): la esfera del hero ES el loader.
+   El loader queda transparente: se ve la esfera real girando en el centro
+   (tamaño del ex signo de Cruz) sobre el Silk oscuro del hero, con el contador
+   y la bajada encima. Al 100% crece hasta su lugar (hero-3d.js) y la interfaz
+   aparece cuando llegó. Sin salto entre loader y hero.
+   ============================================================================ */
+html.is-intro #loader { background-color: transparent; }
+html.is-intro #silk-loader,
+html.is-intro #loader::after { display: none; }
+html.is-intro #loader.intro-out .intro-stage { transform: none; }
+html.is-intro .navbar-modern,
+html.is-intro #award-ribbons,
+html.is-intro #we-side-tag,
+html.is-intro .whatsapp-fixed,
+html.is-intro #scroll-progress { opacity: 0 !important; pointer-events: none !important; }
+.navbar-modern, #award-ribbons, #we-side-tag, .whatsapp-fixed, #scroll-progress {
+    transition-property: opacity, transform, filter, background-color;
+    transition-duration: 0.9s, 0.6s, 0.45s, 0.4s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}

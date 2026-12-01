@@ -37,7 +37,7 @@ window.CRUZ_I18N = {
     'hero.title.l1': 'Estudio de branding y comunicación.',
     'hero.title.l2': 'Integramos diseño y estrategia para',
     'hero.title.l3': 'potenciar marcas.',
-    'hero.lead': 'Estrategia, identidad y producto digital para instituciones, industria, finanzas y salud. De Trenes Argentinos Cargas a Fleni.',
+    'hero.lead': 'Transformamos y desarrollamos marcas para las empresas que construyen el futuro de la industria, la tecnología, la cultura y la innovación.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICk EN LA ESFERA]',
 
@@ -495,7 +495,7 @@ window.CRUZ_I18N = {
     'hero.title.l1': 'A branding and communication studio.',
     'hero.title.l2': 'We integrate design and strategy',
     'hero.title.l3': 'to power brands.',
-    'hero.lead': 'Strategy, identity and digital product for institutions, industry, finance and healthcare. From Trenes Argentinos Cargas to Fleni.',
+    'hero.lead': 'We transform and develop brands for the companies building the future of industry, technology, culture and innovation.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICK THE SPHERE]',
 

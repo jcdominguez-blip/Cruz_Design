@@ -21,8 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 2. LOADER V2 SISTEMATIZADO ---
     let progress = 0;
     const loadInterval = setInterval(() => {
-        // UX (dic-2026): +6..9 por tick → ~550ms fijos (antes 400–1000ms al azar).
-        progress += 6 + Math.floor(Math.random() * 4);
+        // Intro (dic-2026): +2..4 por tick → ~1.3s: el contador acompaña a la
+        // esfera girando en el centro (ver hero-3d.js · loader = esfera).
+        progress += 2 + Math.floor(Math.random() * 3);
         if (progress >= 100) {
             progress = 100;
             clearInterval(loadInterval);
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (loader) loader.classList.add('hidden');
                     finish();
                 }
-            }, 150);
+            }, 250);
         }
         // Actualizar número fantasma
         if (percentage) percentage.textContent = String(progress).padStart(2, '0');
