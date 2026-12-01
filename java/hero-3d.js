@@ -275,6 +275,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const sphere = new THREE.Mesh(geo, mat);
     scene.add(sphere);
 
+    // Esfera del LOADER: misma forma (mismo ruido) pero con pocos segmentos, para
+    // que a ~70px la malla se lea (con 76 segmentos quedaba una mancha blanca).
+    // Es hija de la esfera → comparte giro/posición/escala; durante el
+    // acercamiento se funde con la esfera completa.
+    const LSEG = window.innerWidth <= 768 ? 14 : 20;
+    const lgeo = new THREE.SphereGeometry(2, LSEG, LSEG);
+    const lpos = lgeo.attributes.position;
+    for (let i = 0; i < lpos.count; i++) {
+      const x = lpos.getX(i), y = lpos.getY(i), z = lpos.getZ(i);
+      const len = Math.sqrt(x*x + y*y + z*z) || 1;
+      const nx = x/len, ny = y/len, nz = z/len;
+      const r = 2 + noise(nx*2.4, ny*2.4, nz*2.4)*0.32 + noise(nx*5.2, ny*5.2, nz*5.2)*0.10;
+      lpos.setXYZ(i, nx*r, ny*r, nz*r);
+    }
+    lpos.needsUpdate = true;
+    const lmat = new THREE.MeshBasicMaterial({ color:0xffffff, wireframe:true, transparent:true, opacity:0 });
+    const loaderSphere = new THREE.Mesh(lgeo, lmat);
+    loaderSphere.visible = false;
+    sphere.add(loaderSphere);
+
     const ray   = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
     
@@ -812,7 +832,9 @@ document.addEventListener("DOMContentLoaded", () => {
       camera.lookAt(0, 0, 0);
       sphereState.offsetX = 0; curOffsetX = 0;
       sphereState.scale = 1;   curScale = 1;
-      sphereState.opacity = 0.95; curOpacity = 0.95;
+      // La esfera completa arranca invisible; se ve la de baja resolución.
+      sphereState.opacity = 0; curOpacity = 0; mat.visible = false;
+      loaderSphere.visible = true; lmat.opacity = 0.9;
       spinState.v = LOADER_SPIN;
     }
     const loaderPose = !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -862,6 +884,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .to(sphereState, { offsetX: restOffsetX, scale: restScale, duration: ZOOM * 0.85, ease: 'power3.inOut' }, ZOOM * 0.12)
       // 3) El giro del loader se calma hasta el giro de reposo.
         .to(spinState, { v: REST_SPIN, duration: ZOOM, ease: 'power2.out' }, 0)
+      // 3b) Malla del loader → esfera completa: fundido cruzado mientras crece.
+        .add(() => { mat.visible = true; sphereState.opacity = 0.95; }, ZOOM * 0.15)
+        .to(lmat, { opacity: 0, duration: ZOOM * 0.55, ease: 'power2.inOut',
+                    onComplete() { loaderSphere.visible = false; } }, ZOOM * 0.2)
       // 4) Asentada → barrido crema + titular + bajada (animación existente).
         .add(releaseAndReveal, ZOOM * 0.92);
 

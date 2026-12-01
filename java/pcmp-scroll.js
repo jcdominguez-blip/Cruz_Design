@@ -117,7 +117,14 @@
             if (!sec) return DARK;
             return own.get(sec) || (sec.getAttribute('data-theme') === 'light' ? LIGHT : DARK);
         };
+        // Tono del fondo (claro/oscuro) → html.pcmp-bg-dark: lo usan los
+        // elementos que deben invertirse para mantener contraste (ej. logos).
+        var setTone = function (c) {
+            var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+            root.classList.toggle('pcmp-bg-dark', lum < 0.5);
+        };
         var tweenTo = function (c) {
+            setTone(c);
             gsap.to(color, { r: c[0], g: c[1], b: c[2], duration: 0.8, ease: 'expo.out', overwrite: true, onUpdate: paint });
         };
         // Sección activa (la que manda el color) → enciende su Silk propio.
@@ -127,7 +134,7 @@
         // Estado inicial (por si se entra a mitad de página).
         var active = sections[0];
         sections.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.6) active = s; });
-        var c0 = themeColor(active); color.r = c0[0]; color.g = c0[1]; color.b = c0[2]; paint();
+        var c0 = themeColor(active); color.r = c0[0]; color.g = c0[1]; color.b = c0[2]; paint(); setTone(c0);
         setActive(active);
 
         sections.forEach(function (sec, i) {

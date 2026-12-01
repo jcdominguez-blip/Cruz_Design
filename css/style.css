@@ -6106,3 +6106,20 @@ html.is-intro #scroll-progress { opacity: 0 !important; pointer-events: none !im
     transition-duration: 0.9s, 0.6s, 0.45s, 0.4s;
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* ── Franja de logos: contraste automático con el fondo (pcmp) ───────────────
+   Sobre crema: logos y textos negros. Cuando el fondo vira a tinta (al entrar
+   Proyectos, o subiendo desde ahí): logos y textos blancos. Mismo tiempo que el
+   cambio de color del fondo. */
+html.pcmp-on .trusted-logo {
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+html.pcmp-on.pcmp-bg-dark .trusted-logo { filter: brightness(0) invert(1); opacity: 0.6; }
+html.pcmp-on .trusted-title,
+html.pcmp-on .trusted-header .mono-tag { transition: color 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+html.pcmp-on.pcmp-bg-dark .trusted-title { color: var(--crema); }
+html.pcmp-on.pcmp-bg-dark .trusted-header .mono-tag { color: rgba(255, 253, 243, 0.55); }
+/* Como LogoLoop (react-bits): el logo bajo el cursor se agranda apenas. */
+.trusted-logo:hover { transform: scale(1.08); }
