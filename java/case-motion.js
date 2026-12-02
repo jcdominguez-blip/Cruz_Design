@@ -69,6 +69,25 @@
             }
         });
 
+        // 3b) Cifras: suben escalonadas y el número cuenta desde 0.
+        var stats = root.querySelectorAll('.pg-stat');
+        if (stats.length) {
+            ScrollTrigger.batch(stats, {
+                start: 'top 88%', once: true,
+                onEnter: function (els) {
+                    gsap.from(els, { y: 40, autoAlpha: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out' });
+                    els.forEach(function (st, i) {
+                        var n = st.querySelector('.pg-stat-n[data-count]');
+                        if (!n) return;
+                        var end = +n.getAttribute('data-count'), suf = n.getAttribute('data-suffix') || '';
+                        var o = { v: 0 };
+                        gsap.to(o, { v: end, duration: 1.6, delay: i * 0.12, ease: 'expo.out',
+                            onUpdate: function () { n.textContent = Math.round(o.v) + suf; } });
+                    });
+                }
+            });
+        }
+
         // 4) Figuras: apertura desde abajo + imagen que se asienta
         ScrollTrigger.batch(root.querySelectorAll('.pg-fig, .pg-illus'), {
             start: 'top 88%', once: true,

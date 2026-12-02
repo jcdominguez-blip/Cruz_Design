@@ -2621,10 +2621,24 @@ html.reveal-fallback [data-rh].visible .section-display-title .text-reveal > spa
     font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);   /* 18 → 24px */
     line-height: 1.1;
     letter-spacing: -0.01em;
-    color: var(--crema);
-    transition: color .35s ease;
+    color: rgba(255, 253, 243, 0.62);
+    transition: color .45s ease;
 }
-.pw-item:hover .pw-name { opacity: 0.72; }
+/* Hover: el texto de la card "se prende" (gris → blanco), sin líneas ni
+   anillos de foco del navegador. */
+.pw-media,
+.pw-info {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.pw-media:focus,
+.pw-info:focus { outline: none; }
+.pw-item:hover .pw-name,
+.pw-item:focus-within .pw-name { color: var(--crema); }
+.pw-item:hover .pw-cat,
+.pw-item:focus-within .pw-cat { color: rgba(255, 253, 243, 0.8); }
+.pw-item:hover .pw-desc,
+.pw-item:focus-within .pw-desc { color: rgba(255, 253, 243, 0.86); }
 
 /* Categoría (los tags) alineada a la derecha, estilo mono-tag */
 .pw-cat {
@@ -2639,6 +2653,7 @@ html.reveal-fallback [data-rh].visible .section-display-title .text-reveal > spa
     text-transform: uppercase;
     color: rgba(255, 253, 243, 0.45);
     text-align: right;
+    transition: color .45s ease;
 }
 .pw-cat span { white-space: nowrap; }
 
@@ -2651,6 +2666,7 @@ html.reveal-fallback [data-rh].visible .section-display-title .text-reveal > spa
     line-height: 1.55;
     letter-spacing: var(--ls-body);
     color: rgba(255, 253, 243, 0.56);
+    transition: color .45s ease;
 }
 
 /* ── Escalonado asimétrico 2 columnas (desktop): cards más chicas + más aire ── */
