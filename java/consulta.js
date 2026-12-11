@@ -342,6 +342,9 @@
                     body: JSON.stringify({ email: newsEmail })
                 }).catch(function () {});
             }
+            if (typeof window.cruzTrack === 'function') {
+                window.cruzTrack('generate_lead', { form_name: 'consulta', newsletter: wantsNews ? 'si' : 'no' });
+            }
             form.reset();
             openModal();
         })

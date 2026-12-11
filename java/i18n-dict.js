@@ -7,8 +7,8 @@
 window.CRUZ_I18N = {
   es: {
     /* ── Meta ── */
-    'meta.title': 'Cruz Estudio — Branding y estrategia para sectores complejos',
-    'meta.desc': 'Estudio de branding en Buenos Aires. Identidad, estrategia y producto digital para instituciones, industria, finanzas y salud: Trenes Argentinos Cargas, Fleni, CRD Capital y más.',
+    'meta.title': 'Estudio de branding en Buenos Aires — Cruz Estudio',
+    'meta.desc': 'Estudio de branding en Buenos Aires: identidad corporativa, estrategia de marca y producto digital para industria, salud, finanzas e instituciones.',
 
     /* ── Loader intro ── */
     'loader.desc': 'Cruz Estudio — diseño y estrategia visual. Construimos identidades sólidas: branding, sistemas visuales y experiencias digitales para marcas que buscan conectar, competir y perdurar.',
@@ -170,8 +170,8 @@ window.CRUZ_I18N = {
     'footer.privacy': 'Política de privacidad',
 
     /* ═══ ABOUT / ESTUDIO ═══ */
-    'about.meta.title': 'Estudio — Cruz Estudio ®',
-    'about.meta.desc': 'Cruz Estudio: no hacemos estética vacía, construimos identidades que perduran. Diagnóstico, estrategia y producción visual con rigor técnico.',
+    'about.meta.title': 'Sobre Cruz Estudio — Branding estratégico en Buenos Aires',
+    'about.meta.desc': 'Cruz Estudio es un estudio de branding en Buenos Aires: diagnóstico, estrategia y diseño para construir identidades corporativas que perduran.',
     'about.eyebrow.studio': 'el estudio',
     'about.hero.l1': 'No es sobre diseño,',
     'about.hero.l2': 'es sobre visión.',
@@ -192,7 +192,7 @@ window.CRUZ_I18N = {
     'about.role.rita': 'Lic. en Comunicación',
     'about.role.paula': 'Diseñadora de imagen y sonido',
     /* ═══ METODOLOGÍA ═══ */
-    'mtd.meta.title': 'Metodología — Cruz Estudio®',
+    'mtd.meta.title': 'Metodología de branding en 4 fases — Cruz Estudio',
     'mtd.meta.desc': 'Nuestro proceso estratégico para activar marcas: un sistema operativo de diseño en cuatro fases, del diagnóstico a la implementación normativa.',
     'mtd.eyebrow': 'SISTEMA OPERATIVO DE DISEÑO',
     'mtd.title': 'Nuestro proceso estratégico para activar marcas.',
@@ -216,11 +216,13 @@ window.CRUZ_I18N = {
     'mtd.submit': 'Iniciar consulta',
 
     /* ═══ CONTACTO (resto reutiliza contact.*) ═══ */
-    'contacto.meta.title': 'Contacto — Cruz Estudio ®',
+    'contacto.meta.title': 'Contacto — Estudio de branding en Buenos Aires | Cruz Estudio',
+    'contacto.meta.desc': 'Escribinos por WhatsApp o email y contanos tu proyecto de branding, identidad corporativa, señalética o producto digital.',
+    'trab.meta.desc': 'Portfolio de Cruz Estudio: branding, identidad corporativa, señalética y producto digital para Trenes Argentinos Cargas, Fleni, CRD Capital y más.',
     'contact.title.br': 'Hablemos de tu<br>próximo proyecto.',
 
     /* ═══ TRABAJOS / ARCHIVO (galería; el copy de proyectos vive en trabajos-canvas.js) ═══ */
-    'trab.meta.title': 'Trabajos — Cruz Estudio®',
+    'trab.meta.title': 'Proyectos de branding e identidad corporativa — Cruz Estudio',
     'trab.explore': 'EXPLORAR',
     'trab.intro': 'Sistematizamos identidades visuales mediante un enfoque estratégico. Nuestro archivo refleja ecosistemas de marca diseñados para perdurar.',
     'trab.client.tpl': '[ CLIENTE: — ]',
@@ -235,7 +237,7 @@ window.CRUZ_I18N = {
     'herolab.bajada': 'Construimos identidades corporativas que traducen tu estrategia en una estética de alto rendimiento, coherente en cada punto de contacto.',
 
     /* ═══ POLÍTICA DE PRIVACIDAD ═══ */
-    'privacy.meta.title': 'Política de Privacidad — Cruz Estudio®',
+    'privacy.meta.title': 'Política de Privacidad — Cruz Estudio',
     'privacy.title': 'Política de Privacidad',
     'privacy.intro': 'En <strong>Cruz Estudio®</strong>, valoramos su privacidad. Esta política detalla cómo manejamos la información recopilada a través de nuestros servicios y plataformas digitales.',
     'privacy.h1': '1. Recopilación de Datos',
@@ -321,7 +323,7 @@ window.CRUZ_I18N = {
     'projv2.lbl.services': 'Servicios',
     'projv2.lbl.approach': 'Nuestro enfoque',
 
-    'p.esur.meta': 'Estación Sur Vinos — Cruz Estudio ®',
+    'p.esur.meta': 'Estación Sur Vinos — Branding y contenido | Cruz Estudio',
     'p.esur.tag': 'DESMITIFICANDO LA CULTURA DEL VINO',
     'p.esur.year': '2024 — Presente',
     'p.esur.svc': 'Branding · Estrategia de contenido · Social Media',
@@ -329,7 +331,7 @@ window.CRUZ_I18N = {
     'p.esur.sbody': 'Creamos una identidad que invita a explorar etiquetas no tradicionales sin solemnidades. La premisa es clara: para apreciar un buen vino no hace falta ser un experto, solo hace falta probar, probar y probar.',
     'p.esur.quote': '"Un viaje sensorial que conecta la tradición ferroviaria con las nuevas formas de vivir el vino."',
 
-    'p.pg.meta': 'Cervecería Pinta Gaucha — Cruz Estudio ®',
+    'p.pg.meta': 'Pinta Gaucha — Branding para cervecería | Cruz Estudio',
     'p.pg.tag': 'EL ENCUENTRO ARGENTINO, REDEFINIDO',
     'p.pg.stitle': 'Conceptualizamos la identidad para una nueva cadena de cervecerías que busca ser el epicentro del encuentro nacional.',
     'p.pg.sbody': 'Fusionamos el espíritu vibrante y cálido de los bares argentinos con estándares de producción global. El resultado es un sistema de diseño robusto, preparado para escalar a las principales ciudades del país, que celebra la diversidad de estilos y el compromiso irrenunciable con las economías regionales y la sostenibilidad.',
@@ -345,8 +347,8 @@ window.CRUZ_I18N = {
     'p.pg.quote': '"Espacios únicos donde la pasión cervecera abraza la calidez de nuestra gente."',
 
     /* ═══ CONSULTA (clientes potenciales) — /consulta ═══ */
-    'consulta.meta.title': 'Consulta — Cruz Estudio ®',
-    'consulta.meta.desc': 'Contanos sobre tu marca y qué tenés en mente. Unas preguntas breves para conocernos y empezar a trabajar juntos.',
+    'consulta.meta.title': 'Pedí una propuesta de branding — Cruz Estudio',
+    'consulta.meta.desc': 'Contanos sobre tu marca en un breve cuestionario y recibí una propuesta a medida de branding, identidad corporativa o producto digital.',
     'consulta.eyebrow': 'CONSULTA — EMPECEMOS',
     'consulta.title': 'Empecemos tu proyecto juntos.',
     'consulta.lead': 'Contanos sobre tu marca y qué tenés en mente. Son unas pocas preguntas, te toma un par de minutos, y nos permiten llegar a nuestra primera charla ya conociéndote. No hace falta que tengas todo definido: para eso estamos.',
@@ -488,8 +490,8 @@ window.CRUZ_I18N = {
 
   en: {
     /* ── Meta ── */
-    'meta.title': 'Cruz Estudio — Branding and strategy for complex industries',
-    'meta.desc': 'Branding studio in Buenos Aires. Identity, strategy and digital product for institutions, industry, finance and healthcare: Trenes Argentinos Cargas, Fleni, CRD Capital and more.',
+    'meta.title': 'Branding studio in Buenos Aires — Cruz Estudio',
+    'meta.desc': 'Branding studio in Buenos Aires: corporate identity, brand strategy and digital product for industry, healthcare, finance and institutions.',
 
     /* ── Loader intro ── */
     'loader.desc': 'Cruz Estudio — visual design and strategy. We build solid identities: branding, visual systems and digital experiences for brands that want to connect, compete and endure.',
@@ -651,8 +653,8 @@ window.CRUZ_I18N = {
     'footer.privacy': 'Privacy policy',
 
     /* ═══ ABOUT / ESTUDIO ═══ */
-    'about.meta.title': 'Studio — Cruz Estudio ®',
-    'about.meta.desc': "Cruz Estudio: we don't do empty aesthetics, we build identities that endure. Diagnosis, strategy and visual production with technical rigor.",
+    'about.meta.title': 'About Cruz Estudio — Strategic branding in Buenos Aires',
+    'about.meta.desc': 'Cruz Estudio is a branding studio in Buenos Aires: diagnosis, strategy and design to build corporate identities that endure.',
     'about.eyebrow.studio': 'the studio',
     'about.hero.l1': "It's not about design,",
     'about.hero.l2': "it's about vision.",
@@ -673,7 +675,7 @@ window.CRUZ_I18N = {
     'about.role.rita': 'BA in Communication',
     'about.role.paula': 'Image & sound designer',
     /* ═══ METHODOLOGY ═══ */
-    'mtd.meta.title': 'Methodology — Cruz Estudio®',
+    'mtd.meta.title': 'Our 4-phase branding methodology — Cruz Estudio',
     'mtd.meta.desc': 'Our strategic process to activate brands: a four-phase design operating system, from diagnosis to guidelines and rollout.',
     'mtd.eyebrow': 'DESIGN OPERATING SYSTEM',
     'mtd.title': 'Our strategic process to activate brands.',
@@ -697,11 +699,13 @@ window.CRUZ_I18N = {
     'mtd.submit': 'Start a consultation',
 
     /* ═══ CONTACT (rest reuses contact.*) ═══ */
-    'contacto.meta.title': 'Contact — Cruz Estudio ®',
+    'contacto.meta.title': 'Contact — Branding studio in Buenos Aires | Cruz Estudio',
+    'contacto.meta.desc': 'Message us on WhatsApp or email and tell us about your branding, corporate identity, wayfinding or digital product project.',
+    'trab.meta.desc': 'Cruz Estudio portfolio: branding, corporate identity, wayfinding and digital product for Trenes Argentinos Cargas, Fleni, CRD Capital and more.',
     'contact.title.br': "Let's talk about<br>your next project.",
 
     /* ═══ WORK / ARCHIVE (project copy lives in trabajos-canvas.js) ═══ */
-    'trab.meta.title': 'Work — Cruz Estudio®',
+    'trab.meta.title': 'Branding & corporate identity projects — Cruz Estudio',
     'trab.explore': 'EXPLORE',
     'trab.intro': 'We systematize visual identities through a strategic approach. Our archive reflects brand ecosystems designed to endure.',
     'trab.client.tpl': '[ CLIENT: — ]',
@@ -716,7 +720,7 @@ window.CRUZ_I18N = {
     'herolab.bajada': 'We build corporate identities that translate your strategy into a high-performance aesthetic, consistent at every touchpoint.',
 
     /* ═══ PRIVACY POLICY ═══ */
-    'privacy.meta.title': 'Privacy Policy — Cruz Estudio®',
+    'privacy.meta.title': 'Privacy Policy — Cruz Estudio',
     'privacy.title': 'Privacy Policy',
     'privacy.intro': 'At <strong>Cruz Estudio®</strong>, we value your privacy. This policy details how we handle the information collected through our services and digital platforms.',
     'privacy.h1': '1. Data Collection',
@@ -802,7 +806,7 @@ window.CRUZ_I18N = {
     'projv2.lbl.services': 'Services',
     'projv2.lbl.approach': 'Our approach',
 
-    'p.esur.meta': 'Estación Sur Vinos — Cruz Estudio ®',
+    'p.esur.meta': 'Estación Sur Vinos — Branding and content | Cruz Estudio',
     'p.esur.tag': 'DEMYSTIFYING WINE CULTURE',
     'p.esur.year': '2024 — Present',
     'p.esur.svc': 'Branding · Content strategy · Social Media',
@@ -810,7 +814,7 @@ window.CRUZ_I18N = {
     'p.esur.sbody': 'We created an identity that invites you to explore non-traditional labels without solemnity. The premise is clear: to appreciate a good wine you don’t need to be an expert, you just need to taste, taste and taste again.',
     'p.esur.quote': '"A sensory journey that connects the railway tradition with new ways of experiencing wine."',
 
-    'p.pg.meta': 'Pinta Gaucha Brewery — Cruz Estudio ®',
+    'p.pg.meta': 'Pinta Gaucha — Brewery branding | Cruz Estudio',
     'p.pg.tag': 'THE ARGENTINE GATHERING, REDEFINED',
     'p.pg.stitle': 'We conceptualized the identity for a new brewery chain aiming to be the epicenter of the national gathering.',
     'p.pg.sbody': 'We merged the vibrant, warm spirit of Argentine bars with global production standards. The result is a robust design system, ready to scale to the country’s major cities, that celebrates the diversity of styles and an unwavering commitment to regional economies and sustainability.',
@@ -826,8 +830,8 @@ window.CRUZ_I18N = {
     'p.pg.quote': '"Unique spaces where beer passion embraces the warmth of our people."',
 
     /* ═══ ENQUIRY (potential clients) — /consulta ═══ */
-    'consulta.meta.title': 'Enquiry — Cruz Estudio ®',
-    'consulta.meta.desc': 'Tell us about your brand and what you have in mind. A few short questions to get to know each other and start working together.',
+    'consulta.meta.title': 'Request a branding proposal — Cruz Estudio',
+    'consulta.meta.desc': 'Tell us about your brand in a short questionnaire and get a tailored proposal for branding, corporate identity or digital product.',
     'consulta.eyebrow': 'ENQUIRY — LET’S BEGIN',
     'consulta.title': 'Let’s start your project together.',
     'consulta.lead': 'Tell us about your brand and what you have in mind. It’s a few short questions —a couple of minutes— and it lets us reach our first conversation already knowing you. You don’t need to have everything figured out: that’s what we’re here for.',
