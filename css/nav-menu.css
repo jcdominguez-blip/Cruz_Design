@@ -264,3 +264,65 @@ body.nav-open { overflow: hidden; }
   .nav-overlay-links a { gap: 16px; }
   .nav-overlay-foot { flex-direction: column; gap: 8px; margin-top: 36px; }
 }
+
+/* ── CTA "Pedí una propuesta" (botón compartido: menú, home y fichas) ── */
+.cruz-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 22px 15px 26px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono, "cofo-sans-mono-variable", ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #FFFDF3;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.cruz-cta:hover,
+.cruz-cta:focus-visible {
+  background: #FFFDF3;
+  border-color: #FFFDF3;
+  color: #1D1E1C;
+  text-decoration: none;
+  outline: none;
+}
+.cruz-cta-arrow {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0;
+  transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+}
+.cruz-cta:hover .cruz-cta-arrow,
+.cruz-cta:focus-visible .cruz-cta-arrow { transform: translateX(5px); }
+
+/* En el menú: aparece después de los links, con el mismo retardo que el pie */
+.nav-overlay-cta {
+  align-self: flex-start;
+  width: max-content;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .3s ease 0s, transform .3s ease 0s,
+              background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.nav-overlay.is-open .nav-overlay-cta {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .5s ease .44s, transform .5s ease .44s,
+              background-color .4s ease, color .4s ease, border-color .4s ease;
+}
+.nav-overlay-cta + .nav-overlay-foot { margin-top: 40px; }
+@media (max-width: 768px) {
+  .nav-overlay-cta { margin-top: 28px; }
+  .nav-overlay-cta + .nav-overlay-foot { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-overlay-cta { transition-duration: .01ms !important; }
+}

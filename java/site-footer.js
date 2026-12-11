@@ -23,6 +23,10 @@
     var AWARD_TROPHY = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M280-120v-80h160v-124q-49-11-87.5-41.5T296-442q-75-9-125.5-65.5T120-640v-40q0-33 23.5-56.5T200-760h80v-80h400v80h80q33 0 56.5 23.5T840-680v40q0 76-50.5 132.5T664-442q-18 46-56.5 76.5T520-324v124h160v80H280Zm0-408v-152h-80v40q0 38 22 68.5t58 43.5Zm200 210q50 0 85-35t35-85v-240H360v240q0 50 35 85t85 35Zm200-210q36-13 58-43.5t22-68.5v-40h-80v152Z"/></svg>';
     var AWARD_BARS = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M160-120v-375h175v375H160Zm242 0v-720h175v720H402Zm243 0v-478h175v478H645Z"/></svg>';
 
+    // El gran "¿Tenés una idea?" lleva al cuestionario de propuesta
+    // (en la propia página de consulta, a contacto).
+    var CTA_HREF = /^\/consulta\/?$/.test(location.pathname) ? '/contacto' : '/consulta';
+
     function buildFooter() {
         var f = document.createElement('footer');
         f.className = 'site-footer';
@@ -32,7 +36,7 @@
             '<div class="sf-inner">',
 
                 '<div class="sf-cta">',
-                    '<a class="sf-cta-link" href="/contacto">',
+                    '<a class="sf-cta-link" href="' + CTA_HREF + '">',
                         '<h2 class="sf-cta-title">',
                             '<span class="sf-line" data-i18n="footer.cta.l1">¿Tenés una idea,</span>',
                             '<span class="sf-line" data-i18n="footer.cta.l2">un proyecto?</span>',

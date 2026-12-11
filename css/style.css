@@ -6154,3 +6154,19 @@ html.pcmp-on.pcmp-bg-dark .trusted-title { color: var(--crema); }
 html.pcmp-on.pcmp-bg-dark .trusted-header .mono-tag { color: rgba(255, 253, 243, 0.55); }
 /* Como LogoLoop (react-bits): el logo bajo el cursor se agranda apenas. */
 .trusted-logo:hover { transform: scale(1.08); }
+
+/* ── Home · contacto: alternativa "Pedí una propuesta" ─────────────── */
+.contact-alt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin: 34px 0 0;
+}
+.contact-alt-text {
+    font-family: var(--font-reading);
+    font-size: var(--fs-body, 1rem);
+    line-height: 1.5;
+    color: rgba(255, 253, 243, 0.7);
+    max-width: 38ch;
+}
