@@ -485,10 +485,6 @@ window.CRUZ_I18N = {
     "p.fleni-kine.f3p": "El sistema arma la comparativa de progreso mes a mes, sin almacenar información sensible del paciente en la aplicación.",
     "p.fleni-kine.h6": "Del consultorio al dato. Cero papel, cero fricción.",
     "p.fleni-kine.t6": "Validado en Fleni Sede Escobar junto al equipo de kinesiología, el prototipo alcanzó un <strong>100% de aceptación</strong> en su flujo de trabajo.",
-    'cta.proposal': 'Pedí una propuesta',
-    'cta.home.alt': '¿Preferís un cuestionario guiado? Contanos tu proyecto y te armamos una propuesta a medida.',
-    'cta.case.kicker': 'Próximo paso',
-    'cta.case.title': '¿Tu marca necesita un sistema así? <span>Contanos tu proyecto y armamos una propuesta a medida.</span>',
     /* @@ES_END@@ — insertar nuevas páginas ANTES de esta línea */
   },
 
@@ -972,10 +968,6 @@ window.CRUZ_I18N = {
     "p.fleni-kine.f3p": "The system builds the month-over-month progress comparison, without storing sensitive patient data in the app.",
     "p.fleni-kine.h6": "From the practice to the data. Zero paper, zero friction.",
     "p.fleni-kine.t6": "Validated at Fleni’s Escobar campus with the physiotherapy team, the prototype reached <strong>100% acceptance</strong> in their workflow.",
-    'cta.proposal': 'Request a proposal',
-    'cta.home.alt': 'Prefer a guided questionnaire? Tell us about your project and we will put together a tailored proposal.',
-    'cta.case.kicker': 'Next step',
-    'cta.case.title': 'Does your brand need a system like this? <span>Tell us about your project and we will put together a tailored proposal.</span>',
     /* @@EN_END@@ — insertar nuevas páginas ANTES de esta línea */
   }
 };
