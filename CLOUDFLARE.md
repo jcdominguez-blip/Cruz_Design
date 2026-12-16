@@ -1,11 +1,11 @@
-# Mudanza de cruzestudio.com.ar a Cloudflare Pages
+# Mudanza de cruzestudio.com.ar a Cloudflare (Workers)
 
 Objetivo: dejar de pagar el hosting de Donweb (vence el **18/02/2027**) y publicar
-la web gratis en Cloudflare Pages, que permite uso comercial.
+la web gratis en Cloudflare, que permite uso comercial.
 El dominio se sigue renovando (vence el **21/01/2027**).
 
 La mudanza va en dos tiempos: primero se prueba todo en una URL de Cloudflare
-(`algo.pages.dev`) **sin tocar el dominio**; recién cuando está aprobada se
+(`cruzestudio.<cuenta>.workers.dev`) **sin tocar el dominio**; recién cuando está aprobada se
 cambia el DNS.
 
 ## Qué hay en el repositorio para esto
@@ -16,28 +16,28 @@ cambia el DNS.
 | `_headers` | Caché y cabeceras de seguridad. Reemplaza al `.htaccess`. |
 | `404.html` | Página de error. Sin ella, Cloudflare mostraría la home en cualquier URL inexistente. |
 | `functions/suscribir.php.js` | Reemplaza al `suscribir.php` de Donweb (newsletter de EnvíaloSimple), en la misma URL. |
+| `wrangler.jsonc` | Configuración del Worker: publica `dist/` como archivos estáticos y usa `404.html` para lo inexistente. |
 | `scripts/build-cloudflare.sh` | Arma `dist/` solo con los archivos públicos (deja afuera scripts, configs, etc.). |
 
 El `.htaccess` queda en el repo mientras la web siga en Donweb; Cloudflare lo ignora.
 
 ## Etapa A — Probar en una URL de Cloudflare (sin tocar el dominio)
 
-1. Crear una cuenta gratuita en https://dash.cloudflare.com/sign-up con un mail del estudio.
+Se publica como **Worker con archivos estáticos** (lo que Cloudflare recomienda hoy en lugar
+de Pages): gratis, uso comercial, sin límite de visitas porque no corre código de servidor.
+La configuración está en `wrangler.jsonc`. El newsletter no se usa, así que
+`functions/suscribir.php.js` queda sin efecto (Workers no lo ejecuta).
+
+1. Cuenta de Cloudflare del estudio (estudiocruzdesign@gmail.com) — creada.
 2. Subir esta rama a GitHub (`git push`).
-3. En Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** → elegir el repo `Cruz_Design`.
-   - Production branch: la rama que se publica (hoy `propuesta-mejoras-2026`, o `main` si se unifica).
-   - Framework preset: **None**
+3. En Cloudflare: **Workers & Pages → Create → Import a repository** → GitHub → `Cruz_Design`.
+   - Project name: `cruzestudio` (tiene que coincidir con `name` en `wrangler.jsonc`).
+   - Production branch: `propuesta-mejoras-2026` (la que coincide con la web en línea).
    - Build command: `bash scripts/build-cloudflare.sh`
-   - Build output directory: `dist`
-4. En el proyecto → **Settings → Variables and Secrets** (entorno Production):
-   - `ENVIALOSIMPLE_API_KEY` → tipo **Secret**. Se copia del `suscribir.php` de Donweb o se genera
-     una nueva en EnvíaloSimple → Configuración → Clave Api (las claves de la API vieja no sirven).
-   - `ENVIALOSIMPLE_LIST_ID` → el id numérico de la lista del newsletter (está en el mismo `suscribir.php`).
-   - Volver a publicar (Deployments → Retry) para que tome las variables.
-5. Revisar la web en `https://<proyecto>.pages.dev`:
+   - Deploy command: `npx wrangler deploy` · Preview command: `npx wrangler preview`
+   - Enable Preview builds: activado.
+4. Revisar la web en `https://cruzestudio.<cuenta>.workers.dev`:
    - Navegar home, trabajos, cada caso, consulta, contacto, /2026/ y ES/EN.
-   - Enviar una consulta de prueba **con el newsletter tildado** y confirmar que el mail
-     aparece en la lista de EnvíaloSimple.
    - Probar una URL que no existe → debe mostrar la página 404.
 
 A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL de vista previa.
@@ -57,7 +57,7 @@ A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL d
    importado los registros DNS anotados (sobre todo MX y TXT).
 2. En **nic.ar** (con clave fiscal del titular) → el dominio → **Delegaciones**: reemplazar los
    servidores de Donweb por los dos que indica Cloudflare. Puede tardar unas horas en propagarse.
-3. En el proyecto de Pages → **Custom domains**: agregar `www.cruzestudio.com.ar` y `cruzestudio.com.ar`.
+3. En el Worker `cruzestudio` → **Settings → Domains & Routes → Add → Custom domain**: agregar `www.cruzestudio.com.ar` y `cruzestudio.com.ar`.
 4. Canónico `https://www.`:
    - SSL/TLS → Edge Certificates → **Always Use HTTPS**: activado.
    - Rules → **Redirect Rules** → plantilla "Redirect from root to www" (301), conservando la ruta y la query.
@@ -73,7 +73,7 @@ Con la web andando unos días en Cloudflare y el correo verificado: **no renovar
 
 ```bash
 bash scripts/build-cloudflare.sh
-npx wrangler@3 pages dev dist --port 8788
+npx wrangler@4 dev --port 8787
 ```
 
 Para probar el newsletter en local, crear un archivo `.dev.vars` (está en `.gitignore`,

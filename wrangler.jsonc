@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets) — publica la web estática que arma
+// scripts/build-cloudflare.sh en dist/. Sin código de servidor: todo se sirve
+// como archivo estático (gratis y sin límite de visitas).
+// _redirects y _headers dentro de dist/ se aplican igual que en Pages.
+// El nombre tiene que coincidir con el del Worker creado en el panel.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cruzestudio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
