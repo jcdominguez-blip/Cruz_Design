@@ -24,3 +24,8 @@ suscribir.php
 
 # Dependencias npm (las libs que usa el sitio se copian a java/lib)
 node_modules/
+
+# Build para Cloudflare Pages (se genera con scripts/build-cloudflare.sh)
+dist/
+.wrangler/
+.dev.vars
