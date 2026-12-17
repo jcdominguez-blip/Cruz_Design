@@ -20,11 +20,12 @@
   -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
 }
-.navbar-modern .logo-vectorial { transition: filter .45s ease; }
+.navbar-modern .logo-vectorial { transition: filter .5s cubic-bezier(.4, 0, .2, 1); }
 
-/* Contraste dinámico: sobre fondos claros, logo y toggle pasan a negro.
-   La clase .nav-light la setea java/nav-contrast.js (muestrea el fondo real). */
-body.nav-light .navbar-modern .logo-vectorial { filter: invert(1) !important; }
+/* Contraste dinámico: sobre fondos claros, marca y toggle pasan a negro (con
+   transición). java/nav-contrast.js mide lo que hay detrás de cada uno:
+   .nav-logo-light → marca · .nav-light → toggle e idioma. */
+body.nav-logo-light .navbar-modern .logo-vectorial { filter: invert(1) !important; }
 body.nav-light .navbar-modern .nav-toggle { color: var(--bg-dark); }
 
 /* Con el menú abierto el overlay es oscuro → logo y toggle siempre claros */
