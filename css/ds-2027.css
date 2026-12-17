@@ -236,3 +236,35 @@ html.tr-on .tr-fade {
     transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
+
+/* Intro → hero sin salto: la capa blanca del hero está puesta desde el inicio
+   (antes barría de abajo hacia arriba sobre el fondo tinta → flash negro). */
+#hero-sweep { clip-path: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KV DEPTH (java/kv-depth.js) — key visual desenfocado detrás de
+   "Proyectos destacados": un círculo por proyecto, en el hueco de la grilla.
+   ══════════════════════════════════════════════════════════════════════════ */
+.fw-kv-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;                   /* sobre el fondo de la sección, debajo de .sw-inner (z 2) */
+    overflow: hidden;
+    pointer-events: none;
+}
+.fw-kv-orb {
+    position: absolute;
+    filter: blur(22px);           /* desenfoque de fondo → profundidad */
+    opacity: 0.85;
+    will-change: transform;
+}
+.fw-kv-strip {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-repeat: no-repeat;
+    backface-visibility: hidden;
+}
+@media (max-width: 900px) {
+    .fw-kv-orb { filter: blur(16px); opacity: 0.75; }
+}
