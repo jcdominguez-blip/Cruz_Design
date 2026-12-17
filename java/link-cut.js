@@ -20,7 +20,7 @@
     var SKIP = [
         '.pw-media', '.pw-info', '.whatsapp-fixed', '.navbar-brand > a', '.logo-vectorial',
         '.award-ribbon', '#award-ribbons', '.sf-badge', '.back-arrow-cta', '.project-item',
-        '.list-row', '.cg-viewswitch', '.skip-link', '#loader', '.kv-logo', '[data-no-cut]'
+        '.list-row', '.cg-viewswitch', '.skip-link', '#loader', '.kv-logo', '#stat-strip', '[data-no-cut]'
     ].join(',');
     var BLOCK = 'img, svg, video, picture, canvas, iframe, div, p, h1, h2, h3, h4, h5, h6, ul, ol, li, figure, button';
 
