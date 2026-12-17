@@ -111,11 +111,25 @@ html.is-intro #loader.kv-loader {
 }
 #loader.kv-loader.hidden { opacity: 0; visibility: hidden; transform: none; }
 
+/* Escenario a pantalla completa: ventanas horizontales con un círculo cada una */
 .kv-stage {
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
     pointer-events: none;
+    overflow: hidden;
+}
+.kv-win {
+    position: absolute;
+    left: 0; width: 100%;
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+.kv-circle {
+    position: absolute;
+    background-size: 100% 100%;          /* cuadrada → el círculo conserva su forma */
+    background-repeat: no-repeat;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 .kv-strip {
     position: absolute;
@@ -125,16 +139,21 @@ html.is-intro #loader.kv-loader {
     backface-visibility: hidden;
 }
 
-/* Logo: reveal con máscara (la imagen sube dentro de su caja) */
+/* Marca: chica y sutil; reveal con máscara y vuelo hasta el navbar.
+   Vive en <body> durante el vuelo (intro-loader.js la mueve). */
 .kv-logo {
-    position: relative;
-    z-index: 2;
+    position: fixed;
+    left: 50%; top: 50%;
+    z-index: 10001;
     overflow: hidden;
-    width: clamp(220px, 34vw, 520px);
-    visibility: hidden;          /* GSAP lo muestra con autoAlpha */
+    width: clamp(132px, 12vw, 200px);
+    visibility: hidden;          /* GSAP la muestra con autoAlpha */
     line-height: 0;
+    pointer-events: none;
+    will-change: transform;
 }
 .kv-logo img { display: block; width: 100%; height: auto; }
+html.kv-logo-flying .navbar-modern .logo-vectorial { opacity: 0 !important; transition: none !important; }
 
 .visually-hidden {
     position: absolute !important;

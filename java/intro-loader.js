@@ -1,19 +1,21 @@
 /* ==========================================================================
-   INTRO DS 2027 — key visual en franjas → blanco → logo → titular
+   INTRO DS 2027 — key visual → franjas apiladas → blanco → marca → navbar
    --------------------------------------------------------------------------
-   Reemplaza al loader del contador. Secuencia (≈4 s, solo la primera visita
-   de la sesión; se puede saltear con click / scroll / tecla):
-     1. ARMADO   El círculo del key visual entra en franjas horizontales desde
-                 los costados (alternadas) y se completa en el centro.
-     2. CORTES   Bloques de franjas se desplazan en X (como la referencia):
-                 el círculo NUNCA se deforma, solo se corta y se desplaza.
-     3. SALIDA   Las franjas salen hacia los lados y la pantalla queda blanca.
-     4. LOGO     Reveal del logo (máscara de abajo hacia arriba) y salida.
-     5. HERO     Se oculta el loader y hero-3d.js revela titular + bajada.
+   Reemplaza al loader del contador. Secuencia (≈4,5 s, solo la primera
+   visita de la sesión; click / scroll / tecla la aceleran):
+     1. ARMADO     Un círculo chico, centrado, se arma por franjas.
+     2. APILADO    Cada franja horizontal de la pantalla muestra un círculo de
+                   distinto tamaño (escala UNIFORME: el círculo nunca se
+                   deforma) → composición ordenada de cortes.
+     3. SALIDA     Las franjas salen hacia los costados (alternadas, en orden
+                   de arriba hacia abajo) y queda el blanco.
+     4. MARCA      Reveal sutil de la marca gráfica, chica, en el centro.
+     5. NAVBAR     La marca viaja y se achica hasta el logo del navbar
+                   mientras entran el titular, la bajada y el KV del hero.
    Contrato con el resto del sitio (igual que el loader anterior):
      · loader.js llama a window.cruzIntroExit(done) cuando "termina la carga";
-       acá esperamos a que la secuencia termine antes de llamar a done().
-     · Al terminar se emite 'cruz:intro-exit' (hero-3d.js lo escucha).
+       acá esperamos a la secuencia antes de llamar a done().
+     · Se emite 'cruz:intro-exit' al arrancar el paso 5 (hero-3d.js lo escucha).
    ========================================================================== */
 (function () {
     'use strict';
@@ -26,16 +28,17 @@
     const KV_SRC = window.innerWidth <= 768 ? '/img/kv/kv-circulo-800.webp' : '/img/kv/kv-circulo.webp';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let finished = false, pendingDone = null, exited = false;
+    let heroStarted = false, pendingDone = null, exited = false;
 
-    function finish() {
-        if (finished) return;
-        finished = true;
+    // Paso 5 (arranque): el hero toma el control. El loader blanco se funde
+    // sobre el hero blanco; la marca vive fuera del loader y sigue volando.
+    function startHero() {
+        if (heroStarted) return;
+        heroStarted = true;
         if (loader) loader.classList.add('hidden');
+        root.classList.remove('is-intro');            // nav, badges, WhatsApp entran
         window.dispatchEvent(new Event('cruz:intro-exit'));
         heroKV(false);
-        // La interfaz (nav, badges, WhatsApp) entra junto con el titular.
-        setTimeout(() => root.classList.remove('is-intro'), 450);
         if (pendingDone) { const d = pendingDone; pendingDone = null; d(); }
     }
 
@@ -50,16 +53,143 @@
             if (typeof done === 'function') done();
             return;
         }
-        if (finished) { if (typeof done === 'function') done(); return; }
+        if (heroStarted) { if (typeof done === 'function') done(); return; }
         pendingDone = typeof done === 'function' ? done : null;
     };
 
-    if (!loader || !stage) return;
+    /* ── Composición de franjas ──────────────────────────────────────────
+       La pantalla se divide en ventanas horizontales (overflow:hidden). Cada
+       ventana contiene un círculo propio. Al inicio todos los círculos tienen
+       la misma geometría (chico y centrado) → se ve UN solo círculo. Después
+       cada uno escala de forma uniforme y se desplaza en Y → composición
+       apilada. Medidas en fracciones de U (alto útil) y de la pantalla. */
+    // La imagen trae aire alrededor: el círculo visible ocupa ~62% del cuadro.
+    // Los valores de abajo son el diámetro VISIBLE (× U) → se dividen por VIS.
+    const VIS = 0.62;
+    const LAYOUT = [
+        // ventana [desde, hasta] (fracción del alto) · círculo: d visible (× U), cy (× alto), cx (× ancho) · salida
+        { a: 0.00, b: 0.17, d: 0.84, cy: -0.25, cx: 0.50, out: -1 },
+        { a: 0.17, b: 0.39, d: 0.56, cy:  0.43, cx: 0.50, out:  1 },
+        { a: 0.39, b: 0.63, d: 0.82, cy:  0.52, cx: 0.50, out:  1 },
+        { a: 0.63, b: 0.74, d: 0.50, cy:  0.50, cx: 0.50, out: -1 },
+        { a: 0.74, b: 1.00, d: 1.12, cy:  1.28, cx: 0.50, out:  1 },
+    ].map(L => Object.assign(L, { d: L.d / VIS }));
+    const D0 = 0.46 / VIS;   // círculo inicial: ~46% del alto, centrado
 
+    function buildStack() {
+        const W = window.innerWidth, H = window.innerHeight;
+        const U = Math.min(H, W * 1.6);
+        stage.innerHTML = '';
+        const rows = LAYOUT.map((L) => {
+            const win = document.createElement('div');
+            win.className = 'kv-win';
+            win.style.top = (L.a * H) + 'px';
+            win.style.height = Math.ceil((L.b - L.a) * H + 1) + 'px';   // +1px: sin costuras
+            const c = document.createElement('div');
+            c.className = 'kv-circle';
+            // Se dibuja al tamaño FINAL (nítido) y arranca reducido.
+            const d = L.d * U;
+            c.style.width = c.style.height = d + 'px';
+            c.style.left = (W / 2 - d / 2) + 'px';
+            c.style.top = (H / 2 - d / 2 - L.a * H) + 'px';
+            c.style.backgroundImage = `url("${KV_SRC}")`;
+            win.appendChild(c);
+            stage.appendChild(win);
+            return {
+                win, c, L,
+                s0: D0 / L.d,                        // escala inicial (todos iguales en pantalla)
+                y1: (L.cy - 0.5) * H,                // desplazamiento final del centro
+                x1: (L.cx - 0.5) * W,
+            };
+        });
+        return { rows, W, H };
+    }
 
-    // Arma N franjas horizontales que, juntas, componen el círculo completo.
-    // Cada franja muestra su tajada de la MISMA imagen a escala 1:1 → el
-    // círculo nunca se deforma: solo se corta y se desplaza en X.
+    // Lleva la marca desde el centro hasta el logo del navbar (FLIP manual).
+    function flyToNav(gsap, tl, at) {
+        const target = document.querySelector('.navbar-modern .logo-vectorial');
+        if (!target) { tl.to(logo, { autoAlpha: 0, duration: 0.4 }, at); return; }
+        tl.add(() => {
+            const a = logo.getBoundingClientRect();
+            const b = target.getBoundingClientRect();
+            const s = b.width / a.width;
+            const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+            const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+            gsap.to(logo, {
+                x: '+=' + dx, y: '+=' + dy, scale: s,
+                duration: 1.05, ease: 'expo.inOut',
+                onComplete() {
+                    // Aterrizó justo encima del logo real: intercambio sin salto.
+                    root.classList.remove('kv-logo-flying');
+                    gsap.to(logo, { autoAlpha: 0, duration: 0.25, delay: 0.05,
+                                    onComplete: () => logo.remove() });
+                }
+            });
+        }, at);
+    }
+
+    function run() {
+        const gsap = window.gsap;
+        if (!gsap) { startHero(); return; }
+
+        // La marca vive fuera del loader para seguir visible cuando éste se funde.
+        document.body.appendChild(logo);
+        root.classList.add('kv-logo-flying');        // oculta el logo real del nav mientras vuela
+        const img = logo.querySelector('img');
+        gsap.set(logo, { xPercent: -50, yPercent: -50, autoAlpha: 1 });
+        gsap.set(img, { yPercent: 115 });
+
+        const tl = gsap.timeline();
+
+        if (reduce) {
+            tl.to(img, { yPercent: 0, duration: 0.4 }, 0.1);
+            tl.add(startHero, 0.8);
+            flyToNav(gsap, tl, 0.8);
+            return;
+        }
+
+        const { rows, W } = buildStack();
+        rows.forEach((r) => gsap.set(r.c, { scale: r.s0, x: 0, y: 0, transformOrigin: '50% 50%' }));
+        gsap.set(rows.map(r => r.win), { autoAlpha: 0, x: (i) => (i % 2 ? 1 : -1) * 48 });
+
+        // 1) ARMADO — el círculo chico se completa franja por franja.
+        tl.to(rows.map(r => r.win), {
+            autoAlpha: 1, x: 0, duration: 0.9, ease: 'expo.out',
+            stagger: { each: 0.06, from: 'center' }
+        }, 0.1);
+
+        // 2) APILADO — cada círculo escala (uniforme) y se ubica en su franja.
+        rows.forEach((r, i) => {
+            tl.to(r.c, {
+                scale: 1, x: r.x1, y: r.y1,
+                duration: 1.1, ease: 'expo.inOut'
+            }, 1.05 + Math.abs(i - 2) * 0.05);
+        });
+
+        // 3) SALIDA — en orden, de arriba hacia abajo, cada franja a su lado.
+        tl.to(rows.map(r => r.win), {
+            x: (i) => rows[i].L.out * W * 1.15,
+            duration: 0.85, ease: 'power3.in',
+            stagger: 0.055
+        }, 2.55);
+
+        // 4) MARCA — reveal sutil (máscara) sobre el blanco.
+        tl.to(img, { yPercent: 0, duration: 0.8, ease: 'expo.out' }, 3.45);
+
+        // 5) NAVBAR — viaja al logo del nav mientras entra el hero.
+        flyToNav(gsap, tl, 4.15);
+        tl.add(startHero, 4.7);          // el hero entra a mitad del vuelo
+
+        // Saltear: cualquier interacción acelera lo que falta.
+        const SKIP = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+        const skip = () => { tl.timeScale(4); SKIP.forEach(ev => window.removeEventListener(ev, skip)); };
+        SKIP.forEach(ev => window.addEventListener(ev, skip, { passive: true }));
+    }
+
+    /* ── KEY VISUAL DEL HERO ────────────────────────────────────────────
+       Toma el lugar de la esfera wireframe. Entra en franjas junto con el
+       titular y después "respira" con cortes suaves cada tanto (solo
+       desplazamientos en X; el círculo no se deforma). */
     function makeStrips(container, D, N) {
         const h = D / N;
         container.style.width = container.style.height = D + 'px';
@@ -69,7 +199,7 @@
             const s = document.createElement('div');
             s.className = 'kv-strip';
             s.style.top = (i * h) + 'px';
-            s.style.height = (h + 1) + 'px';               // +1px: sin costuras
+            s.style.height = (h + 1) + 'px';
             s.style.backgroundImage = `url("${KV_SRC}")`;
             s.style.backgroundSize = `${D}px ${D}px`;
             s.style.backgroundPosition = `0 ${-i * h}px`;
@@ -79,73 +209,6 @@
         return strips;
     }
 
-    function build() {
-        const vw = window.innerWidth, vh = window.innerHeight;
-        const D = Math.round(Math.min(vw * (vw <= 768 ? 1.25 : 0.86), vh * 1.08));
-        const N = vw <= 768 ? 16 : 22;          // cantidad de franjas (cortes)
-        return { strips: makeStrips(stage, D, N), D, N };
-    }
-
-    function run() {
-        const gsap = window.gsap;
-        if (!gsap) { finish(); return; }
-        const { strips, D, N } = build();
-        const vw = window.innerWidth;
-        const off = vw * 0.5 + D * 0.6;                     // fuera de cuadro
-        const dir = i => (i % 2 ? 1 : -1);
-
-        // Bloques para el gesto de "cortes" (arriba / medio / abajo).
-        const third = Math.round(N / 3);
-        const blocks = [strips.slice(0, third), strips.slice(third, N - third), strips.slice(N - third)];
-
-        gsap.set(strips, { x: (i) => dir(i) * (off + (i % 3) * 40) });
-        gsap.set(logo, { autoAlpha: 1 });
-        gsap.set(logo.querySelector('img'), { yPercent: 115 });
-
-        const tl = gsap.timeline({ onComplete: finish });
-        if (reduce) {
-            tl.set(strips, { x: 0 }).to(stage, { autoAlpha: 0, duration: 0.4 }, 0.6)
-              .to(logo.querySelector('img'), { yPercent: 0, duration: 0.4 }, 0.8)
-              .to(logo, { autoAlpha: 0, duration: 0.3 }, 1.6);
-            return;
-        }
-
-        // 1) ARMADO — entran alternadas, desde el centro hacia los bordes.
-        tl.to(strips, {
-            x: 0, duration: 1.05, ease: 'expo.out',
-            stagger: { each: 0.03, from: 'center' }
-        }, 0.1);
-
-        // 2) CORTES — tres bloques se desplazan distinto (como la referencia).
-        tl.to(blocks[0], { x: -D * 0.16, duration: 0.55, ease: 'power3.inOut' }, 1.25)
-          .to(blocks[1], { x:  D * 0.10, duration: 0.55, ease: 'power3.inOut' }, 1.32)
-          .to(blocks[2], { x: -D * 0.05, duration: 0.55, ease: 'power3.inOut' }, 1.39);
-
-        // 3) SALIDA — cada bloque se va hacia su lado, franja por franja.
-        tl.to(strips, {
-            x: (i) => {
-                const b = i < third ? -1 : (i < N - third ? 1 : -1);
-                return b * (off + D * 0.4);
-            },
-            duration: 0.75, ease: 'expo.in',
-            stagger: { each: 0.018, from: 'edges' }
-        }, 2.0);
-
-        // 4) LOGO — reveal con máscara, pausa y salida hacia arriba.
-        tl.to(logo.querySelector('img'), { yPercent: 0, duration: 0.85, ease: 'expo.out' }, 3.0)
-          .to(logo.querySelector('img'), { yPercent: -115, duration: 0.55, ease: 'expo.in' }, 4.05);
-
-        // Saltear: cualquier interacción acelera lo que falta.
-        const SKIP = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-        const skip = () => { tl.timeScale(4); SKIP.forEach(ev => window.removeEventListener(ev, skip)); };
-        SKIP.forEach(ev => window.addEventListener(ev, skip, { passive: true }));
-    }
-
-
-    /* ── KEY VISUAL DEL HERO ────────────────────────────────────────────
-       Toma el lugar de la esfera wireframe. Entra en franjas junto con el
-       titular y después "respira" con cortes suaves cada tanto (solo
-       desplazamientos en X; el círculo no se deforma). */
     let heroKVStarted = false;
     function heroKV(instant) {
         const box = document.getElementById('hero-kv');
@@ -162,7 +225,7 @@
         if (reduce || instant) { gsap.set(strips, { x: 0 }); if (!reduce) breathe(); return; }
         const off = vw * 0.6;
         gsap.set(strips, { x: (i) => (i % 2 ? 1 : -1) * off });
-        gsap.to(strips, { x: 0, duration: 1.2, ease: 'expo.out', stagger: { each: 0.035, from: 'center' }, delay: 0.25,
+        gsap.to(strips, { x: 0, duration: 1.2, ease: 'expo.out', stagger: { each: 0.035, from: 'center' }, delay: 0.35,
                           onComplete: breathe });
 
         function breathe() {
@@ -179,6 +242,8 @@
             obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         }
     }
+
+    if (!loader || !stage || !logo) return;
 
     function start() {
         if (root.classList.contains('skip-loader')) return;   // cruzIntroExit resuelve
