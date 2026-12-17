@@ -232,13 +232,25 @@
         gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.04, from: 'center' }, delay: 0.35,
                           onComplete: breathe });
 
+        // "Respira": cada tanto el círculo se desarma en tres cortes y se vuelve a
+        // armar. Cada vez lo hace al revés que la anterior (espejo), así nunca
+        // es el mismo movimiento dos veces seguidas.
         function breathe() {
             const third = Math.round(N / 3);
-            const loop = gsap.timeline({ repeat: -1, repeatDelay: 3.2, delay: 2.5 });
-            loop.to(strips.slice(0, third),        { x: -D * 0.12, duration: 0.7, ease: 'power3.inOut' }, 0)
-                .to(strips.slice(third, N - third), { x:  D * 0.08, duration: 0.7, ease: 'power3.inOut' }, 0.06)
-                .to(strips.slice(N - third),        { x: -D * 0.04, duration: 0.7, ease: 'power3.inOut' }, 0.12)
-                .to(strips, { x: 0, duration: 0.9, ease: 'expo.inOut', stagger: { each: 0.02, from: 'edges' } }, 1.6);
+            let dir = 1, loop = null, first = true;
+            function cycle() {
+                const d = dir;
+                dir = -dir;
+                const tl = gsap.timeline({ delay: first ? 2.5 : 3.2, onComplete: cycle });
+                first = false;
+                tl.to(strips.slice(0, third),        { x: -D * 0.12 * d, duration: 0.7, ease: 'power3.inOut' }, 0)
+                  .to(strips.slice(third, N - third), { x:  D * 0.08 * d, duration: 0.7, ease: 'power3.inOut' }, 0.06)
+                  .to(strips.slice(N - third),        { x: -D * 0.04 * d, duration: 0.7, ease: 'power3.inOut' }, 0.12)
+                  .to(strips, { x: 0, duration: 0.9, ease: 'expo.inOut', stagger: { each: 0.02, from: d > 0 ? 'edges' : 'center' } }, 1.6);
+                loop = tl;
+                if (document.body.classList.contains('hero-covered')) tl.pause();
+            }
+            cycle();
             // Pausa cuando el hero queda tapado por el contenido.
             const obs = new MutationObserver(() => {
                 document.body.classList.contains('hero-covered') ? loop.pause() : loop.resume();

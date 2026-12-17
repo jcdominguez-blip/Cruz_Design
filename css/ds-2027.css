@@ -324,3 +324,9 @@ a { text-decoration: none; }
 .lk-hot .lk-r { transform: translate3d(100%, 0, 0); }
 .lk-hot .lk-b1 .lk-r { transition-delay: var(--lk-d, 0s); }          /* al entrar: de arriba hacia abajo */
 .lk-hot .lk-b3 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.1s); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CURSOR NORMAL — sin punto + aro ni "Scroll down" (java/cursor.js)
+   ══════════════════════════════════════════════════════════════════════════ */
+.cx-dot, .cx-ring, .cx-scroll { display: none !important; }
+.footer-global, body, .crosshair { cursor: auto; }   /* style.css ponía cruz (crosshair) */
