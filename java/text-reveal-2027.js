@@ -133,7 +133,7 @@
         candidates.forEach(function (el) {
             var cs = getComputedStyle(el);
             var size = parseFloat(cs.fontSize) || 16;
-            var label = el.matches('.mono-tag, .mono-label') || (size < 13.5 && cs.textTransform === 'uppercase');
+            var label = el.matches('.mono-tag, .mono-label') || (size < 13.5 && cs.textTransform === 'uppercase') || !!el.querySelector('.lk-on');
             // Lo que ya está a la vista al cargar no se oculta (sin "parpadeo").
             var r = el.getBoundingClientRect();
             if (r.top < vh * 0.9 && r.bottom > 0) return;

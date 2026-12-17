@@ -1,159 +1,183 @@
 /* ==========================================================================
-   KV DEPTH — el key visual acompaña el scroll en "Proyectos destacados"
+   KV DEPTH — el key visual acompaña el scroll en varias secciones
    --------------------------------------------------------------------------
-   UN solo círculo del key visual, detrás del contenido:
+   En cada sección configurada (lista HOSTS) vive UN círculo del key visual,
+   detrás del contenido:
      · ENTRADA "stick drop": cortado en franjas horizontales; al entrar la
        sección cada franja cae desde arriba y se apila (la de abajo primero).
      · ACOMPAÑA EL SCROLL: se mantiene a la altura del centro de la pantalla
        (con un leve retraso, natural) mientras dura la sección.
-     · CAMBIA DE LUGAR: se ubica en el hueco libre de la grilla, del lado
-       opuesto al proyecto que está en pantalla. Al cambiar de lado las franjas
-       viajan en cascada (cortes que se deslizan uno tras otro).
+     · CAMBIA DE LUGAR: según el elemento que está en pantalla (o cada ~una
+       pantalla de scroll) pasa de un lado al otro; las franjas viajan en
+       cascada (cortes que se deslizan uno tras otro).
    El círculo NUNCA se deforma: las franjas solo se desplazan.
    Estilos: css/ds-2027.css (bloque KV DEPTH).
    ========================================================================== */
 (function () {
     'use strict';
 
-    var section = document.getElementById('featured-works');
-    if (!section) return;
+    // sel: sección · items: elementos que marcan el cambio de lado ·
+    // grid: ubicarse del lado opuesto al ítem (grilla escalonada) · scale: tamaño
+    var HOSTS = [
+        { sel: '#featured-works', items: '.pw-item', grid: true, scale: 0.46 },
+        { sel: '#faq', items: '.faq-item', scale: 0.40 },
+        { sel: '.about-team', items: '.team-member', scale: 0.40 },
+        { sel: '.mtd-process', items: '.mtd-step', scale: 0.40 },
+        { sel: '.cs-main', items: '.cs-block', scale: 0.40 },
+        { sel: '.site-footer', items: null, scale: 0.27, maxY: 0.02 }   // footer: arriba, junto al título
+    ];
 
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var narrow = function () { return window.innerWidth <= 900; };
     var SRC = window.innerWidth <= 768 ? '/img/kv/kv-circulo-800.webp' : '/img/kv/kv-circulo.webp';
+    var instances = [];
 
-    var layer, orb, strips = [], items = [];
-    var size = 0, entered = false;
-    var setY, setX = [];
+    function KV(host, cfg) {
+        var self = this;
+        this.host = host; this.cfg = cfg; this.size = 0; this.entered = false; this.strips = [];
+        this.items = cfg.items ? [].slice.call(host.querySelectorAll(cfg.items)) : [];
 
-    function build() {
-        items = [].slice.call(section.querySelectorAll('.pw-item'));
-        if (!items.length) return false;
-        layer = document.createElement('div');
+        if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        host.classList.add('kv-host');
+        var layer = document.createElement('div');
         layer.className = 'fw-kv-layer';
         layer.setAttribute('aria-hidden', 'true');
-        orb = document.createElement('div');
+        var orb = document.createElement('div');
         orb.className = 'fw-kv-orb';
         var n = narrow() ? 9 : 12;
         for (var k = 0; k < n; k++) {
             var s = document.createElement('div');
             s.className = 'fw-kv-strip';
             orb.appendChild(s);
-            strips.push(s);
+            self.strips.push(s);
         }
         layer.appendChild(orb);
-        section.insertBefore(layer, section.firstChild);
-        return true;
+        host.insertBefore(layer, host.firstChild);
+        this.orb = orb;
+        this.layout();
     }
 
-    function layout() {
-        var W = section.getBoundingClientRect().width;
-        size = Math.round(narrow() ? W * 0.8 : Math.min(W * 0.46, window.innerHeight * 1.05));
-        orb.style.width = orb.style.height = size + 'px';
-        var h = size / strips.length;
-        strips.forEach(function (s, k) {
+    KV.prototype.layout = function () {
+        var W = this.host.getBoundingClientRect().width;
+        var size = this.size = Math.round(narrow() ? W * 0.8 : Math.min(W * this.cfg.scale, window.innerHeight * 1.05));
+        this.orb.style.width = this.orb.style.height = size + 'px';
+        var h = size / this.strips.length;
+        this.strips.forEach(function (s, k) {
             s.style.top = (k * h) + 'px';
             s.style.height = (h + 1) + 'px';                          // +1px: sin rendijas
             s.style.backgroundImage = 'url(' + SRC + ')';
             s.style.backgroundSize = size + 'px ' + size + 'px';      // cuadrado → no se deforma
             s.style.backgroundPosition = '0 ' + (-k * h) + 'px';
         });
-    }
+    };
 
-    // Proyecto más cercano al centro de la pantalla.
-    function activeIndex() {
-        var mid = window.innerHeight / 2, best = 0, bd = Infinity;
-        items.forEach(function (it, i) {
+    // Índice del elemento más cercano al centro de la pantalla
+    // (sin ítems: un tramo por cada ~0.85 pantallas de scroll).
+    KV.prototype.activeIndex = function () {
+        var mid = window.innerHeight / 2;
+        if (!this.items.length) {
+            var top = this.host.getBoundingClientRect().top;
+            return Math.floor(Math.max(0, mid - top) / (window.innerHeight * 0.85));
+        }
+        var best = 0, bd = Infinity;
+        this.items.forEach(function (it, i) {
             var r = it.getBoundingClientRect();
+            if (!r.height) return;
             var d = Math.abs(r.top + r.height / 2 - mid);
             if (d < bd) { bd = d; best = i; }
         });
         return best;
-    }
+    };
 
-    // X (borde izquierdo del círculo) para el proyecto activo.
-    function targetX(i) {
-        var sr = section.getBoundingClientRect(), W = sr.width;
-        var cx;
-        if (narrow()) cx = (i % 2 ? -0.06 : 1.06) * W;                 // asoma desde los bordes
-        else {
-            var r = items[i].getBoundingClientRect();
+    KV.prototype.targetX = function (i) {
+        var sr = this.host.getBoundingClientRect(), W = sr.width, cx;
+        if (narrow()) cx = (i % 2 ? -0.06 : 1.06) * W;                // asoma desde los bordes
+        else if (this.cfg.grid && this.items[i]) {
+            var r = this.items[i].getBoundingClientRect();
             var c = (r.left + r.width / 2 - sr.left) / W;
-            if (c > 0.35 && c < 0.65) cx = (i % 2 ? 0.12 : 0.88) * W; // proyecto centrado
+            if (c > 0.35 && c < 0.65) cx = (i % 2 ? 0.12 : 0.88) * W; // ítem centrado
             else cx = (c < 0.5 ? 0.75 : 0.25) * W;                    // hueco opuesto
         }
-        return cx - size / 2;
-    }
+        else cx = (i % 2 ? 0.05 : 0.95) * W;                          // alterna derecha / izquierda, asomando del borde
+        return cx - this.size / 2;
+    };
 
-    // Y (borde superior) para seguir el centro de la pantalla, dentro de la sección.
-    function targetY() {
-        var sr = section.getBoundingClientRect();
-        var y = window.innerHeight / 2 - sr.top - size / 2;
-        return Math.max(0, Math.min(y, sr.height - size));
-    }
+    KV.prototype.targetY = function () {
+        var sr = this.host.getBoundingClientRect();
+        if (sr.height <= this.size && this.cfg.maxY == null) return (sr.height - this.size) / 2;
+        var y = window.innerHeight / 2 - sr.top - this.size / 2;
+        var max = this.cfg.maxY != null ? sr.height * this.cfg.maxY : sr.height - this.size;
+        return Math.max(0, Math.min(y, max));
+    };
 
-    function placeNow() {
-        var gsap = window.gsap;
-        var x = targetX(activeIndex());
-        if (gsap) { gsap.set(orb, { y: targetY() }); gsap.set(strips, { x: x }); }
-        else { orb.style.transform = 'translateY(' + targetY() + 'px)'; strips.forEach(function (s) { s.style.transform = 'translateX(' + x + 'px)'; }); }
-    }
-
-    function update() {
-        if (!entered) return;
-        setY(targetY());
-        var x = targetX(activeIndex());
-        setX.forEach(function (fn) { fn(x); });
-    }
-
-    function init() {
-        if (!build()) return;
-        layout();
-        section.classList.add('fw-kv-on');
-        var gsap = window.gsap;
-        if (!gsap || !window.ScrollTrigger || reduce) {               // estático: sigue el scroll sin animar
-            placeNow();
-            var raf = 0;
-            window.addEventListener('scroll', function () {
-                if (raf) return;
-                raf = requestAnimationFrame(function () { raf = 0; placeNow(); });
-            }, { passive: true });
-            return;
+    KV.prototype.placeNow = function () {
+        var x = this.targetX(this.activeIndex()), y = this.targetY();
+        if (window.gsap) { gsap.set(this.orb, { y: y }); gsap.set(this.strips, { x: x }); }
+        else {
+            this.orb.style.transform = 'translateY(' + y + 'px)';
+            this.strips.forEach(function (s) { s.style.transform = 'translateX(' + x + 'px)'; });
         }
-        gsap.registerPlugin(ScrollTrigger);
-        placeNow();
-        setY = gsap.quickTo(orb, 'y', { duration: 0.9, ease: 'power3.out' });
+    };
+
+    KV.prototype.update = function () {
+        if (!this.entered) return;
+        this.setY(this.targetY());
+        var x = this.targetX(this.activeIndex());
+        this.setX.forEach(function (fn) { fn(x); });
+    };
+
+    KV.prototype.animate = function () {
+        var self = this;
+        this.placeNow();
+        this.setY = gsap.quickTo(this.orb, 'y', { duration: 0.9, ease: 'power3.out' });
         // Cada franja con su propio tiempo → al cambiar de lado viajan en cascada.
-        setX = strips.map(function (s, k) {
+        this.setX = this.strips.map(function (s, k) {
             return gsap.quickTo(s, 'x', { duration: 0.85 + k * 0.045, ease: 'power3.inOut' });
         });
-
-        // Entrada: las franjas caen desde arriba (la de abajo primero) y se apilan.
-        gsap.set(strips, { y: -size * 0.9, autoAlpha: 0 });
+        gsap.set(this.strips, { y: -this.size * 0.9, autoAlpha: 0 });
         ScrollTrigger.create({
-            trigger: section,
-            start: 'top 70%',
-            once: true,
+            trigger: this.host, start: 'top 70%', once: true,
             onEnter: function () {
-                placeNow();
-                gsap.set(strips, { y: -size * 0.9 });
-                gsap.to(strips, {
+                self.placeNow();
+                gsap.set(self.strips, { y: -self.size * 0.9 });
+                gsap.to(self.strips, {
                     y: 0, autoAlpha: 1, duration: 1.15, ease: 'expo.out',
-                    stagger: { each: 0.07, from: 'end' },
-                    onComplete: function () { entered = true; update(); }
+                    stagger: { each: 0.07, from: 'end' }
                 });
-                entered = true;
+                self.entered = true;
             }
         });
         ScrollTrigger.create({
-            trigger: section, start: 'top bottom', end: 'bottom top',
-            onUpdate: update
+            trigger: this.host, start: 'top bottom', end: 'bottom top',
+            onUpdate: function () { self.update(); }
         });
-        ScrollTrigger.addEventListener('refreshInit', layout);
-        ScrollTrigger.addEventListener('refresh', function () { if (entered) placeNow(); });
+    };
+
+    function init() {
+        HOSTS.forEach(function (cfg) {
+            document.querySelectorAll(cfg.sel).forEach(function (host) {
+                if (host.classList.contains('kv-host')) return;
+                instances.push(new KV(host, cfg));
+            });
+        });
+        if (!instances.length) return;
+
+        if (!window.gsap || !window.ScrollTrigger || reduce) {        // estático: sigue el scroll sin animar
+            var raf = 0, run = function () { raf = 0; instances.forEach(function (k) { k.placeNow(); }); };
+            run();
+            window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+            window.addEventListener('resize', function () { instances.forEach(function (k) { k.layout(); }); run(); });
+            return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+        instances.forEach(function (k) { k.animate(); });
+        ScrollTrigger.addEventListener('refreshInit', function () { instances.forEach(function (k) { k.layout(); }); });
+        ScrollTrigger.addEventListener('refresh', function () {
+            instances.forEach(function (k) { if (k.entered) k.placeNow(); });
+        });
     }
 
-    // Después de que cargan las imágenes (la grilla cambia de alto).
+    // Después de que cargan las imágenes (cambian los altos) y el footer está montado.
     var start = function () { setTimeout(init, 60); };
     var img = new Image();
     img.onload = img.onerror = function () {

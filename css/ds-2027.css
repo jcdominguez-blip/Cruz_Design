@@ -242,13 +242,14 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
 #hero-sweep { clip-path: none !important; }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   KV DEPTH (java/kv-depth.js) — un solo key visual, nítido, que acompaña el
-   scroll detrás de "Proyectos destacados" y cambia de lado según el proyecto.
+   KV DEPTH (java/kv-depth.js) — un key visual nítido por sección que acompaña
+   el scroll detrás del contenido y cambia de lado (proyectos, FAQ, footer…).
    ══════════════════════════════════════════════════════════════════════════ */
+.kv-host { isolation: isolate; }  /* contexto propio: la capa queda entre el fondo y el contenido */
 .fw-kv-layer {
     position: absolute;
     inset: 0;
-    z-index: 1;                   /* sobre el fondo de la sección, debajo de .sw-inner (z 2) */
+    z-index: -1;                  /* sobre el fondo de la sección, debajo de todo su contenido */
     overflow: hidden;
     pointer-events: none;
 }
@@ -265,3 +266,60 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
     backface-visibility: hidden;
     will-change: transform;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SIN LÍNEAS DE ADORNO — fuera divisores, subrayados y marcos decorativos.
+   Se conserva lo funcional: cursor, íconos (+), campos y casillas de los
+   formularios, selector de vista de Trabajos y botones redondos.
+   ══════════════════════════════════════════════════════════════════════════ */
+#proj-card, .studio-frame,
+.pw-viewall, .pw-caprow, .link-location,
+.sva-list, .sva-item, .pstep,
+.faq-list, .faq-item,
+.sf-cta, .sf-legal,
+.about-team,
+.mtd-steps, .mtd-step,
+.cs-aside-block,
+.archive-header, #archive-main, .list-row, .cg-info-link,
+.nav-overlay-foot,
+#hero-credit a, .context-link, body.hero-cream .context-link {
+    border-color: transparent !important;
+}
+.hint-line,
+.lang-switch .lang-sep,
+.sf-col a::after,
+.nav-overlay-links .nol-txt::after,
+.mtd-track, .mtd-track-fill {
+    display: none !important;
+}
+a { text-decoration: none; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LINK CUT (java/link-cut.js) — hover de links: el texto se corta en 3 franjas
+   horizontales que se deslizan en cascada; una copia entra desde la izquierda.
+   ══════════════════════════════════════════════════════════════════════════ */
+.lk-on {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+}
+.lk-b { display: block; }
+.lk-b2, .lk-b3 { position: absolute; left: 0; top: 0; width: 100%; }
+.lk-b1 { clip-path: inset(-20% 0 66.4% 0); }
+.lk-b2 { clip-path: inset(33.4% 0 33.4% 0); }
+.lk-b3 { clip-path: inset(66.4% 0 -20% 0); }
+.lk-r {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.62s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.lk-c { position: absolute; top: 0; right: 100%; }
+.lk-b2 .lk-r { transition-delay: 0.05s; }
+.lk-b3 .lk-r { transition-delay: 0.1s; }
+.lk-host:hover .lk-r,
+.lk-host:focus-visible .lk-r { transform: translate3d(100%, 0, 0); }
+/* Al salir, la cascada se invierte (de abajo hacia arriba) */
+.lk-host:not(:hover) .lk-b1 .lk-r { transition-delay: 0.1s; }
+.lk-host:not(:hover) .lk-b3 .lk-r { transition-delay: 0s; }

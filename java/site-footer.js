@@ -70,7 +70,6 @@
                         '<span>©2018—2026 Cruz Estudio®</span>',
                         '<a href="/politica-de-privacidad" data-i18n="footer.privacy">Política de privacidad</a>',
                     '</div>',
-                    '<img loading="lazy" decoding="async" src="/img/positivo-pluma.svg" alt="Sello Cruz Estudio" class="sf-seal">',
                 '</div>',
 
             '</div>'
