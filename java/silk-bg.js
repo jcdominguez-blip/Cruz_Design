@@ -5,7 +5,7 @@
    movimiento. Sin React: usa el THREE r128 ya cargado.
    Parámetros: speed 0.6 · scale 0.5 · noiseIntensity 3.6 · rotation 0.8
      · Zonas DARK  → color #404040 sobre fondo oscuro.
-     · Zonas LIGHT → base crema (#FFFDF3) + hilo beige (#EDE9DC) muy tenue.
+     · Zonas LIGHT → base crema (#1A1917) + hilo beige (#EDE9DC) muy tenue.
    Modo "themed" (mount #silk-content): un único canvas colorea por zona según
    qué secciones del contenido son claras (detección por luminancia real del
    fondo, robusto ante data-theme inconsistentes como el footer).
@@ -101,7 +101,7 @@
      * createSilk(mount, opts)
      * opts (opcional, para loaders temáticos):
      *   force: 'light'   → usa siempre la rama clara del shader
-     *   lightBase        → color base de la rama clara (ej. '#FFFDF3')
+     *   lightBase        → color base de la rama clara (ej. '#1A1917')
      *   lightAccent      → color del hilo de acento
      *   darkColor        → color de la rama oscura
      *   maxDpr           → tope de devicePixelRatio (default 2). Útil en mounts
@@ -137,7 +137,7 @@
             uNoiseIntensity: { value: 3.6 },
             uResolution: { value: new THREE.Vector2(1, 1) },
             uDarkColor: { value: new THREE.Color(opts.darkColor || '#404040') },
-            uLightBase: { value: new THREE.Color(opts.lightBase || '#FFFDF3') },
+            uLightBase: { value: new THREE.Color(opts.lightBase || '#1A1917') },
             uLightAccent: { value: new THREE.Color(opts.lightAccent || '#EDE9DC') },
             uThemed: { value: themed ? 1 : 0 },
             uForceLight: { value: opts.force === 'light' ? 1 : 0 },

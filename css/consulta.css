@@ -9,7 +9,7 @@
 
 :root {
     --cs-ease: cubic-bezier(0.77, 0, 0.175, 1);
-    --cs-hair: rgba(255, 253, 243, 0.15);
+    --cs-hair: rgba(26, 25, 23, 0.15);
 }
 
 .consulta-page {
@@ -94,7 +94,7 @@ html:has(.consulta-page) {
     font-weight: 400;
     font-size: var(--fs-body-lg);
     line-height: 1.55;
-    color: rgba(255, 253, 243, 0.85);
+    color: rgba(26, 25, 23, 0.85);
     max-width: 52ch;
 }
 
@@ -119,7 +119,7 @@ html:has(.consulta-page) {
     font-family: var(--font-reading);
     font-weight: 400;
     font-size: var(--fs-body);
-    color: rgba(255, 253, 243, 0.82);
+    color: rgba(26, 25, 23, 0.82);
     margin: -12px 0 20px;
 }
 
@@ -128,7 +128,7 @@ html:has(.consulta-page) {
    completar, la etiqueta sube y pasa a amarillo (regla del design system). */
 .consulta-page .input-container label {
     font-weight: 400;
-    color: rgba(255, 253, 243, 0.42);
+    color: rgba(26, 25, 23, 0.42);
 }
 
 /* Grupo de campos apilados dentro de un mismo bloque (ej. identidad) */
@@ -159,7 +159,7 @@ html:has(.consulta-page) {
     font-weight: 400;
     font-size: var(--fs-body);
     line-height: 1.55;
-    color: rgba(255, 253, 243, 0.85);
+    color: rgba(26, 25, 23, 0.85);
     margin: 0;
     max-width: 34ch;
 }
@@ -201,7 +201,7 @@ html:has(.consulta-page) {
     font-weight: 400;
     font-size: var(--fs-small);
     line-height: 1.5;
-    color: rgba(255, 253, 243, 0.82);
+    color: rgba(26, 25, 23, 0.82);
     margin: 0;
 }
 
@@ -210,7 +210,7 @@ html:has(.consulta-page) {
     font-weight: 400;
     font-size: var(--fs-small);
     line-height: 1.55;
-    color: rgba(255, 253, 243, 0.6);
+    color: rgba(26, 25, 23, 0.6);
     margin: 22px 0 0;
     max-width: 58ch;
 }
@@ -296,7 +296,7 @@ html:has(.consulta-page) {
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
-    color: rgba(255, 253, 243, 0.45);
+    color: rgba(26, 25, 23, 0.45);
 }
 
 /* Slider atenuado cuando el cliente marca "menor al presupuesto establecido" */
@@ -316,7 +316,7 @@ html:has(.consulta-page) {
     border: 1px solid var(--cs-hair);
     border-radius: 50px;
     background: transparent;
-    color: rgba(255, 253, 243, 0.82);
+    color: rgba(26, 25, 23, 0.82);
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.04em;
@@ -331,7 +331,7 @@ html:has(.consulta-page) {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 253, 243, 0.5);
+    border: 1px solid rgba(26, 25, 23, 0.5);
     flex: none;
     transition: all 0.35s var(--cs-ease);
 }
@@ -425,7 +425,7 @@ html:has(.consulta-page) {
     font-family: var(--font-reading);
     font-weight: 400;
     font-size: var(--fs-body);
-    color: rgba(255, 253, 243, 0.82);
+    color: rgba(26, 25, 23, 0.82);
 }
 
 /* ───────────────── ACCIÓN FINAL ───────────────── */
@@ -466,12 +466,12 @@ html:has(.consulta-page) {
 }
 .cs-error-mailto:hover {
     filter: brightness(1.05);
-    box-shadow: 0 8px 22px rgba(255, 253, 243, .28);
+    box-shadow: 0 8px 22px rgba(26, 25, 23, .28);
     transform: translateY(-1px);
 }
 
 .cs-required {
-    color: rgba(255, 253, 243, 0.4);
+    color: rgba(26, 25, 23, 0.4);
     margin: 4px 0 0;
 }
 
@@ -557,7 +557,7 @@ html:has(.consulta-page) {
 
 .cs-modal-eyebrow {
     display: block;
-    color: rgba(29, 30, 28, 0.55);
+    color: rgba(255, 255, 255, 0.55);
     margin-bottom: 18px;
 }
 
@@ -576,7 +576,7 @@ html:has(.consulta-page) {
     font-weight: 300;
     font-size: var(--fs-body);
     line-height: 1.55;
-    color: rgba(29, 30, 28, 0.75);
+    color: rgba(255, 255, 255, 0.75);
     margin: 0 auto 34px;
     max-width: 42ch;
 }
@@ -613,11 +613,11 @@ html:has(.consulta-page) {
 .cs-modal-close {
     background: transparent;
     color: var(--bg-dark);
-    border-color: rgba(29, 30, 28, 0.25);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 .cs-modal-close:hover {
     border-color: var(--bg-dark);
-    background: rgba(29, 30, 28, 0.05);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 /* ───────────────── RESPONSIVE ───────────────── */

@@ -1,18 +1,18 @@
 /* ============================================================================
    SITE FOOTER — componente único (inyectado por java/site-footer.js).
    Estética pda.archi: CTA grande + columnas + reconocimientos + barra legal.
-   Dark corporativo (#1D1E1C) · crema (#FFFDF3). Sin amarillo (design system 2026).
-   Tipografías del sitio (Typekit): display "Geist" · mono "cofo-sans-mono-variable".
+   Dark corporativo (#FFFFFF) · crema (#1A1917). Sin amarillo (design system 2026).
+   Tipografías del sitio (Typekit): display "Geist" · mono "IBM Plex Sans".
    Una sola fuente de verdad → se ve igual en todas las páginas.
    ============================================================================ */
 .site-footer {
-    --sf-bg:    #FFFDF3;              /* crema del design system */
-    --sf-ink:   #1D1E1C;              /* tinta oscura */
-    --sf-mut:   rgba(29, 30, 28, 0.56);
-    --sf-line:  rgba(29, 30, 28, 0.14);
+    --sf-bg:    #1A1917;              /* crema del design system */
+    --sf-ink:   #FFFFFF;              /* tinta oscura */
+    --sf-mut:   rgba(255, 255, 255, 0.56);
+    --sf-line:  rgba(255, 255, 255, 0.14);
     --sf-margin: clamp(20px, 5vw, 72px);
-    --sf-display: "Geist", "Chivo", sans-serif;
-    --sf-mono: "cofo-sans-mono-variable", ui-monospace, monospace;
+    --sf-display: "Geist", "Geist", sans-serif;
+    --sf-mono: "IBM Plex Sans", sans-serif;
     --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     background: var(--sf-bg);

@@ -336,10 +336,10 @@ document.addEventListener("DOMContentLoaded", () => {
       : [];
 
     // Colores del design system
-    const C_CREMA = '#FFFDF3';
-    const C_DARK  = '#1D1E1C';
+    const C_CREMA = '#1A1917';
+    const C_DARK  = '#FFFFFF';
     const RGB_WHITE = { r: 1, g: 1, b: 1 };
-    const RGB_DARK  = { r: 29/255, g: 30/255, b: 28/255 }; // #1D1E1C
+    const RGB_DARK  = { r: 26/255, g: 25/255, b: 23/255 }; // #1A1917 (tinta DS 2027)
 
     // ── SPLIT EN PALABRAS ── cada .hs-inner se parte en <span.hs-word> para
     // un reveal palabra por palabra (blur + slide) más orgánico y dinámico.
@@ -843,7 +843,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function startIntro() {
       if (introDone || introActive) return;
-      introDone = true; introActive = true;
+      // DS 2027: la intro es el key visual en franjas (intro-loader.js). Al
+      // terminar entra directo el titular + bajada, sin el vuelo de cámara.
+      introDone = true;
+      window.scrollTo(0, 0);
+      startHeroReveal(false);
+      return;
+      introActive = true;
       const isMobile = window.innerWidth <= 768;
       if (!loaderPose) setLoaderPose();
 

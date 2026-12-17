@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Geist", "cofo-sans-mono-variable", sans-serif;
+    font-family: "Geist", "IBM Plex Sans", sans-serif;
 }
 
 body {
@@ -10,7 +10,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: #FFFDF3;
+    background-color: #1A1917;
     color: #000;
 }
 
@@ -18,8 +18,8 @@ body {
 .logo {
   
     font-size: 24px; /* Tamaño del texto del logo */
-    color: #FFFDF3; /* Color del logo */
-    font-family: "Chivo";
+    color: #1A1917; /* Color del logo */
+    font-family: "Geist";
     font-weight: 700;
     position: absolute; /* Permite moverlo a la esquina */
     left: 40px; /* Espaciado desde la izquierda */
@@ -32,7 +32,7 @@ body {
 
 .logo a :hover {
     
-    color: #FFFDF3; /* Color cuando está activo o en foco */
+    color: #1A1917; /* Color cuando está activo o en foco */
     outline: none; /* Eliminar el borde de enfoque predeterminado */
     
 }
@@ -42,7 +42,7 @@ body {
     justify-content: space-between; /* Distribuir espacio entre logo y enlaces */
     align-items: center; /* Alinear verticalmente */
     padding: 20px;
-    background-color: #1D1E1C; /* Color de fondo oscuro */
+    background-color: #FFFFFF; /* Color de fondo oscuro */
     width: 100%; /* Ocupar el ancho completo */
 }
 
@@ -68,15 +68,15 @@ body {
 }
 
 .nav-links-brands a {
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     text-decoration: none;
-    color: #FFFDF3;
+    color: #1A1917;
     font-size: 14px;
     transition: color 0.3s;
 }
 
 .nav-links-brands a:hover {
-    color: #FFFDF3; /* Mantener el color al hacer hover */
+    color: #1A1917; /* Mantener el color al hacer hover */
 }
 
 
@@ -90,7 +90,7 @@ body {
 .titulo-proyecto{
     
     font-weight: 500;    
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     
 }
 
@@ -101,7 +101,7 @@ body {
     font-family: "Geist"; /* Tipografía específica */
     font-size: 24px;
     font-weight: 700;
-    color: #1D1E1C; /* Sin margen para que se alinee con la lista */
+    color: #FFFFFF; /* Sin margen para que se alinee con la lista */
 }
 
 .data-title{
@@ -140,7 +140,7 @@ ul {
 }
 
 .accordion:hover {
-    background-color: #1D1E1C; /* Color de fondo al pasar el mouse */
+    background-color: #FFFFFF; /* Color de fondo al pasar el mouse */
 }
 
 .accordion-content {
@@ -268,7 +268,7 @@ ul {
     position: absolute;
     top: 20px;
     right: 30px;
-    color: #FFFDF3;
+    color: #1A1917;
     font-size: 40px;
     font-weight: bold;
     cursor: pointer;
@@ -327,14 +327,14 @@ ul {
 }
 
 .footer-right .copyright {
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     font-weight:600; /* Negrita */
     color: #838383;
     font-size: 18px;
 }
 
 .footer-right .year {
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     font-weight: 400; 
     color: #838383;
     margin-top: 1px; /* Espacio entre copyright y año */
@@ -342,13 +342,13 @@ ul {
 
 .text-footer{
 
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     color: #838383;
 
 }
 
 .clock {
-    font-family: "cofo-sans-mono-variable";
+    font-family: "IBM Plex Sans";
     font-size: 14px; /* Ajusta el tamaño de la fuente según sea necesario */
     color: #838383;
 }
@@ -373,7 +373,7 @@ iframe {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #1D1E1C;
+    background-color: #FFFFFF;
     width: 100%;
     box-sizing: border-box;
     position: relative; /* Relación con el menú */
@@ -419,7 +419,7 @@ display: block;
 width: 25px;
 height: 3px;
 margin: 5px auto;
-background-color: #FFFDF3;
+background-color: #1A1917;
 transition: 0.3s;
 }
 
@@ -430,7 +430,7 @@ display: none;
 flex-direction: column;
 align-items: center;
 width: 100%;
-background-color: #1D1E1C;
+background-color: #FFFFFF;
 padding: 10px 0;
 margin: 0;
 box-sizing: border-box;
@@ -449,7 +449,7 @@ display: flex;
 }
 
 .nav-links-brands a {
-    color: #FFFDF3;
+    color: #1A1917;
     font-size: 14px;
     padding: 10px;
     display: block;

@@ -2,17 +2,17 @@
    HERO LAB (Etapas 3 + 4) — banco de pruebas del hero premium
    Dark Mode + tipografía oversized (split-text) + canvas WebGL (rayo) detrás.
    Design system: Geist (título) · IBM Plex Sans (bajada) · Cofo Sans Mono (label)
-   Dark corporativo #1D1E1C · crema #FFFDF3 · acento #FFFDF3.
+   Dark corporativo #FFFFFF · crema #1A1917 · acento #1A1917.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .hero-lab {
-    --h-bg: #1D1E1C;      /* dark corporativo (equivalente al #121212 del brief) */
-    --h-ink: #FFFDF3;     /* crema (equivalente al #EBEBEB del brief) */
-    --h-ink-soft: rgba(255, 253, 243, 0.6);
-    --h-accent: #FFFDF3;
+    --h-bg: #FFFFFF;      /* dark corporativo (equivalente al #121212 del brief) */
+    --h-ink: #1A1917;     /* crema (equivalente al #EBEBEB del brief) */
+    --h-ink-soft: rgba(26, 25, 23, 0.6);
+    --h-accent: #1A1917;
     --h-heading: var(--font-header, 'Geist', sans-serif);
     --h-body: var(--font-reading, 'IBM Plex Sans', sans-serif);
-    --h-mono: var(--font-mono, 'cofo-sans-mono-variable', monospace);
+    --h-mono: var(--font-mono, 'IBM Plex Sans', sans-serif);
 }
 
 body.hero-lab {

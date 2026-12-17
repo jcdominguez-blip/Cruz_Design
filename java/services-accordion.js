@@ -114,7 +114,7 @@
             !window.matchMedia('(max-width: 700px)').matches) {
             window.cruzCreateSilk(silkMount, {
                 force: 'light',
-                lightBase: '#FFFDF3',
+                lightBase: '#1A1917',
                 lightAccent: '#EDE9DC',
                 maxDpr: 1
             });

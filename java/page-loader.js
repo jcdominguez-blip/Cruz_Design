@@ -73,7 +73,7 @@
         /* Nav legible al scrollear en fichas de proyecto (evita que el logo
            se monte sobre los titulares). */
         html.nav-solid body.project-page .navbar-brand.navbar-modern {
-            background-color: rgba(29, 30, 28, 0.72) !important;
+            background-color: rgba(255, 255, 255, 0.72) !important;
             -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
             backdrop-filter: blur(14px) saturate(1.2) !important;
             transition: background-color .4s ease;
@@ -244,6 +244,7 @@
     }
     // Silk global de fondo para las páginas de proyecto (oscuras, sin #silk-content).
     function initProjectSilk() {
+        return;   // DS 2027: fondos plenos (sin Silk)
         if (!document.body || !document.body.classList.contains('project-page')) return;
         if (document.getElementById('silk-global')) return;
         const mount = document.createElement('div');

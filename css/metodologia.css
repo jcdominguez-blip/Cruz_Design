@@ -4,7 +4,7 @@
      · Títulos  → var(--font-header)   (Geist)
      · Cuerpo   → var(--font-reading)  (IBM Plex Sans)
      · Mono     → var(--font-mono)     (Cofo Sans Mono)  · etiquetas, nº, tags
-     · Tinta    → #1D1E1C (bg-dark corporativo)  ·  Acento → #FFFDF3 (amarillo)
+     · Tinta    → #1A1917 (bg-dark corporativo)  ·  Acento → #FFFFFF (amarillo)
      · Base clara (crema corporativo), separadores hairline, mucho whitespace.
    Interacción: línea de progreso que se "prende" al scrollear y activa los 4
    pasos en secuencia (ref. wearemotto.com/motto-method).  java/metodologia.js
@@ -12,20 +12,20 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .metodo-page {
-    --m-bg:          #FFFDF3;   /* crema corporativo */
-    --m-surface:     #FFFDF3;
-    --m-ink:         #1D1E1C;   /* tinta = bg-dark corporativo */
-    --m-ink-soft:    rgba(29, 30, 28, 0.60);
-    --m-ink-mid:     rgba(29, 30, 28, 0.45);
-    --m-ink-faint:   rgba(29, 30, 28, 0.28);
-    --m-line:        rgba(29, 30, 28, 0.10);
-    --m-line-2:      rgba(29, 30, 28, 0.16);
-    --m-accent:      #FFFDF3;   /* amarillo institucional (único acento) */
-    --m-accent-soft: rgba(255, 253, 243, 0.16);
+    --m-bg:          #FFFFFF;   /* crema corporativo */
+    --m-surface:     #FFFFFF;
+    --m-ink:         #1A1917;   /* tinta = bg-dark corporativo */
+    --m-ink-soft:    rgba(26, 25, 23, 0.60);
+    --m-ink-mid:     rgba(26, 25, 23, 0.45);
+    --m-ink-faint:   rgba(26, 25, 23, 0.28);
+    --m-line:        rgba(26, 25, 23, 0.10);
+    --m-line-2:      rgba(26, 25, 23, 0.16);
+    --m-accent:      #FFFFFF;   /* amarillo institucional (único acento) */
+    --m-accent-soft: rgba(255, 255, 255, 0.16);
 
     --m-heading: var(--font-header, 'Geist', sans-serif);
     --m-body:    var(--font-reading, 'IBM Plex Sans', sans-serif);
-    --m-mono:    var(--font-mono, 'cofo-sans-mono-variable', monospace);
+    --m-mono:    var(--font-mono, 'IBM Plex Sans', sans-serif);
     --m-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -52,7 +52,7 @@ body.metodo-page {
 .mtd-main {
     position: relative;
     z-index: 1;
-    background: rgba(255, 253, 243, 0.78);   /* 78% crema → el efecto se nota un poco más */
+    background: rgba(255, 255, 255, 0.78);   /* 78% crema → el efecto se nota un poco más */
 }
 
 .mtd-container {
@@ -392,19 +392,19 @@ body.metodo-page {
 
 /* ── Footer INVERTIDO: negro corporativo de fondo · tipografía en crema ── */
 .mtd-footer {
-    background: var(--bg-dark) !important;   /* #1D1E1C */
+    background: var(--bg-dark) !important;   /* #1A1917 */
     color: var(--crema);
 }
 .mtd-footer .footer-line[data-reveal],
 .mtd-footer .footer-line { background: var(--crema); }   /* mantiene su opacidad hairline */
 .mtd-footer .footer-link { color: var(--crema); }
-.mtd-footer .reading-small { color: rgba(255, 253, 243, 0.7); }
+.mtd-footer .reading-small { color: rgba(255, 255, 255, 0.7); }
 .mtd-footer .mono-label { color: var(--crema) !important; }   /* opacity 0.5 → crema atenuada */
 .mtd-footer .pluma-seal { filter: brightness(0) invert(1); }  /* sello → blanco */
 
 /* Badge WE sobre fondo oscuro (estado por defecto ya "claro sobre oscuro") */
-.mtd-footer .we-directory-badge { border-color: rgba(255, 253, 243, 0.22); color: var(--crema); }
-.mtd-footer .we-badge-label { color: rgba(255, 253, 243, 0.55); }
+.mtd-footer .we-directory-badge { border-color: rgba(255, 255, 255, 0.22); color: var(--crema); }
+.mtd-footer .we-badge-label { color: rgba(255, 255, 255, 0.55); }
 .mtd-footer .we-badge-title,
 .mtd-footer .we-badge-link { color: var(--crema); }
 .mtd-footer .we-badge-logo { filter: invert(1); }            /* logo WE → blanco */

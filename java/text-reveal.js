@@ -35,8 +35,8 @@
     const log  = (...a) => console.log(PREFIX, ...a);
     const warn = (...a) => console.warn(PREFIX, ...a);
 
-    const DIM_COLOR    = 'rgba(255, 253, 243, 0.15)';
-    const BRIGHT_COLOR = 'rgba(255, 253, 243, 1)';
+    const DIM_COLOR    = 'rgba(26, 25, 23, 0.15)';
+    const BRIGHT_COLOR = 'rgba(26, 25, 23, 1)';
 
     /**
      * Splitea el texto del elemento en <span class="stw-char"> envueltos
@@ -172,7 +172,7 @@
         if (reduce) {
             document.querySelectorAll('[data-scroll-text]').forEach(el => {
                 const chars = splitIntoChars(el);
-                chars.forEach(c => { c.style.color = 'rgba(255, 253, 243, 0.92)'; });
+                chars.forEach(c => { c.style.color = 'rgba(26, 25, 23, 0.92)'; });
             });
             log('reduced-motion → reveal estático.');
             return;

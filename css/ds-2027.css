@@ -1,0 +1,186 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   CRUZ ESTUDIO ® — DESIGN SYSTEM 2027 · etapa 1
+   Se carga ÚLTIMA en todas las páginas: tokens nuevos + overrides globales.
+   · Color: blanco pleno con jerarquía; tinta #1A1917. El negro deja de ser
+     el color principal (los fondos oscuros pasaron a blanco y el crema a tinta).
+   · Tipografía: solo dos familias. Geist (display/H1, Bold) + IBM Plex Sans
+     (cuerpo y labels). Sin monoespaciadas.
+   · Key visual: círculo de gradiente cálido. Nunca se deforma; solo se corta
+     en franjas horizontales (ver java/intro-kv.js).
+   · Sin grano ni fondos animados (silk): fondos plenos.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* Color */
+    --paper:     #FFFFFF;
+    --ink:       #1A1917;
+    --ink-soft:  rgba(26, 25, 23, 0.62);
+    --ink-faint: rgba(26, 25, 23, 0.14);
+
+    /* Gama del key visual (referencia para acentos puntuales, no para fondos) */
+    --kv-yellow: #FFC72C;
+    --kv-orange: #F57A1F;
+    --kv-red:    #E8180C;
+    --kv-deep:   #B00A0E;
+    --kv-pink:   #F2585E;
+
+    /* Tipografía — dos familias */
+    --font-header:  'Geist', system-ui, sans-serif;
+    --font-reading: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono:    var(--font-reading);   /* compat: los labels ex-mono pasan a Plex Sans */
+    --fw-display:   700;
+    --fw-heading:   700;
+
+    /* Labels (ex-mono): Plex Sans en mayúsculas, un poco menos de tracking */
+    --ls-mono:    0.08em;
+    --ls-eyebrow: 0.1em;
+    --ls-label:   0.06em;
+
+    /* Legacy aliases (mantienen las reglas existentes apuntando al sistema nuevo) */
+    --bg-dark: var(--paper);
+    --crema:   var(--ink);
+}
+
+/* Lienzo */
+html, body { background-color: var(--paper); }
+body { color: var(--ink); }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ── Display y H1: Geist Bold ─────────────────────────────────────────── */
+h1,
+.display-title,
+.hero-statement,
+.hs-inner,
+.hs-word,
+.about-hero h1,
+.cs-hero h1,
+.mtd-hero h1 {
+    font-family: var(--font-header);
+    font-weight: var(--fw-display);
+}
+
+/* Labels que eran monoespaciados: Plex Sans 500 */
+.mono-label,
+.mono-tag,
+.m-k,
+.eyebrow,
+.nol-idx,
+.intro-counter {
+    font-family: var(--font-reading);
+    font-weight: 500;
+}
+
+/* ── Sin grano ────────────────────────────────────────────────────────── */
+body::after,
+#loader::after,
+.selected-work.dark-version::before,
+.services-accordion::before,
+.sva-cover::after,
+html.pcmp-on #silk-content::after {
+    background-image: none !important;
+    opacity: 0 !important;
+}
+
+/* ── Sin fondos animados (Silk / grainient): plenos ───────────────────── */
+#silk-bg,
+#silk-loader,
+#silk-content,
+#silk-global,
+#about-bg,
+#cs-bg,
+.pw-silk,
+.sva-silk,
+.section-silk,
+[data-dark-silk],
+#mtd-bg,
+.mtd-bg {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   INTRO 2027 — key visual en franjas sobre blanco → logo → titular
+   (java/intro-loader.js). Reemplaza al loader del contador.
+   ══════════════════════════════════════════════════════════════════════════ */
+#loader.kv-loader,
+html.is-intro #loader.kv-loader {
+    background-color: var(--paper);
+    display: grid;
+    place-items: center;
+    transition: opacity 0.35s ease, visibility 0.35s;
+    transform: none;
+}
+#loader.kv-loader.hidden { opacity: 0; visibility: hidden; transform: none; }
+
+.kv-stage {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.kv-strip {
+    position: absolute;
+    left: 0; width: 100%;
+    background-repeat: no-repeat;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Logo: reveal con máscara (la imagen sube dentro de su caja) */
+.kv-logo {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    width: clamp(220px, 34vw, 520px);
+    visibility: hidden;          /* GSAP lo muestra con autoAlpha */
+    line-height: 0;
+}
+.kv-logo img { display: block; width: 100%; height: auto; }
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* El contador y la escena vieja ya no existen; por si quedan reglas */
+.intro-counter, .intro-stage { display: none !important; }
+
+/* ── HERO: blanco pleno, tinta, key visual a la derecha ─────────────── */
+#hero-sweep        { background-color: var(--paper); }
+#canvas-wrap       { display: none !important; }      /* la esfera wireframe deja lugar al KV */
+body.hero-cream #hero-text { color: var(--ink); }
+body.hero-cream .context-item .mono-tag { color: var(--ink-soft); }
+body.hero-cream .context-data { color: var(--ink); }
+body.hero-cream .context-link { border-bottom-color: var(--ink-faint); }
+body.hero-cream #hero-weather-icon,
+body.hero-cream #click-hint { color: var(--kv-orange); }
+body.hero-cream .hint-line { background: linear-gradient(to bottom, var(--kv-orange), transparent); }
+body.hero-cream #hero-credit,
+body.hero-cream #hero-credit a { color: var(--ink-soft); border-bottom-color: var(--ink-faint); }
+
+#hero-kv {
+    position: fixed;
+    z-index: 2;
+    top: 50%;
+    right: clamp(12px, 4vw, 80px);
+    transform: translateY(-50%);
+    pointer-events: none;
+    visibility: hidden;
+}
+#hero-kv.is-ready { visibility: visible; }
+body.hero-covered #hero-kv { visibility: hidden; }
+
+/* Pantallas angostas: el KV arriba a la derecha (apenas cortado por el borde)
+   y el titular apoyado abajo, para que nunca se pisen. */
+@media (max-width: 1100px) {
+    #hero-kv { top: calc(64px + 3vh); right: -6vw; transform: none; }
+    #hero-text { top: auto; bottom: clamp(150px, 20vh, 220px); transform: none; }
+}
+
+/* Durante la intro no asoma nada de la interfaz del hero */
+html.is-intro #click-hint,
+html.is-intro #stat-strip,
+html.is-intro #hero-credit { opacity: 0 !important; }
+/* La esfera 3D ya no se muestra → su crédito de licencia tampoco aplica */
+#hero-credit { display: none !important; }

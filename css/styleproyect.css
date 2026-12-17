@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap');
 /* ==========================================================================
    MAESTRO CRUZ DISEÑO ® - VERSIÓN FINAL AMPLIADA
    ========================================================================== */
 
 :root {
-    --bg-dark: #1D1E1C;
-    --crema: #FFFDF3;
+    --bg-dark: #FFFFFF;
+    --crema: #1A1917;
     --grid-margin: 45px;
     --reveal-curve: cubic-bezier(0.77, 0, 0.175, 1);
 
@@ -51,8 +50,8 @@ body {
 #silk-global canvas { display: block; width: 100%; height: 100%; }
 
 /* Fondos grandes al 85% para que el Silk se cuele sutil (legibilidad intacta) */
-.gretel-hero        { background-color: rgba(29, 30, 28, 0.85); }
-.footer-project-nav { background-color: rgba(29, 30, 28, 0.85); }
+.gretel-hero        { background-color: rgba(255, 255, 255, 0.85); }
+.footer-project-nav { background-color: rgba(255, 255, 255, 0.85); }
 
 /* ══════════════════════════════════════════════════════════════════════════
    TEXTURA GLOBAL DE GRANO (estilo basicagency.com)
@@ -93,8 +92,8 @@ body::after {
     justify-content: center;
     text-decoration: none;
     color: var(--crema);
-    background: rgba(29, 30, 28, 0.6); /* Fondo oscuro semitransparente */
-    border: 1px solid rgba(255, 253, 243, 0.15); /* Borde sutil */
+    background: rgba(255, 255, 255, 0.6); /* Fondo oscuro semitransparente */
+    border: 1px solid rgba(26, 25, 23, 0.15); /* Borde sutil */
     border-radius: 50%; /* Circular */
     width: 48px;
     height: 48px;
@@ -114,7 +113,7 @@ body::after {
     border-color: var(--gold); /* Color de acento corporativo */
     color: var(--gold);
     transform: translateX(-4px); /* Sutil movimiento hacia atrás para indicar retorno */
-    background: rgba(29, 30, 28, 0.9);
+    background: rgba(255, 255, 255, 0.9);
 }
 
 
@@ -134,14 +133,14 @@ body::after {
 /* --- NAVBAR GLOBAL (glass, match index) --- */
 .navbar-brand {
     padding: 10px 65px;
-    background-color: rgba(29, 30, 28, 0.70);
+    background-color: rgba(255, 255, 255, 0.70);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     width: 100%;
     position: fixed;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(255, 253, 243, 0.10);
+    border-bottom: 1px solid rgba(26, 25, 23, 0.10);
 }
 
 .containerNav {
@@ -163,7 +162,7 @@ body::after {
 }
 .nav-links-brands li { margin: 0; }
 .nav-links-brands a {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 14px;
     color: var(--crema);
     letter-spacing: 0.02em;
@@ -215,7 +214,7 @@ body::after {
 /* CTA "CONTACTO" derecha (match index) */
 .nav-right-cta { display: flex; align-items: center; margin-left: 24px; }
 .nav-cta-btn {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -261,7 +260,7 @@ body::after {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: linear-gradient(0deg, rgba(29,30,28,0.9) 0%, transparent 50%);
+    background: linear-gradient(0deg, rgba(255, 255, 255,0.9) 0%, transparent 50%);
     z-index: 2;
 }
 
@@ -284,7 +283,7 @@ body::after {
 
 /* Tagline hero legacy — alineado a .projv2-hero-eyebrow */
 .hero-tagline {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: var(--fs-eyebrow);
     letter-spacing: var(--ls-eyebrow);
     color: currentColor;
@@ -302,9 +301,9 @@ body::after {
 
 /* Mono-label sistematizada — alineado a .projv2-statement .label */
 .mono-label {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: var(--fs-eyebrow);
-    color: rgba(255, 253, 243, 0.45);
+    color: rgba(26, 25, 23, 0.45);
     text-transform: uppercase;
     letter-spacing: var(--ls-eyebrow);
     margin-bottom: 14px;
@@ -357,10 +356,10 @@ body::after {
     font-style: normal;
 }
 .mono-label-footer {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
-    color: rgba(255, 253, 243, 0.5);
+    color: rgba(26, 25, 23, 0.5);
     text-transform: uppercase;
     margin-bottom: 16px;
     display: block;
@@ -555,7 +554,7 @@ body::after {
 
 .footer-project-nav { padding: 100px var(--grid-margin); border-top: 1px solid rgba(255,255,243,0.1); background-color: var(--bg-dark); }
 .next-link { text-decoration: none !important; color: var(--crema); display: block; }
-.mono-label-footer { font-family: "cofo-sans-mono-variable", monospace; font-size: 11px; opacity: 0.4; text-transform: uppercase; display: block; margin-bottom: 20px; }
+.mono-label-footer { font-family: "IBM Plex Sans", sans-serif; font-size: 11px; opacity: 0.4; text-transform: uppercase; display: block; margin-bottom: 20px; }
 .next-title-display { font-size: clamp(2rem, 5vw, 4rem); line-height: 1; transition: transform 0.4s var(--reveal-curve); }
 .next-link:hover .next-title-display { transform: translateX(25px); }
 
@@ -660,7 +659,7 @@ body::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(29,30,28,0.15) 0%, rgba(29,30,28,0.55) 60%, rgba(29,30,28,0.95) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255,0.15) 0%, rgba(255, 255, 255,0.55) 60%, rgba(255, 255, 255,0.95) 100%);
 }
 .projv2-hero-content {
     position: relative;
@@ -671,7 +670,7 @@ body::after {
 }
 .projv2-hero-eyebrow {
     display: inline-block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: var(--fs-eyebrow);
     letter-spacing: var(--ls-eyebrow);
     color: currentColor;
@@ -690,7 +689,7 @@ body::after {
 /* --- PROJECT V2 — META TABLE -------------------------------------- */
 .projv2-meta {
     padding: 90px var(--grid-margin) 60px;
-    border-bottom: 1px solid rgba(255,253,243,0.10);
+    border-bottom: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-meta-grid {
     display: grid;
@@ -699,10 +698,10 @@ body::after {
 }
 .projv2-meta-cell .label {
     display: block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
-    color: rgba(255, 253, 243, 0.45);
+    color: rgba(26, 25, 23, 0.45);
     text-transform: uppercase;
     margin-bottom: 14px;
 }
@@ -721,7 +720,7 @@ body::after {
 }
 .projv2-statement .label {
     display: block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
     color: currentColor;
@@ -741,7 +740,7 @@ body::after {
     font-family: "Geist", sans-serif;
     font-size: 1.05rem;
     line-height: 1.7;
-    color: rgba(255, 253, 243, 0.72);
+    color: rgba(26, 25, 23, 0.72);
     max-width: 720px;
 }
 
@@ -785,11 +784,11 @@ body::after {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 80px;
-    border-top: 1px solid rgba(255,253,243,0.10);
+    border-top: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-challenge .label {
     display: block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
     color: currentColor;
@@ -802,7 +801,7 @@ body::after {
 }
 .projv2-challenge-list li {
     padding: 32px 0;
-    border-bottom: 1px solid rgba(255,253,243,0.10);
+    border-bottom: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-challenge-list li:first-child { padding-top: 0; }
 .projv2-challenge-list li:last-child  { border-bottom: none; }
@@ -818,7 +817,7 @@ body::after {
     font-family: "Geist", sans-serif;
     font-size: 1rem;
     line-height: 1.65;
-    color: rgba(255, 253, 243, 0.7);
+    color: rgba(26, 25, 23, 0.7);
     max-width: 720px;
 }
 
@@ -829,11 +828,11 @@ body::after {
     grid-template-columns: 1fr 2fr;
     gap: 60px;
     align-items: center;
-    border-top: 1px solid rgba(255,253,243,0.10);
+    border-top: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-asset .label {
     display: block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
     color: currentColor;
@@ -849,7 +848,7 @@ body::after {
 }
 .projv2-asset-visual {
     background: var(--bg-dark);
-    border: 1px solid rgba(255,253,243,0.08);
+    border: 1px solid rgba(26, 25, 23,0.08);
     padding: 80px;
     display: flex;
     align-items: center;
@@ -865,11 +864,11 @@ body::after {
 /* --- PROJECT V2 — TONE GRID (dos columnas) ----------------------- */
 .projv2-tone {
     padding: 110px var(--grid-margin);
-    border-top: 1px solid rgba(255,253,243,0.10);
+    border-top: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-tone .label {
     display: block;
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.16em;
     color: currentColor;
@@ -892,7 +891,7 @@ body::after {
     font-family: "Geist", sans-serif;
     font-size: 1.02rem;
     line-height: 1.65;
-    color: rgba(255, 253, 243, 0.72);
+    color: rgba(26, 25, 23, 0.72);
     max-width: 540px;
 }
 
@@ -900,7 +899,7 @@ body::after {
 .projv2-break {
     padding: 22vh var(--grid-margin);
     text-align: center;
-    border-top: 1px solid rgba(255,253,243,0.10);
+    border-top: 1px solid rgba(26, 25, 23,0.10);
 }
 .projv2-break-quote {
     font-family: "Geist", sans-serif;
@@ -1045,7 +1044,7 @@ figure.fit-contain video,
     background-color: var(--crema);
     color: var(--bg-dark);
     padding: 100px var(--grid-margin) 60px;
-    border-top: 1px solid rgba(29, 30, 28, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-global .footer-line {
@@ -1069,7 +1068,7 @@ figure.fit-contain video,
     align-items: center;
     gap: 16px;
     padding: 22px 24px;
-    border: 1px solid rgba(29, 30, 28, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 4px;
     color: var(--bg-dark);
     background: transparent;
@@ -1111,11 +1110,11 @@ figure.fit-contain video,
 .footer-global .award-badge-icon svg { width: 27px; height: 27px; display: block; fill: currentColor; }
 .footer-global .award-badge-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .footer-global .award-badge-label {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(29, 30, 28, 0.5);
+    color: rgba(255, 255, 255, 0.5);
     line-height: 1;
 }
 .footer-global .award-badge-title {
@@ -1135,11 +1134,11 @@ figure.fit-contain video,
     align-items: flex-start;
 }
 .footer-global .mono-label {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 10px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #1D1E1C;
+    color: #FFFFFF;
     opacity: 0.5;
     display: block;
     margin-bottom: 30px;
@@ -1159,7 +1158,7 @@ figure.fit-contain video,
     font-family: "Geist", sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    color: rgba(29, 30, 28, 0.7);
+    color: rgba(255, 255, 255, 0.7);
 }
 .footer-global .pluma-seal {
     height: 45px;
@@ -1236,10 +1235,10 @@ img, video { max-width: 100%; }
     will-change: transform;
 }
 .ml-pct {
-    font-family: "cofo-sans-mono-variable", monospace;
+    font-family: "IBM Plex Sans", sans-serif;
     font-size: 11px;
     letter-spacing: 0.12em;
-    color: rgba(255, 253, 243, 0.55);
+    color: rgba(26, 25, 23, 0.55);
     font-variant-numeric: tabular-nums;
 }
 .ml-pct::after { content: "%"; }

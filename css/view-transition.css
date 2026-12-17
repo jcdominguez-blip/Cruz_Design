@@ -20,7 +20,7 @@
     height: clamp(380px, 76vh, 860px);
     overflow: hidden;
     text-decoration: none;
-    color: #FFFDF3;
+    color: #1A1917;
     background: #151515;
     cursor: pointer;
 }
@@ -42,7 +42,7 @@
     font-family: "Geist", sans-serif;
     font-weight: 300;
     font-size: clamp(0.95rem, 1.3vw, 1.12rem);
-    color: rgba(255, 253, 243, 0.82);
+    color: rgba(26, 25, 23, 0.82);
     margin: 0 0 0.55em;
 }
 .np-title {

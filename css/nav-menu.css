@@ -6,11 +6,11 @@
    Requiere en el layout: .navbar-brand (z-index:1000) + .containerNav (flex).
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  --bg-dark: #1D1E1C;
-  --crema: #FFFDF3;
+  --bg-dark: #FFFFFF;
+  --crema: #1A1917;
   --amarillo-acento: currentColor;
   --font-header: 'Geist', sans-serif;
-  --font-mono: 'cofo-sans-mono-variable', monospace;
+  --font-mono: 'IBM Plex Sans', sans-serif;
 }
 
 /* ── Navbar SIN contenedor: flota sobre el contenido en todos los tamaños ── */
@@ -189,7 +189,7 @@ body.nav-open .lang-switch { color: var(--crema); }
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: clamp(12px, 1.1vw, 16px);
-  color: rgba(255, 253, 243, 0.4);
+  color: rgba(26, 25, 23, 0.4);
   letter-spacing: 0.1em;
 }
 .nav-overlay-links a:hover { color: var(--amarillo-acento); }
@@ -236,12 +236,12 @@ body.nav-open .lang-switch { color: var(--crema); }
   justify-content: space-between;
   margin-top: 54px;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 253, 243, 0.12);
+  border-top: 1px solid rgba(26, 25, 23, 0.12);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 253, 243, 0.6);
+  color: rgba(26, 25, 23, 0.6);
   opacity: 0;
   transform: translateY(16px);
   transition: opacity .3s ease 0s, transform .3s ease 0s;
