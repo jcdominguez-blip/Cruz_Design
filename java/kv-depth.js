@@ -1,8 +1,10 @@
 /* ==========================================================================
    KV DEPTH — el key visual acompaña el scroll en varias secciones
    --------------------------------------------------------------------------
-   En cada sección configurada (lista HOSTS) vive UN círculo del key visual,
-   detrás del contenido:
+   En cada sección configurada (lista HOSTS) hay un círculo del key visual,
+   detrás del contenido, pero en pantalla se ve UNO SOLO: el de la sección
+   que ocupa el centro. Al cambiar de sección, el actual cae y sale y recién
+   entonces entra el siguiente (sensación de un único elemento).
      · ENTRADA "stick drop": cortado en franjas horizontales; al entrar la
        sección cada franja cae desde arriba y se apila (la de abajo primero).
      · ACOMPAÑA EL SCROLL: se mantiene a la altura del centro de la pantalla
@@ -125,14 +127,12 @@
     };
 
     KV.prototype.update = function () {
-        if (!this.entered) return;
         this.setY(this.targetY());
         var x = this.targetX(this.activeIndex());
         this.setX.forEach(function (fn) { fn(x); });
     };
 
-    KV.prototype.animate = function () {
-        var self = this;
+    KV.prototype.prepare = function () {
         this.placeNow();
         this.setY = gsap.quickTo(this.orb, 'y', { duration: 0.9, ease: 'power3.out' });
         // Cada franja con su propio tiempo → al cambiar de lado viajan en cascada.
@@ -140,23 +140,57 @@
             return gsap.quickTo(s, 'x', { duration: 0.85 + k * 0.045, ease: 'power3.inOut' });
         });
         gsap.set(this.strips, { y: -this.size * 0.9, autoAlpha: 0 });
-        ScrollTrigger.create({
-            trigger: this.host, start: 'top 70%', once: true,
-            onEnter: function () {
-                self.placeNow();
-                gsap.set(self.strips, { y: -self.size * 0.9 });
-                gsap.to(self.strips, {
-                    y: 0, autoAlpha: 1, duration: 1.15, ease: 'expo.out',
-                    stagger: { each: 0.07, from: 'end' }
-                });
-                self.entered = true;
-            }
-        });
-        ScrollTrigger.create({
-            trigger: this.host, start: 'top bottom', end: 'bottom top',
-            onUpdate: function () { self.update(); }
+    };
+
+    // ENTRA: las franjas caen desde arriba y se apilan (la de abajo primero).
+    KV.prototype.show = function (delay) {
+        this.visible = true;
+        this.placeNow();
+        gsap.killTweensOf(this.strips, 'y,opacity,visibility');
+        gsap.set(this.strips, { y: -this.size * 0.9, autoAlpha: 0 });
+        gsap.to(this.strips, {
+            y: 0, autoAlpha: 1, duration: 1.15, ease: 'expo.out', delay: delay || 0,
+            stagger: { each: 0.07, from: 'end' }
         });
     };
+
+    // SALE: las franjas siguen cayendo y se apagan (la de arriba primero).
+    KV.prototype.hide = function () {
+        this.visible = false;
+        gsap.killTweensOf(this.strips, 'y,opacity,visibility');
+        gsap.to(this.strips, {
+            y: this.size * 0.5, autoAlpha: 0, duration: 0.35, ease: 'power2.in',
+            stagger: { each: 0.02, from: 'start' }
+        });
+        return 0.35 + 0.02 * (this.strips.length - 1);              // cuánto tarda en irse del todo
+    };
+
+    // ── UN SOLO KV EN PANTALLA ──
+    // Es siempre "el mismo" círculo: solo se ve el de la sección que ocupa la
+    // franja central de la pantalla. Al pasar a otra sección, el actual cae y
+    // sale y recién entonces cae el siguiente → nunca hay dos a la vez.
+    function overlap(k) {
+        var vh = window.innerHeight, r = k.host.getBoundingClientRect();
+        return Math.min(vh * 0.7, r.bottom) - Math.max(vh * 0.3, r.top);
+    }
+    function pick(current) {
+        var best = null, bo = 0;
+        instances.forEach(function (k) { var o = overlap(k); if (o > bo) { bo = o; best = k; } });
+        // Histéresis: no saltar de sección por unos pocos píxeles.
+        if (current && best !== current && overlap(current) > 0 && bo < overlap(current) + 40) return current;
+        return best;
+    }
+
+    var active = null;
+    function tick() {
+        var next = pick(active);
+        if (next !== active) {
+            var wait = active ? active.hide() + 0.06 : 0;          // el siguiente entra cuando el anterior ya se fue
+            if (next) next.show(wait);
+            active = next;
+        }
+        if (active) active.update();
+    }
 
     function init() {
         HOSTS.forEach(function (cfg) {
@@ -167,19 +201,29 @@
         });
         if (!instances.length) return;
 
-        if (!window.gsap || !window.ScrollTrigger || reduce) {        // estático: sigue el scroll sin animar
-            var raf = 0, run = function () { raf = 0; instances.forEach(function (k) { k.placeNow(); }); };
+        if (!window.gsap || !window.ScrollTrigger || reduce) {        // estático: uno solo, sin animar
+            var raf = 0, run = function () {
+                raf = 0;
+                var a = pick(null);
+                instances.forEach(function (k) {
+                    k.layer.style.visibility = k === a ? '' : 'hidden';
+                    if (k === a) k.placeNow();
+                });
+            };
             run();
             window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
             window.addEventListener('resize', function () { instances.forEach(function (k) { k.layout(); }); run(); });
             return;
         }
         gsap.registerPlugin(ScrollTrigger);
-        instances.forEach(function (k) { k.animate(); });
+        instances.forEach(function (k) { k.prepare(); });
+        ScrollTrigger.create({ start: 0, end: 'max', onUpdate: tick });
         ScrollTrigger.addEventListener('refreshInit', function () { instances.forEach(function (k) { k.layout(); }); });
         ScrollTrigger.addEventListener('refresh', function () {
-            instances.forEach(function (k) { if (k.entered) k.placeNow(); });
+            if (active) active.placeNow();
+            tick();
         });
+        tick();
     }
 
     // Después de que cargan las imágenes (cambian los altos) y el footer está montado.
