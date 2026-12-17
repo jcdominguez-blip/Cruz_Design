@@ -10,7 +10,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: #1A1917;
+    background-color: #FFFFFF;
     color: #000;
 }
 
@@ -18,7 +18,7 @@ body {
 .logo {
   
     font-size: 24px; /* Tamaño del texto del logo */
-    color: #1A1917; /* Color del logo */
+    color: #FFFFFF; /* Color del logo */
     font-family: "Geist";
     font-weight: 700;
     position: absolute; /* Permite moverlo a la esquina */
@@ -32,7 +32,7 @@ body {
 
 .logo a :hover {
     
-    color: #1A1917; /* Color cuando está activo o en foco */
+    color: #FFFFFF; /* Color cuando está activo o en foco */
     outline: none; /* Eliminar el borde de enfoque predeterminado */
     
 }
@@ -42,7 +42,7 @@ body {
     justify-content: space-between; /* Distribuir espacio entre logo y enlaces */
     align-items: center; /* Alinear verticalmente */
     padding: 20px;
-    background-color: #FFFFFF; /* Color de fondo oscuro */
+    background-color: #1A1917; /* Color de fondo oscuro */
     width: 100%; /* Ocupar el ancho completo */
 }
 
@@ -70,13 +70,13 @@ body {
 .nav-links-brands a {
     font-family: "IBM Plex Sans";
     text-decoration: none;
-    color: #1A1917;
+    color: #FFFFFF;
     font-size: 14px;
     transition: color 0.3s;
 }
 
 .nav-links-brands a:hover {
-    color: #1A1917; /* Mantener el color al hacer hover */
+    color: #FFFFFF; /* Mantener el color al hacer hover */
 }
 
 
@@ -101,7 +101,7 @@ body {
     font-family: "Geist"; /* Tipografía específica */
     font-size: 24px;
     font-weight: 700;
-    color: #FFFFFF; /* Sin margen para que se alinee con la lista */
+    color: #1A1917; /* Sin margen para que se alinee con la lista */
 }
 
 .data-title{
@@ -140,7 +140,7 @@ ul {
 }
 
 .accordion:hover {
-    background-color: #FFFFFF; /* Color de fondo al pasar el mouse */
+    background-color: #1A1917; /* Color de fondo al pasar el mouse */
 }
 
 .accordion-content {
@@ -268,7 +268,7 @@ ul {
     position: absolute;
     top: 20px;
     right: 30px;
-    color: #1A1917;
+    color: #FFFFFF;
     font-size: 40px;
     font-weight: bold;
     cursor: pointer;
@@ -373,7 +373,7 @@ iframe {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #FFFFFF;
+    background-color: #1A1917;
     width: 100%;
     box-sizing: border-box;
     position: relative; /* Relación con el menú */
@@ -419,7 +419,7 @@ display: block;
 width: 25px;
 height: 3px;
 margin: 5px auto;
-background-color: #1A1917;
+background-color: #FFFFFF;
 transition: 0.3s;
 }
 
@@ -430,7 +430,7 @@ display: none;
 flex-direction: column;
 align-items: center;
 width: 100%;
-background-color: #FFFFFF;
+background-color: #1A1917;
 padding: 10px 0;
 margin: 0;
 box-sizing: border-box;
@@ -449,7 +449,7 @@ display: flex;
 }
 
 .nav-links-brands a {
-    color: #1A1917;
+    color: #FFFFFF;
     font-size: 14px;
     padding: 10px;
     display: block;

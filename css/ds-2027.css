@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════════
    CRUZ ESTUDIO ® — DESIGN SYSTEM 2027 · etapa 1
    Se carga ÚLTIMA en todas las páginas: tokens nuevos + overrides globales.
-   · Color: blanco pleno con jerarquía; tinta #1A1917. El negro deja de ser
-     el color principal (los fondos oscuros pasaron a blanco y el crema a tinta).
+   · Color: se mantiene la distribución de claros/oscuros del sitio original;
+     solo cambian los tonos: oscuro #1D1E1C → tinta #1A1917, crema → blanco.
    · Tipografía: solo dos familias. Geist (display/H1, Bold) + IBM Plex Sans
      (cuerpo y labels). Sin monoespaciadas.
    · Key visual: círculo de gradiente cálido. Nunca se deforma; solo se corta
@@ -37,13 +37,10 @@
     --ls-label:   0.06em;
 
     /* Legacy aliases (mantienen las reglas existentes apuntando al sistema nuevo) */
-    --bg-dark: var(--paper);
-    --crema:   var(--ink);
+    --bg-dark: var(--ink);
+    --crema:   var(--paper);
 }
 
-/* Lienzo */
-html, body { background-color: var(--paper); }
-body { color: var(--ink); }
 ::selection { background: var(--ink); color: var(--paper); }
 
 /* ── Display y H1: Geist Bold ─────────────────────────────────────────── */
@@ -203,3 +200,39 @@ html.is-intro #stat-strip,
 html.is-intro #hero-credit { opacity: 0 !important; }
 /* La esfera 3D ya no se muestra → su crédito de licencia tampoco aplica */
 #hero-credit { display: none !important; }
+
+/* ── Hero (blanco): bajada y datos en tinta ───────────────────────────── */
+.hero-lead                                    { color: var(--ink-soft); }
+body.hero-cream .context-link                 { color: var(--ink-soft) !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TEXT REVEAL 2027 (java/text-reveal-2027.js) — los textos entran al scrollear
+   Mismo gesto que los titulares de la home (pcmp): cada palabra sube desde
+   abajo de su máscara con un leve giro que se endereza; cola larga y suave.
+   html.tr-on solo existe si el script corre → sin JS todo queda visible.
+   ══════════════════════════════════════════════════════════════════════════ */
+html.tr-on .tr-w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;      /* que no se corten los descendentes */
+    margin-bottom: -0.12em;
+}
+html.tr-on .tr .tr-i {
+    display: inline-block;
+    transform-origin: 0% 0%;
+    opacity: 0;
+    transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+                opacity 0.5s ease var(--d, 0s);
+}
+html.tr-on .tr-lines .tr-i { transform: translate3d(0, 125%, 0) rotateX(-15deg) skewY(7deg); }
+html.tr-on .tr-words .tr-i { transform: translate3d(0, 115%, 0) rotateX(-15deg) skewY(7deg); }
+html.tr-on .tr.tr-in .tr-i { transform: none; opacity: 1; }
+
+/* Rótulos chicos: fundido corto con 8px de subida */
+html.tr-on .tr-fade {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }

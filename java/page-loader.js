@@ -73,7 +73,7 @@
         /* Nav legible al scrollear en fichas de proyecto (evita que el logo
            se monte sobre los titulares). */
         html.nav-solid body.project-page .navbar-brand.navbar-modern {
-            background-color: rgba(255, 255, 255, 0.72) !important;
+            background-color: rgba(26, 25, 23, 0.72) !important;
             -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
             backdrop-filter: blur(14px) saturate(1.2) !important;
             transition: background-color .4s ease;

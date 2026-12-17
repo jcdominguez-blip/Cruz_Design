@@ -423,7 +423,7 @@ function initStudioWaves() {
     // ── Plano wireframe con fuerte inclinación hacia cámara
     const geometry = new THREE.PlaneGeometry(150, 80, 50, 30);
     const material = new THREE.MeshBasicMaterial({
-        color: 0x1A1917,        // crema corporativo
+        color: 0xFFFFFF,        // crema corporativo
         wireframe: true,
         transparent: true,
         opacity: 0.32

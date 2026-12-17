@@ -6,7 +6,7 @@
      · Eyebrow  → var(--font-mono)     (cofo-sans-mono)
      · Títulos / preguntas (H2/H3) → var(--font-header)  (Geist)
      · Cuerpo   → var(--font-reading)  (IBM Plex Sans, 300)
-     · Ink      → var(--bg-dark) + rgba(255, 255, 255, x); acento amarillo institucional
+     · Ink      → var(--bg-dark) + rgba(26,25,23, x); acento amarillo institucional
    Interacción idéntica a servicios: toggle "+" que colapsa a "−", hover que
    corre la pregunta y tiñe el índice/ícono de amarillo.
 
@@ -16,11 +16,11 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 .faq-section {
-    --faq-line: rgba(255, 255, 255, 0.14);
+    --faq-line: rgba(26, 25, 23, 0.14);
     --faq-numw: clamp(2rem, 3vw, 2.6rem);   /* ancho fijo del índice → alinea preguntas */
     --faq-gap: clamp(16px, 2.4vw, 34px);
     position: relative;
-    background-color: #1A1917;              /* DS 2027: tinta (antes claro #EDEDE6) */
+    background-color: #EDEDE6;              /* claro corporativo (opaco, sin silk detrás) */
     color: var(--bg-dark);
     padding: clamp(72px, 10vw, 140px) 0;
 }
@@ -47,7 +47,7 @@
     font-size: var(--fs-eyebrow);
     letter-spacing: var(--ls-eyebrow);
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(26, 25, 23, 0.5);
     margin-bottom: 18px;
 }
 
@@ -68,7 +68,7 @@
     font-weight: 300;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(26, 25, 23, 0.68);
 }
 
 /* ── Lista / acordeón ── */
@@ -103,7 +103,7 @@
     font-family: var(--font-mono);
     font-size: 13px;
     letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(26, 25, 23, 0.4);
     transition: color 0.4s var(--ease-expo);
 }
 
@@ -123,7 +123,7 @@
     width: clamp(18px, 1.6vw, 22px);
     height: clamp(18px, 1.6vw, 22px);
     align-self: center;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(26, 25, 23, 0.55);
     transition: color 0.4s var(--ease-expo);
     transform: translateY(0.15em);          /* nudge fino sobre la 1ª línea */
 }
@@ -188,7 +188,7 @@
     font-weight: 300;
     font-size: var(--fs-body);
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(26, 25, 23, 0.72);
 }
 
 /* ── Scroll reveal (fade in up con stagger) ──

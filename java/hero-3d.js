@@ -336,8 +336,8 @@ document.addEventListener("DOMContentLoaded", () => {
       : [];
 
     // Colores del design system
-    const C_CREMA = '#1A1917';
-    const C_DARK  = '#FFFFFF';
+    const C_CREMA = '#FFFFFF';
+    const C_DARK  = '#1A1917';
     const RGB_WHITE = { r: 1, g: 1, b: 1 };
     const RGB_DARK  = { r: 26/255, g: 25/255, b: 23/255 }; // #1A1917 (tinta DS 2027)
 

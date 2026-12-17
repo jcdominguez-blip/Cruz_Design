@@ -186,8 +186,8 @@
         initSv4Reveal(cols, section, hasGSAP);
 
         // ── Colores corporativos ─────────────────────────────
-        const COL_DEFAULT = new THREE.Color(0x1A1917); // crema
-        const COL_ACTIVE  = new THREE.Color(0x1A1917); // crema (sin amarillo)
+        const COL_DEFAULT = new THREE.Color(0xFFFFFF); // crema
+        const COL_ACTIVE  = new THREE.Color(0xFFFFFF); // crema (sin amarillo)
 
         // ── Factory de geometrías por índice ────────────────
         function createGeometry(idx) {

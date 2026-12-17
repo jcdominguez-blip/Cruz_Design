@@ -31,7 +31,7 @@
     width: 6px;
     height: 6px;
     margin: -3px 0 0 -3px;
-    background: #1A1917;
+    background: #FFFFFF;
   }
 
   /* Tamaño fijo: la contracción sobre interactivos se anima con scale desde
@@ -40,7 +40,7 @@
     width: 38px;
     height: 38px;
     margin: -19px 0 0 -19px;
-    border: 1px solid #1A1917;
+    border: 1px solid #FFFFFF;
     transition: opacity .3s ease;
   }
 
@@ -83,7 +83,7 @@
     font-size: 11px;
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: #1A1917;
+    color: #FFFFFF;
     white-space: nowrap;
     /* estado previo a la animación de entrada */
     opacity: 0;

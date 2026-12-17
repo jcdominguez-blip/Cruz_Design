@@ -3,17 +3,17 @@
    Manifiesto corporativo dark. Design system del sitio:
      · Títulos → var(--font-header) (Geist)  · Cuerpo → var(--font-reading) (IBM Plex Sans)
      · Mono    → var(--font-mono)   (Cofo Sans Mono)
-     · Fondo oscuro corporativo #FFFFFF · texto crema #1A1917 · acento #1A1917
+     · Fondo oscuro corporativo #1A1917 · texto crema #FFFFFF · acento #FFFFFF
    Animaciones (GSAP + ScrollTrigger) en java/about.js. Smooth scroll: Lenis.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .about-page {
-    --a-bg:      #FFFFFF;   /* dark corporativo (equivalente al #121212 del brief) */
-    --a-ink:     #1A1917;   /* crema */
-    --a-ink-soft: rgba(26, 25, 23, 0.7);
-    --a-ink-faint: rgba(26, 25, 23, 0.42);
-    --a-line:    rgba(26, 25, 23, 0.12);
-    --a-accent:  #1A1917;
+    --a-bg:      #1A1917;   /* dark corporativo (equivalente al #121212 del brief) */
+    --a-ink:     #FFFFFF;   /* crema */
+    --a-ink-soft: rgba(255, 255, 255, 0.7);
+    --a-ink-faint: rgba(255, 255, 255, 0.42);
+    --a-line:    rgba(255, 255, 255, 0.12);
+    --a-accent:  #FFFFFF;
     --a-heading: var(--font-header, 'Geist', sans-serif);
     --a-body:    var(--font-reading, 'IBM Plex Sans', sans-serif);
     --a-mono:    var(--font-mono, 'IBM Plex Sans', sans-serif);
@@ -113,7 +113,7 @@ body.about-page {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.32);   /* overlay dark corporativo sutil */
+    background: rgba(26, 25, 23, 0.32);   /* overlay dark corporativo sutil */
     z-index: 1;
     pointer-events: none;
 }
@@ -261,7 +261,7 @@ body.about-page {
     stroke: var(--a-bg);
     stroke-opacity: 1;
     stroke-width: 2px;
-    filter: drop-shadow(0 0 14px rgba(26, 25, 23, 0.45));
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
 }
 
 /* Nombres: contraste según el relleno.
@@ -273,7 +273,7 @@ body.about-page {
     letter-spacing: 0.04em;
     text-anchor: middle;              /* centrado horizontal */
     dominant-baseline: central;       /* centrado vertical sobre su coordenada y */
-    fill: rgba(26, 25, 23, 0.62);
+    fill: rgba(255, 255, 255, 0.62);
     pointer-events: none;
     transition: fill 0.5s var(--a-ease);
 }
@@ -403,7 +403,7 @@ body.about-page {
     overflow: hidden;
     border-radius: 4px;
     margin-bottom: 20px;
-    background: rgba(26, 25, 23, 0.04);
+    background: rgba(255, 255, 255, 0.04);
 }
 .team-photo img {
     width: 100%;

@@ -33,8 +33,8 @@
     var DUR = 1.24;
     var FROM = { rotationX: -15, skewY: 7, transformOrigin: '0% 0%' };   // + yPercent por tipo; la opacidad va en un tween aparte (más corto)
 
-    var DARK = [255, 255, 255];      // #FFFFFF
-    var LIGHT = [26, 25, 23];  // #1A1917
+    var DARK = [26, 25, 23];      // #1A1917
+    var LIGHT = [255, 255, 255];  // #FFFFFF
 
     function boot() {
         var gsap = window.gsap;

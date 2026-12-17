@@ -404,7 +404,7 @@ body.metodo-page {
 
 /* Badge WE sobre fondo oscuro (estado por defecto ya "claro sobre oscuro") */
 .mtd-footer .we-directory-badge { border-color: rgba(255, 255, 255, 0.22); color: var(--crema); }
-.mtd-footer .we-badge-label { color: rgba(255, 255, 255, 0.55); }
+.mtd-footer .we-badge-label { color: rgba(255, 255, 255, 0.6); }
 .mtd-footer .we-badge-title,
 .mtd-footer .we-badge-link { color: var(--crema); }
 .mtd-footer .we-badge-logo { filter: invert(1); }            /* logo WE → blanco */

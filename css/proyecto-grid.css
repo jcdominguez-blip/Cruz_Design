@@ -9,9 +9,9 @@
     --pg-margin: clamp(20px, 5vw, 96px);
     --pg-col-gap: clamp(16px, 2.2vw, 40px);
     --pg-row-gap: clamp(64px, 11vw, 190px);
-    --pg-crema: #1A1917;
-    --pg-mut: rgba(26, 25, 23, 0.56);
-    --pg-line: rgba(26, 25, 23, 0.16);
+    --pg-crema: #FFFFFF;
+    --pg-mut: rgba(255, 255, 255, 0.56);
+    --pg-line: rgba(255, 255, 255, 0.16);
     --pg-ease: cubic-bezier(0.22, 1, 0.36, 1);
     color: var(--pg-crema);
 }
