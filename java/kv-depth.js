@@ -20,11 +20,11 @@
     // grid: ubicarse del lado opuesto al ítem (grilla escalonada) · scale: tamaño
     var HOSTS = [
         { sel: '#featured-works', items: '.pw-item', grid: true, scale: 0.46 },
-        { sel: '#faq', items: '.faq-item', scale: 0.40 },
-        { sel: '.about-team', items: '.team-member', scale: 0.40 },
-        { sel: '.mtd-process', items: '.mtd-step', scale: 0.40 },
-        { sel: '.cs-main', items: '.cs-block', scale: 0.40 },
-        { sel: '.site-footer', items: null, scale: 0.27, maxY: 0.02 }   // footer: arriba, junto al título
+        { sel: '#faq', items: '.faq-item', scale: 0.52 },
+        { sel: '.about-team', items: '.team-member', scale: 0.52 },
+        { sel: '.mtd-process', items: '.mtd-step', scale: 0.52 },
+        { sel: '.cs-main', items: '.cs-block', scale: 0.52 },
+        { sel: '.site-footer', items: null, scale: 0.38, maxY: 0.02 }   // footer: arriba, junto al título
     ];
 
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,12 +53,17 @@
         }
         layer.appendChild(orb);
         host.insertBefore(layer, host.firstChild);
-        this.orb = orb;
+        this.orb = orb; this.layer = layer;
         this.layout();
     }
 
+    // La capa ocupa SIEMPRE el ancho de la pantalla (aunque la sección sea un
+    // contenedor angosto): el círculo solo se corta contra el borde de la pantalla.
     KV.prototype.layout = function () {
-        var W = this.host.getBoundingClientRect().width;
+        var W = document.documentElement.clientWidth;
+        this.layer.style.left = (-this.host.getBoundingClientRect().left) + 'px';
+        this.layer.style.right = 'auto';
+        this.layer.style.width = W + 'px';
         var size = this.size = Math.round(narrow() ? W * 0.8 : Math.min(W * this.cfg.scale, window.innerHeight * 1.05));
         this.orb.style.width = this.orb.style.height = size + 'px';
         var h = size / this.strips.length;
@@ -90,15 +95,15 @@
     };
 
     KV.prototype.targetX = function (i) {
-        var sr = this.host.getBoundingClientRect(), W = sr.width, cx;
+        var W = document.documentElement.clientWidth, cx;
         if (narrow()) cx = (i % 2 ? -0.06 : 1.06) * W;                // asoma desde los bordes
         else if (this.cfg.grid && this.items[i]) {
             var r = this.items[i].getBoundingClientRect();
-            var c = (r.left + r.width / 2 - sr.left) / W;
+            var c = (r.left + r.width / 2) / W;
             if (c > 0.35 && c < 0.65) cx = (i % 2 ? 0.12 : 0.88) * W; // ítem centrado
             else cx = (c < 0.5 ? 0.75 : 0.25) * W;                    // hueco opuesto
         }
-        else cx = (i % 2 ? 0.05 : 0.95) * W;                          // alterna derecha / izquierda, asomando del borde
+        else cx = (i % 2 ? 0.03 : 0.97) * W;                          // alterna derecha / izquierda, al corte de la pantalla
         return cx - this.size / 2;
     };
 

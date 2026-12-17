@@ -1,14 +1,17 @@
 /* ==========================================================================
-   LINK CUT — hover de los links de texto con el lenguaje del key visual
+   LINK CUT — hover de todo link, CTA y card con el lenguaje del key visual
    --------------------------------------------------------------------------
-   Al pasar el cursor, el texto se corta en 3 franjas horizontales (como el
-   círculo del KV): cada franja se desliza hacia la derecha, en cascada, y una
-   copia entra desde la izquierda. Al salir, vuelve al revés.
-     · Solo links de texto sueltos (no imágenes, tarjetas ni links en medio de
-       un párrafo) y solo con mouse (hover real).
-     · El texto original queda una sola vez para lectores de pantalla; las
-       copias son aria-hidden.
-     · Si i18n reescribe el texto, se vuelve a armar.
+   Al pasar el cursor, cada texto del elemento se corta en 3 franjas
+   horizontales (como el círculo del KV): cada franja se desliza hacia la
+   derecha, en cascada, y una copia entra desde la izquierda. Al salir,
+   vuelve al revés.
+     · Alcanza links y botones con texto: menú, footer, CTA, preguntas del FAQ,
+       servicios, idioma… En las cards de proyectos el hover es la card entera
+       (imagen o texto) y se cortan título, etiquetas y bajada, uno tras otro.
+     · Textos de varias líneas: cada línea es un corte.
+     · Se arma recién en el primer hover (así no choca con los reveals ni con
+       i18n); si cambia el idioma o el ancho, se vuelve a armar.
+     · Solo con mouse; respeta "reducir movimiento"; las copias son aria-hidden.
    Estilos: css/ds-2027.css (bloque LINK CUT).
    ========================================================================== */
 (function () {
@@ -18,63 +21,142 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var SKIP = [
-        '.pw-media', '.pw-info', '.whatsapp-fixed', '.navbar-brand > a', '.logo-vectorial',
-        '.award-ribbon', '#award-ribbons', '.sf-badge', '.back-arrow-cta', '.project-item',
-        '.list-row', '.cg-viewswitch', '.skip-link', '#loader', '.kv-logo', '#stat-strip', '[data-no-cut]'
+        '.whatsapp-fixed', '.navbar-brand > a', '.logo-vectorial', '.award-ribbon', '#award-ribbons',
+        '.back-arrow-cta', '.cg-viewswitch', '.skip-link', '#loader', '.kv-logo', '#hero-credit',
+        '#stat-strip', '.pj-close', '.sf-badge', '[data-no-cut]'
     ].join(',');
-    var BLOCK = 'img, svg, video, picture, canvas, iframe, div, p, h1, h2, h3, h4, h5, h6, ul, ol, li, figure, button';
+    var CARD = '.pw-item, .project-item, .list-row';          // el hover es la card entera
+    var NO_TEXT = 'svg, img, video, picture, canvas, iframe, input, select, textarea, ' +
+        '.material-symbols-outlined, .material-icons, [aria-hidden="true"], .sr-only, .visually-hidden, .lk-on';
+    var SPLIT = ':scope > .tr-w, :scope > .sr-word';            // palabras de los reveals
 
-    function eligible(a) {
-        if (a.closest(SKIP)) return false;
-        if (a.querySelector(BLOCK)) return false;
-        var txt = a.textContent.replace(/\s+/g, ' ').trim();
-        if (!txt || txt.length > 48) return false;
-        // Link en medio de un párrafo (con texto alrededor): no.
-        var p = a.parentElement;
-        if (p) {
-            for (var n = p.firstChild; n; n = n.nextSibling) {
-                if (n !== a && n.nodeType === 3 && n.textContent.trim().length > 1) return false;
-            }
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    function ownsText(el) {
+        for (var n = el.firstChild; n; n = n.nextSibling) {
+            if (n.nodeType === 3 && n.textContent.trim()) return true;
         }
-        if (a.getClientRects().length > 1) return false;          // partido en dos líneas
+        return false;
+    }
+
+    // Textos "hoja" de un link: el elemento que tiene el texto propio.
+    function collect(el, out) {
+        if (el.matches(NO_TEXT)) return;
+        if (ownsText(el) || el.querySelector(SPLIT)) { out.push(el); return; }
+        for (var c = el.firstElementChild; c; c = c.nextElementSibling) collect(c, out);
+    }
+
+    function bands(html) {
+        var b = '';
+        for (var i = 1; i <= 3; i++) {
+            b += '<span class="lk-b lk-b' + i + '"' + (i > 1 ? ' aria-hidden="true"' : '') + '>' +
+                '<span class="lk-r">' + html + '<span class="lk-c" aria-hidden="true">' + html + '</span></span></span>';
+        }
+        return b;
+    }
+
+    function lineCount(t) {
+        var r = document.createRange();
+        r.selectNodeContents(t);
+        var tops = [].map.call(r.getClientRects(), function (q) { return q.width > 1 ? q.top : null; })
+            .filter(function (v) { return v !== null; }).sort(function (a, b) { return a - b; });
+        var n = 0, last = -1e9;
+        tops.forEach(function (y) { if (y - last > 4) { n++; last = y; } });
+        return n;
+    }
+
+    function splitLines(t, text) {
+        var words = text.split(' ');
+        t.innerHTML = words.map(function (w) { return '<span class="lk-wm">' + esc(w) + '</span>'; }).join(' ');
+        var out = [], cur = [], top = null;
+        [].forEach.call(t.querySelectorAll('.lk-wm'), function (s, i) {
+            var y = s.offsetTop;
+            if (top !== null && Math.abs(y - top) > 4) { out.push(cur.join(' ')); cur = []; }
+            top = y; cur.push(words[i]);
+        });
+        if (cur.length) out.push(cur.join(' '));
+        return out;
+    }
+
+    function build(t, d) {
+        var text = t.textContent.replace(/\s+/g, ' ').trim();
+        if (!text || t.querySelector('br')) return false;              // saltos forzados: se dejan como están
+        var lines = lineCount(t);
+        if (lines > 1 && getComputedStyle(t).display === 'inline') return false;   // link en medio de un párrafo
+        var html = t.querySelector(SPLIT) ? esc(text) : t.innerHTML.trim();
+        t._lkOrig = t.innerHTML;
+        if (lines > 1) {
+            t.innerHTML = splitLines(t, text).map(function (l, k) {
+                return '<span class="lk-on lk-ln" style="--lk-d:' + (d + k * 0.04).toFixed(3) + 's">' + bands(esc(l)) + '</span>';
+            }).join('');
+        } else {
+            t.innerHTML = '<span class="lk-on" style="--lk-d:' + d.toFixed(3) + 's">' + bands(html) + '</span>';
+        }
+        t._lkBuilt = true;
         return true;
     }
 
-    function build(t) {
-        var html = t.innerHTML;
-        var bands = '';
-        for (var i = 1; i <= 3; i++) {
-            bands += '<span class="lk-b lk-b' + i + '"' + (i > 1 ? ' aria-hidden="true"' : '') + '>' +
-                '<span class="lk-r">' + html + '<span class="lk-c" aria-hidden="true">' + html + '</span></span></span>';
-        }
-        t.innerHTML = bands;
-        t.classList.add('lk-on');
+    // Si otro script (i18n) reescribe el texto, se vuelve a armar en el próximo hover.
+    function watch(t) {
+        if (!t._lkMo) t._lkMo = new MutationObserver(function () { t._lkBuilt = false; t._lkMo.disconnect(); });
+        t._lkMo.observe(t, { childList: true });
     }
 
-    function watch(t) {
-        var mo = new MutationObserver(function () {
-            if (t.querySelector(':scope > .lk-b1')) return;      // ya armado
-            mo.disconnect();
-            t.classList.remove('lk-on');
-            build(t);
-            mo.observe(t, { childList: true });
+    function reset(t) {
+        if (!t._lkBuilt) return;
+        t._lkMo.disconnect();
+        t.innerHTML = t._lkOrig;
+        t._lkBuilt = false;
+    }
+
+    function arm(host) {
+        var fresh = false, d = 0;
+        host._lkT.forEach(function (t) {
+            if (!t.isConnected) return;
+            if (!t._lkBuilt) {
+                if (t._lkMo) t._lkMo.disconnect();
+                if (build(t, d)) { fresh = true; watch(t); }
+            }
+            if (t._lkBuilt) d += 0.04;
         });
-        mo.observe(t, { childList: true });
+        if (fresh) void host.offsetWidth;          // estado inicial calculado → la transición corre
+        host.classList.add('lk-hot');
     }
 
     function init() {
-        document.querySelectorAll('a[href]').forEach(function (a) {
-            if (a.classList.contains('lk-host')) return;
-            if (!eligible(a)) return;
-            // En el menú el texto vive en .nol-txt (el número queda aparte).
-            var t = a.querySelector('.nol-txt') || a;
-            a.classList.add('lk-host');
-            build(t);
-            watch(t);
+        document.querySelectorAll('a[href], button').forEach(function (a) {
+            if (a._lkSeen) return;
+            a._lkSeen = true;
+            if (a.closest(SKIP)) return;                            // (el menú cerrado es aria-hidden: se incluye igual)
+            var ts = [];
+            var nol = a.querySelector('.nol-txt');                  // menú: el número queda quieto
+            if (nol) ts.push(nol); else collect(a, ts);
+            if (!ts.length) return;
+            var host = a.closest(CARD) || a;
+            host._lkT = (host._lkT || []).concat(ts);
+            if (host._lkOn) return;
+            host._lkOn = true;
+            host.classList.add('lk-host');
+            host.addEventListener('pointerenter', function () { arm(host); });
+            host.addEventListener('pointerleave', function () { host.classList.remove('lk-hot'); });
+            host.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) arm(host); });
+            host.addEventListener('focusout', function () { host.classList.remove('lk-hot'); });
         });
     }
 
-    // Antes que el text reveal (que corre en load + 120 ms) y con el footer ya montado.
+    // Al cambiar el ancho cambian los cortes de línea: se desarman y se rearman al pasar el cursor.
+    var rt = 0, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () {
+            if (window.innerWidth === lastW) return;
+            lastW = window.innerWidth;
+            document.querySelectorAll('.lk-host').forEach(function (h) {
+                if (!h.classList.contains('lk-hot')) h._lkT.forEach(reset);
+            });
+        }, 200);
+    });
+
     if (document.readyState === 'complete') init();
     else window.addEventListener('load', init, { once: true });
     window.cruzLinkCut = init;

@@ -295,7 +295,7 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
 a { text-decoration: none; }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LINK CUT (java/link-cut.js) — hover de links: el texto se corta en 3 franjas
+   LINK CUT (java/link-cut.js) — hover de links, CTA y cards: el texto se corta en 3 franjas
    horizontales que se deslizan en cascada; una copia entra desde la izquierda.
    ══════════════════════════════════════════════════════════════════════════ */
 .lk-on {
@@ -316,10 +316,11 @@ a { text-decoration: none; }
     transition: transform 0.62s cubic-bezier(0.7, 0, 0.2, 1);
 }
 .lk-c { position: absolute; top: 0; right: 100%; }
-.lk-b2 .lk-r { transition-delay: 0.05s; }
-.lk-b3 .lk-r { transition-delay: 0.1s; }
-.lk-host:hover .lk-r,
-.lk-host:focus-visible .lk-r { transform: translate3d(100%, 0, 0); }
-/* Al salir, la cascada se invierte (de abajo hacia arriba) */
-.lk-host:not(:hover) .lk-b1 .lk-r { transition-delay: 0.1s; }
-.lk-host:not(:hover) .lk-b3 .lk-r { transition-delay: 0s; }
+.lk-ln { display: block; width: fit-content; max-width: 100%; }   /* textos de varias líneas: cada línea es un corte (al ancho de su texto) */
+/* --lk-d: retraso por texto/línea (JS) → en una card los textos se cortan en cascada */
+.lk-b1 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.1s); }   /* al salir: de abajo hacia arriba */
+.lk-b2 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.05s); }
+.lk-b3 .lk-r { transition-delay: var(--lk-d, 0s); }
+.lk-hot .lk-r { transform: translate3d(100%, 0, 0); }
+.lk-hot .lk-b1 .lk-r { transition-delay: var(--lk-d, 0s); }          /* al entrar: de arriba hacia abajo */
+.lk-hot .lk-b3 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.1s); }
