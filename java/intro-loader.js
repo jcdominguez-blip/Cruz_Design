@@ -223,9 +223,13 @@
         box.classList.add('is-ready');
         if (!gsap) return;
         if (reduce || instant) { gsap.set(strips, { x: 0 }); if (!reduce) breathe(); return; }
-        const off = vw * 0.6;
-        gsap.set(strips, { x: (i) => (i % 2 ? 1 : -1) * off });
-        gsap.to(strips, { x: 0, duration: 1.2, ease: 'expo.out', stagger: { each: 0.035, from: 'center' }, delay: 0.35,
+        // Cada franja arranca FUERA de la pantalla (alternando borde izquierdo /
+        // derecho) y viaja hasta su lugar: el círculo se arma desde los extremos,
+        // nunca aparece de la nada detrás del titular.
+        const r = box.getBoundingClientRect();
+        const fromL = -r.right - 24, fromR = vw - r.left + 24;
+        gsap.set(strips, { x: (i) => (i % 2 ? fromR : fromL) });
+        gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.04, from: 'center' }, delay: 0.35,
                           onComplete: breathe });
 
         function breathe() {
