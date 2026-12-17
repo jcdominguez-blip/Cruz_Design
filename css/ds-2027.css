@@ -242,8 +242,8 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
 #hero-sweep { clip-path: none !important; }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   KV DEPTH (java/kv-depth.js) — key visual desenfocado detrás de
-   "Proyectos destacados": un círculo por proyecto, en el hueco de la grilla.
+   KV DEPTH (java/kv-depth.js) — un solo key visual, nítido, que acompaña el
+   scroll detrás de "Proyectos destacados" y cambia de lado según el proyecto.
    ══════════════════════════════════════════════════════════════════════════ */
 .fw-kv-layer {
     position: absolute;
@@ -254,8 +254,7 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
 }
 .fw-kv-orb {
     position: absolute;
-    filter: blur(22px);           /* desenfoque de fondo → profundidad */
-    opacity: 0.85;
+    left: 0; top: 0;
     will-change: transform;
 }
 .fw-kv-strip {
@@ -264,7 +263,5 @@ html.tr-on .tr-fade.tr-in { opacity: 1; transform: none; }
     width: 100%;
     background-repeat: no-repeat;
     backface-visibility: hidden;
-}
-@media (max-width: 900px) {
-    .fw-kv-orb { filter: blur(16px); opacity: 0.75; }
+    will-change: transform;
 }
