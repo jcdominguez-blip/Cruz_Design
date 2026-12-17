@@ -191,18 +191,19 @@
        titular y después "respira" con cortes suaves cada tanto (solo
        desplazamientos en X; el círculo no se deforma). */
     function makeStrips(container, D, N) {
-        const h = D / N;
         container.style.width = container.style.height = D + 'px';
         container.innerHTML = '';
         const strips = [];
         for (let i = 0; i < N; i++) {
             const s = document.createElement('div');
             s.className = 'kv-strip';
-            s.style.top = (i * h) + 'px';
-            s.style.height = (h + 1) + 'px';
+            // Bordes en píxeles enteros + 2 px de solapamiento: sin líneas finas.
+            const top = Math.round(i * D / N), next = Math.round((i + 1) * D / N);
+            s.style.top = top + 'px';
+            s.style.height = (next - top + (i < N - 1 ? 2 : 0)) + 'px';
             s.style.backgroundImage = `url("${KV_SRC}")`;
             s.style.backgroundSize = `${D}px ${D}px`;
-            s.style.backgroundPosition = `0 ${-i * h}px`;
+            s.style.backgroundPosition = `0 ${-top}px`;
             container.appendChild(s);
             strips.push(s);
         }

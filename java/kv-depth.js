@@ -68,13 +68,17 @@
         this.layer.style.width = W + 'px';
         var size = this.size = Math.round(narrow() ? W * 0.8 : Math.min(W * this.cfg.scale, window.innerHeight * 1.05));
         this.orb.style.width = this.orb.style.height = size + 'px';
-        var h = size / this.strips.length;
+        var n = this.strips.length;
         this.strips.forEach(function (s, k) {
-            s.style.top = (k * h) + 'px';
-            s.style.height = (h + 1) + 'px';                          // +1px: sin rendijas
+            // Bordes en píxeles ENTEROS y 2 px de solapamiento con la franja de
+            // abajo: sin líneas finas en las uniones (antialiasing de bordes con
+            // decimales). Cada franja tapa la unión con la siguiente.
+            var top = Math.round(k * size / n), next = Math.round((k + 1) * size / n);
+            s.style.top = top + 'px';
+            s.style.height = (next - top + (k < n - 1 ? 2 : 0)) + 'px';
             s.style.backgroundImage = 'url(' + SRC + ')';
             s.style.backgroundSize = size + 'px ' + size + 'px';      // cuadrado → no se deforma
-            s.style.backgroundPosition = '0 ' + (-k * h) + 'px';
+            s.style.backgroundPosition = '0 ' + (-top) + 'px';
         });
     };
 
