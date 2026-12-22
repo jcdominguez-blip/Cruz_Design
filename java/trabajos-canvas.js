@@ -33,7 +33,7 @@
               hintDrag: 'drag to explore <em>↔</em>', hintSwipe: 'swipe to explore <em>↔</em>' }
     }[CX_LANG];
 
-    // ── DATOS: 13 proyectos (portada + copy provisto + link al case) ──
+    // ── DATOS: los proyectos (portada + copy provisto + link al case) ──
     var CX_PROJECTS = [
         { num: '16', img: '/img/casos/fleni-kine/fleni-01.webp', href: '/fleni-kine',
           client: 'Fleni Kine',
@@ -50,6 +50,16 @@
           title: 'Sacarle el estrés a los impuestos.',
           desc: 'Marca, branding y estrategia de comunicación para un servicio contable que vive en WhatsApp: velocidad en el trato, seriedad en cada operación.',
           ficha: ['Branding', 'Comunicación', '2026'] },
+        { num: '17', img: '/img/casos/crowdium/crowdium-portada.webp', href: '/crowdium',
+          client: 'Crowdium',
+          title: 'La comunidad líder, a la altura de su escala.',
+          desc: 'Ajuste de marca, estilo de comunicación y web UX/UI para la comunidad de crowdfunding inmobiliario más grande de Latinoamérica.',
+          ficha: ['Marca', 'UX/UI Web', '2026'] },
+        { num: '18', img: '/img/casos/espacio-maisha/maisha-cuaderno.webp', href: '/espacio-maisha',
+          client: 'Espacio Maisha',
+          title: 'Acompañar con calidez y respaldo institucional.',
+          desc: 'Rebranding e identidad visual para una organización dedicada al acompañamiento y la formación en torno a la adopción.',
+          ficha: ['Rebranding', 'Identidad visual', '2026'] },
         { num: '01', img: '/img/cover-tac.webp', href: '/trenescargas',
           client: 'Trenes Argentinos Cargas',
           title: 'Sistematización visual para la mayor red logística nacional.',
@@ -119,6 +129,12 @@
 
     // Traducción EN de los proyectos (title · desc · ficha). Se aplica sobre CX_PROJECTS.
     var CX_PROJECTS_EN = {
+        '17': { title: 'The leading community, living up to its scale.',
+                desc: 'Logo refinement, communication style and UX/UI website for Latin America’s largest real estate crowdfunding community.',
+                ficha: ['Logo', 'UX/UI Web', '2026'] },
+        '18': { title: 'Supporting with warmth and institutional backing.',
+                desc: 'Rebranding and visual identity for an organization dedicated to support and training around adoption.',
+                ficha: ['Rebranding', 'Visual identity', '2026'] },
         '14': { title: 'Financial intelligence without the noise.',
                 desc: 'Logo, branding and UX/UI website for a CNV-regulated investment manager: visual clarity as the case for trust.',
                 ficha: ['Branding', 'UX/UI Web', '2026'] },

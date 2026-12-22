@@ -489,6 +489,36 @@ window.CRUZ_I18N = {
     "p.fleni-kine.f3p": "El sistema arma la comparativa de progreso mes a mes, sin almacenar información sensible del paciente en la aplicación.",
     "p.fleni-kine.h6": "Del consultorio al dato. Cero papel, cero fricción.",
     "p.fleni-kine.t6": "Validado en Fleni Sede Escobar junto al equipo de kinesiología, el prototipo alcanzó un <strong>100% de aceptación</strong> en su flujo de trabajo.",
+    "work.crowdium.desc": "La comunidad de crowdfunding inmobiliario más grande de Latinoamérica, con una marca y una web a la altura de su escala.",
+    "work.maisha.desc": "Calidez y respaldo institucional: una identidad renovada para una tarea profundamente humana.",
+    "tag.commstyle": "Estilo de comunicación",
+    "tag.rebranding": "Rebranding",
+    "proj.lbl.site": "SITIO",
+
+    // Crowdium
+    "p.crowdium.tag": "// PROPTECH & CROWDFUNDING INMOBILIARIO",
+    "p.crowdium.h1": "La comunidad líder, a la altura de su escala.",
+    "p.crowdium.h2": "Menos fricción al momento de invertir.",
+    "p.crowdium.h3": "Datos transparentes en una interfaz ágil.",
+    "p.crowdium.quote": "“Diez años de trayectoria traducidos en una experiencia digital de conversión.”",
+    "p.crowdium.svc": "Ajuste de marca gráfica · Estilo de comunicación · Diseño web UX/UI",
+    "p.crowdium.s1": "inversores registrados en la comunidad",
+    "p.crowdium.s2": "de dólares invertidos",
+    "p.crowdium.s3": "propiedades fondeadas",
+    "p.crowdium.t1": "Crowdium es la comunidad de crowdfunding inmobiliario más grande de Latinoamérica: diez años de operación, más de 205.000 inversores registrados, USD 34 millones invertidos y 157 propiedades fondeadas. Su plataforma permite participar de forma fraccionada en desarrollos inmobiliarios con respaldo fiduciario y gestión completamente digital.",
+    "p.crowdium.t2": "Alcanzar esa escala exige que la interfaz digital y la comunicación diaria no solo informen, sino que reduzcan al mínimo la fricción al momento de invertir. El desafío era afinar una marca con una década de historia, unificar su nuevo universo gráfico de comunicación y rediseñar la experiencia web para que tanto un inversor primerizo como uno recurrente pudiera evaluar proyectos, simular retornos y operar con total confianza.",
+    "p.crowdium.t3": "Intervenimos el ecosistema en tres frentes coordinados: ajustamos técnicamente la marca gráfica para optimizar su presencia digital, definimos el nuevo estilo visual de comunicación para campañas y redes, y diseñamos la arquitectura UX/UI del sitio web. Priorizamos la transparencia de datos (estados de fondeo, simuladores claros, respaldo legal visible) dentro de una interfaz ágil y contemporánea que alinea la trayectoria de Crowdium con el estándar de las plataformas financieras líderes.",
+
+    // Espacio Maisha
+    "p.espacio-maisha.tag": "// ADOPCIÓN, ACOMPAÑAMIENTO & FORMACIÓN",
+    "p.espacio-maisha.h1": "Acompañar con calidez y respaldo institucional.",
+    "p.espacio-maisha.h2": "Una identidad a la altura de su trayectoria.",
+    "p.espacio-maisha.h3": "Un sistema sereno, claro y versátil.",
+    "p.espacio-maisha.quote": "“Acompañamos a quienes cuidan.”",
+    "p.espacio-maisha.svc": "Rebranding · Identidad visual",
+    "p.espacio-maisha.t1": "Espacio Maisha es una organización dedicada al acompañamiento, asesoramiento, supervisión y dictado de cursos de formación en torno a la adopción. Su labor combina contención sensible para las familias con formación rigurosa para profesionales y equipos vinculados a la temática.",
+    "p.espacio-maisha.t2": "Las organizaciones que trabajan sobre vínculos y procesos sensibles suelen caer en dos trampas visuales: estéticas infantiles o excesivamente literales que restan seriedad profesional, o gráficas institucionales frías que generan distancia. Espacio Maisha necesitaba renovar su identidad para reflejar la madurez real de su trayectoria y hablar con naturalidad tanto a familias como a profesionales en formación.",
+    "p.espacio-maisha.t3": "Llevamos adelante un rebranding integral pensado para equilibrar temperatura humana y solidez institucional. Descartamos los lugares comunes visuales del rubro y construimos un sistema de identidad sereno, claro y versátil, capaz de firmar con la misma coherencia un programa de supervisión profesional, un curso de capacitación o una pieza de divulgación en redes sociales.",
     /* @@ES_END@@ — insertar nuevas páginas ANTES de esta línea */
   },
 
@@ -976,6 +1006,36 @@ window.CRUZ_I18N = {
     "p.fleni-kine.f3p": "The system builds the month-over-month progress comparison, without storing sensitive patient data in the app.",
     "p.fleni-kine.h6": "From the practice to the data. Zero paper, zero friction.",
     "p.fleni-kine.t6": "Validated at Fleni’s Escobar campus with the physiotherapy team, the prototype reached <strong>100% acceptance</strong> in their workflow.",
+    "work.crowdium.desc": "Latin America’s largest real estate crowdfunding community, with a brand and website living up to its scale.",
+    "work.maisha.desc": "Warmth and institutional backing: a renewed identity for deeply human work.",
+    "tag.commstyle": "Communication style",
+    "tag.rebranding": "Rebranding",
+    "proj.lbl.site": "WEBSITE",
+
+    // Crowdium
+    "p.crowdium.tag": "// PROPTECH & REAL ESTATE CROWDFUNDING",
+    "p.crowdium.h1": "The leading community, living up to its scale.",
+    "p.crowdium.h2": "Less friction at the moment of investing.",
+    "p.crowdium.h3": "Transparent data in an agile interface.",
+    "p.crowdium.quote": "“Ten years of track record turned into a conversion-driven digital experience.”",
+    "p.crowdium.svc": "Logo refinement · Communication style · UX/UI web design",
+    "p.crowdium.s1": "registered investors in the community",
+    "p.crowdium.s2": "US dollars invested",
+    "p.crowdium.s3": "funded properties",
+    "p.crowdium.t1": "Crowdium is the largest real estate crowdfunding community in Latin America: ten years in operation, over 205,000 registered investors, USD 34 million invested and 157 funded properties. Its platform enables fractional participation in real estate developments, with trust-backed security and fully digital management.",
+    "p.crowdium.t2": "Reaching that scale requires the digital interface and day-to-day communication not only to inform, but to keep friction to a minimum at the moment of investing. The challenge was to refine a brand with a decade of history, unify its new visual communication universe and redesign the web experience so that both first-time and returning investors could evaluate projects, simulate returns and invest with complete confidence.",
+    "p.crowdium.t3": "We worked on the ecosystem on three coordinated fronts: we technically refined the logo to optimize its digital presence, defined the new visual communication style for campaigns and social media, and designed the UX/UI architecture of the website. We prioritized data transparency (funding status, clear simulators, visible legal backing) within an agile, contemporary interface that aligns Crowdium’s track record with the standard of leading financial platforms.",
+
+    // Espacio Maisha
+    "p.espacio-maisha.tag": "// ADOPTION, SUPPORT & TRAINING",
+    "p.espacio-maisha.h1": "Supporting with warmth and institutional backing.",
+    "p.espacio-maisha.h2": "An identity that matches its track record.",
+    "p.espacio-maisha.h3": "A calm, clear and versatile system.",
+    "p.espacio-maisha.quote": "“We support those who care.”",
+    "p.espacio-maisha.svc": "Rebranding · Visual identity",
+    "p.espacio-maisha.t1": "Espacio Maisha is an organization dedicated to support, counseling, supervision and training courses around adoption. Its work combines sensitive care for families with rigorous training for professionals and teams working in the field.",
+    "p.espacio-maisha.t2": "Organizations working with relationships and sensitive processes often fall into two visual traps: childish or overly literal aesthetics that undermine professional credibility, or cold institutional graphics that create distance. Espacio Maisha needed to renew its identity to reflect the real maturity of its track record and speak naturally to both families and professionals in training.",
+    "p.espacio-maisha.t3": "We carried out a comprehensive rebranding designed to balance human warmth with institutional solidity. We set aside the visual clichés of the field and built a calm, clear and versatile identity system, able to sign a professional supervision program, a training course or a social media piece with the same consistency.",
     /* @@EN_END@@ — insertar nuevas páginas ANTES de esta línea */
   }
 };

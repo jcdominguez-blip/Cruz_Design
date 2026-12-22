@@ -180,6 +180,8 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
 [data-brand="crd"]   .pw-card { --card: #0D1713; --on: #FFFFFF; }
 [data-brand="sc"]    .pw-card { --card: #71BB73; --on: #1A1917; }
 [data-brand="rovex"] .pw-card { --card: #FC5512; --on: #1A1917; }
+[data-brand="crowdium"] .pw-card { --card: #0D16C4; --on: #FFFFFF; }
+[data-brand="maisha"] .pw-card { --card: #8846FE; --on: #FFFFFF; }
 [data-brand="suuam"] .pw-card { --card: #0A67FA; --on: #FFFFFF; }
 
 .pw-copy {
@@ -229,6 +231,7 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
     .pw-card { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; min-height: 76svh; }
     .pw-media-box { order: -1; transform-origin: 50% 0; }
     .pw-media-box--tall { justify-self: stretch; aspect-ratio: auto; }
+    [data-brand="maisha"] .pw-video { object-fit: contain; }   /* la marca entra entera; el fondo es del mismo violeta */
     .pw-copy { gap: 18px; padding: 22px 20px 24px; }
     .featured .pw-name { font-size: clamp(2rem, 9.4vw, 4rem); }
     .featured .pw-desc { font-size: 1rem; line-height: 1.4; }

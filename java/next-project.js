@@ -14,6 +14,8 @@
         { slug: 'fleni-kine',        name: 'Fleni Kine',               img: '/img/casos/fleni-kine/fleni-01.webp' },
         { slug: 'crd',               name: 'CRD Capital',              img: '/img/casos/crd/crd-papeleria.webp' },
         { slug: 'monotributo-facil', name: 'Monotributo Fácil',        img: '/img/casos/monotributo-facil/mf-portada.webp' },
+        { slug: 'crowdium',          name: 'Crowdium',                 img: '/img/casos/crowdium/crowdium-portada.webp' },
+        { slug: 'espacio-maisha',    name: 'Espacio Maisha',           img: '/img/casos/espacio-maisha/maisha-cuaderno.webp' },
         { slug: 'sc',                name: 'San Cristóbal',            img: '/img/cover-sc.webp' },
         { slug: 'rovex',             name: 'Rovex',                    img: '/img/rovex-index.webp' },
         { slug: 'suuam',             name: 'SUUAM',                    img: '/img/cover-suuam.webp' },
