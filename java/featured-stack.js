@@ -7,8 +7,8 @@
    queda atrás retrocede y se apaga.
      · Es un solo elemento con clip-path: nada se duplica ni se deforma.
      · Los videos se cargan al acercarse y solo corre el de la card visible.
-     · data-seamless: el panel toma el color exacto del video (se lee de un
-       cuadro) para que no se note dónde termina uno y empieza el otro.
+     · data-seamless: el panel tiene el color de fondo del video y el borde se
+       disuelve (css/home-2027.css), así no se nota dónde termina uno.
    Sin GSAP o con "reducir movimiento": cards enteras, una debajo de la otra.
    ========================================================================== */
 (function () {
@@ -28,22 +28,6 @@
         else v.pause();
     }
 
-    // Color exacto del video para el panel (esquina superior izquierda).
-    function matchColor(i) {
-        if (!cards[i].hasAttribute('data-seamless')) return;
-        try {
-            var c = document.createElement('canvas'); c.width = c.height = 1;
-            var x = c.getContext('2d');
-            x.drawImage(videos[i], 4, 4, 4, 4, 0, 0, 1, 1);
-            var d = x.getImageData(0, 0, 1, 1).data;
-            cards[i].style.setProperty('--card', 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')');
-        } catch (e) { /* queda el color del CSS */ }
-    }
-
-    videos.forEach(function (v, i) {
-        if (!v) return;
-        v.addEventListener('loadeddata', function () { matchColor(i); }, { once: true });
-    });
     if ('IntersectionObserver' in window) {
         var near = new IntersectionObserver(function (es) {
             es.forEach(function (e) {

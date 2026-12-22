@@ -176,10 +176,10 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
 }
 [data-brand="tac"]   .pw-card { --card: #FFFFFF; --on: #1A1917; }
 [data-brand="fleni"] .pw-card { --card: #0E3FC0; --on: #FFFFFF; }
-[data-brand="mf"]    .pw-card { --card: #F07405; --on: #1A1917; }
+[data-brand="mf"]    .pw-card { --card: #FF7B01; --on: #1A1917; }
 [data-brand="crd"]   .pw-card { --card: #0D1713; --on: #FFFFFF; }
 [data-brand="sc"]    .pw-card { --card: #71BB73; --on: #1A1917; }
-[data-brand="rovex"] .pw-card { --card: #EB4615; --on: #1A1917; }
+[data-brand="rovex"] .pw-card { --card: #FC5512; --on: #1A1917; }
 [data-brand="suuam"] .pw-card { --card: #0A67FA; --on: #FFFFFF; }
 
 .pw-copy {

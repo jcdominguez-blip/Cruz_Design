@@ -1,14 +1,18 @@
 // Cloudflare Workers (static assets) — publica la web estática que arma
-// scripts/build-cloudflare.sh en dist/. Sin código de servidor: todo se sirve
-// como archivo estático (gratis y sin límite de visitas).
+// scripts/build-cloudflare.sh en dist/. Todo se sirve como archivo estático
+// (gratis y sin límite de visitas), salvo /video/*, que pasa por una función
+// mínima para que Safari pueda reproducir (gratis hasta 100.000 pedidos por día).
 // _redirects y _headers dentro de dist/ se aplican igual que en Pages.
 // El nombre tiene que coincidir con el del Worker creado en el panel.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "cruzestudio",
   "compatibility_date": "2026-12-16",
+  "main": "./worker/video-range.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"],
     "not_found_handling": "404-page"
   }
 }
