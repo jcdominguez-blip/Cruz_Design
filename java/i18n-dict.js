@@ -35,10 +35,13 @@ window.CRUZ_I18N = {
     'hero.s2.l2': 'estrategia para que',
     'hero.s2.l3': 'tu marca <span class="hl">compita</span>.',
     // Hero estático 2026 (titular único + bajada)
-    'hero.title.l1': 'Estudio de branding y comunicación.',
-    'hero.title.l2': 'Integramos diseño y estrategia para',
-    'hero.title.l3': 'potenciar marcas.',
-    'hero.lead': 'Transformamos y desarrollamos marcas para las empresas que construyen el futuro de la industria, la tecnología, la cultura y la innovación.',
+    'hero.title': 'Damos forma a las ideas.',
+    'hero.lead': 'Somos un estudio creativo independiente de diseño, comunicación y producto digital. Trabajamos cerca de nuestros clientes, pensando y creando a la par. Exploramos ideas, probamos caminos y transformamos conceptos en identidades que puedan crecer, adaptarse y vivir en el mundo real.',
+    'manifesto.l1': 'Pensamos a la par.',
+    'manifesto.l2': 'Diseñamos con método.',
+    'manifesto.l3': 'Construimos en código propio.',
+    'manifesto.l4': 'Hacemos que tu marca',
+    'manifesto.l5': 'deje de parecerse al resto.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICk EN LA ESFERA]',
 
@@ -218,7 +221,7 @@ window.CRUZ_I18N = {
 
     /* ═══ CONTACTO (resto reutiliza contact.*) ═══ */
     'contacto.meta.title': 'Contacto — Estudio de branding en Buenos Aires | Cruz Estudio',
-    'contacto.meta.desc': 'Escribinos por WhatsApp o email y contanos tu proyecto de branding, identidad corporativa, señalética o producto digital.',
+    'contacto.meta.desc': 'Escribinos y contanos tu proyecto de branding, identidad corporativa, señalética o producto digital.',
     'trab.meta.desc': 'Portfolio de Cruz Estudio: branding, identidad corporativa, señalética y producto digital para Trenes Argentinos Cargas, Fleni, CRD Capital y más.',
     'contact.title.br': 'Hablemos de tu<br>próximo proyecto.',
 
@@ -519,10 +522,13 @@ window.CRUZ_I18N = {
     'hero.s2.l2': 'strategy so your',
     'hero.s2.l3': 'brand can <span class="hl">compete</span>.',
     // Static hero 2026 (single headline + lead)
-    'hero.title.l1': 'A branding and communication studio.',
-    'hero.title.l2': 'We integrate design and strategy',
-    'hero.title.l3': 'to power brands.',
-    'hero.lead': 'We transform and develop brands for the companies building the future of industry, technology, culture and innovation.',
+    'hero.title': 'We give shape to ideas.',
+    'hero.lead': 'We are an independent creative studio working in design, communication and digital product. We stay close to our clients, thinking and creating side by side. We explore ideas, try out paths and turn concepts into identities that can grow, adapt and live in the real world.',
+    'manifesto.l1': 'We think side by side.',
+    'manifesto.l2': 'We design with method.',
+    'manifesto.l3': 'We build in our own code.',
+    'manifesto.l4': 'We make your brand',
+    'manifesto.l5': 'stop looking like the rest.',
     'award.we.ribbon': 'Website of the day',
     'hero.hint': '[CLICK THE SPHERE]',
 
@@ -702,7 +708,7 @@ window.CRUZ_I18N = {
 
     /* ═══ CONTACT (rest reuses contact.*) ═══ */
     'contacto.meta.title': 'Contact — Branding studio in Buenos Aires | Cruz Estudio',
-    'contacto.meta.desc': 'Message us on WhatsApp or email and tell us about your branding, corporate identity, wayfinding or digital product project.',
+    'contacto.meta.desc': 'Write to us and tell us about your branding, corporate identity, wayfinding or digital product project.',
     'trab.meta.desc': 'Cruz Estudio portfolio: branding, corporate identity, wayfinding and digital product for Trenes Argentinos Cargas, Fleni, CRD Capital and more.',
     'contact.title.br': "Let's talk about<br>your next project.",
 

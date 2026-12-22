@@ -21,7 +21,6 @@
     // sel: sección · items: elementos que marcan el cambio de lado ·
     // grid: ubicarse del lado opuesto al ítem (grilla escalonada) · scale: tamaño
     var HOSTS = [
-        { sel: '#featured-works', items: '.pw-item', grid: true, scale: 0.46 },
         { sel: '#faq', items: '.faq-item', scale: 0.52 },
         { sel: '.about-team', items: '.team-member', scale: 0.52 },
         { sel: '.mtd-process', items: '.mtd-step', scale: 0.52 },

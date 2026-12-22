@@ -2,7 +2,7 @@
    TEXT REVEAL 2027 — todos los textos de las secciones entran al scrollear
    --------------------------------------------------------------------------
    Un solo gesto para todo el sitio (el mismo de los titulares de la home):
-     · TITULARES (≥ 26px)  palabra por palabra dentro de una máscara.
+     · TITULARES (≥ 26px)  letra por letra, desde la máscara de su palabra.
      · TEXTO (p, li, …)    línea por línea dentro de una máscara.
      · RÓTULOS chicos      fundido corto con 8px de subida.
    Reglas:
@@ -30,10 +30,10 @@
     var EXCLUDE = [
         'nav', '.navbar-modern', '.nav-overlay', 'footer', '.site-footer',
         '#loader', '.kv-logo', '#hero-text', '#stat-strip', '#hero-credit', '#award-ribbons', '#we-side-tag',
-        '#proj-overlay', '.proj-overlay', '.whatsapp-fixed', '.lang-switch',
+        '#proj-overlay', '.proj-overlay', '.lang-switch',
         // reveals existentes (home pcmp, casos, line-reveal, split-reveal, reveal-headers, scroll-text, studio)
         '[data-rh]', '[data-split]', '[data-scroll-text]', '[data-scroll-text-section]',
-        '.studio-text-container', '.studio-reveal-line',
+        '.studio-section', '.featured .pw-card',
         '.section-display-title', '.trusted-title', '.faq-title', '.sva-sub', '.faq-sub', '.proceso-lead',
         '.contact-section .mono-label', '.site-content-wrapper .mono-tag',
         '.display-title', '.projv2-hero-title', '.pg-h', '.pg-quote', '.gretel-hero',
@@ -60,7 +60,7 @@
 
     // Envuelve cada palabra en máscara (.tr-w) + interior animable (.tr-i),
     // conservando el markup inline (a, strong, em, br…).
-    function splitWords(el) {
+    function splitWords(el, byChar) {
         var words = [];
         var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
         var texts = [], t;
@@ -72,8 +72,11 @@
                 if (!p) return;
                 if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
                 var w = document.createElement('span'); w.className = 'tr-w';
-                var i = document.createElement('span'); i.className = 'tr-i'; i.textContent = p;
-                w.appendChild(i); frag.appendChild(w); words.push(i);
+                (byChar ? Array.from(p) : [p]).forEach(function (c) {
+                    var i = document.createElement('span'); i.className = 'tr-i'; i.textContent = c;
+                    w.appendChild(i); words.push(i);
+                });
+                frag.appendChild(w);
             });
             node.parentNode.replaceChild(frag, node);
         });
@@ -87,7 +90,7 @@
             var top = w.parentNode.offsetTop;
             if (lastTop === null || Math.abs(top - lastTop) > 4) { line++; idxInLine = 0; lastTop = top; lineTops.push(top); }
             var d = mode === 'words'
-                ? Math.min(line * 0.09 + idxInLine * 0.028, 0.75)
+                ? Math.min(line * 0.1 + idxInLine * 0.016, 1.1)
                 : Math.min(line * 0.075, 0.6);
             w.style.setProperty('--d', d.toFixed(3) + 's');
             idxInLine++;
@@ -127,7 +130,7 @@
                     requestAnimationFrame(function () { el.classList.add('tr-in'); });
                 });
             });
-        }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+        }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
 
         var vh = window.innerHeight;
         candidates.forEach(function (el) {
@@ -142,8 +145,13 @@
                 el.classList.add('tr-fade');
             } else {
                 var mode = size >= 26 ? 'words' : 'lines';
-                var words = splitWords(el);
+                // Letra por letra solo en titulares sin links adentro; el lector de
+                // pantalla lee el texto entero (aria-label), no las letras.
+                var byChar = mode === 'words' && /^H[1-6]$/.test(el.tagName) && !el.querySelector('a, button');
+                if (byChar) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+                var words = splitWords(el, byChar);
                 if (!words.length) return;
+                if (byChar) [].forEach.call(el.children, function (c) { c.setAttribute('aria-hidden', 'true'); });
                 el.classList.add('tr', 'tr-' + mode);
                 schedule(el, words, mode);
             }

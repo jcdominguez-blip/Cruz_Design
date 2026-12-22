@@ -5,33 +5,16 @@
    · FONDO   · un solo color de fondo compartido que hace tween (≈0.8s, salida
                rápida) entre secciones: cambia cuando la sección siguiente cruza
                el 60% del viewport (y vuelve al subir).
-   · TITULAR · palabra por palabra dentro de una máscara:
-               opacity 0 · translate(0,115%) · rotateX(-15deg) · skewY(7deg)
-               (origen 0 0) → natural. Rápido al principio, cola larga (~1.2s).
-   · LÍNEAS  · bajadas/párrafos línea por línea: igual pero desde 125%.
-   · LETRAS  · rótulos chicos (mono-tag) letra por letra, mismo gesto.
+   · TITULAR · letra por letra: cada una sube desde abajo de la máscara de su
+               palabra, derecha (sin giro ni fundido), con salida rápida y
+               cola larga.
+   · LÍNEAS  · bajadas/párrafos línea por línea, mismo gesto.
    · COMPON. · opacity 0 · translateY(40px) → 0 (cards, ítems de formulario).
    · NAV     · se esconde al bajar (translateY -150%) y vuelve al subir.
    Sin GSAP o con reduced-motion: todo visible y estático.
    ============================================================================ */
 (function () {
     'use strict';
-
-    // Curva medida (palabras de titular): 58% a 100ms, 93% a 300ms, cola ~1.2s.
-    var PTS = [[0, 0], [0.027, 0.254], [0.082, 0.58], [0.136, 0.765], [0.189, 0.87], [0.243, 0.932],
-        [0.298, 0.966], [0.352, 0.984], [0.405, 0.9934], [0.46, 0.9974], [0.512, 0.9991],
-        [0.567, 0.99971], [0.62, 0.99995], [1, 1]];
-    function pcmpEase(t) {
-        for (var i = 1; i < PTS.length; i++) {
-            if (t <= PTS[i][0]) {
-                var a = PTS[i - 1], b = PTS[i];
-                return a[1] + (b[1] - a[1]) * ((t - a[0]) / (b[0] - a[0]));
-            }
-        }
-        return 1;
-    }
-    var DUR = 1.24;
-    var FROM = { rotationX: -15, skewY: 7, transformOrigin: '0% 0%' };   // + yPercent por tipo; la opacidad va en un tween aparte (más corto)
 
     var DARK = [26, 25, 23];      // #1A1917
     var LIGHT = [255, 255, 255];  // #FFFFFF
@@ -50,17 +33,13 @@
         initNav(gsap);
 
         document.fonts.ready.then(function () {
-            // 1) Titulares: palabra por palabra.
+            // 1) Titulares: letra por letra.
             document.querySelectorAll('.section-display-title, .trusted-title, .faq-title').forEach(function (el) {
-                reveal(el, 'words', 115, 0.035);
+                reveal(el, 'chars', 130, 0.018, 1.5);
             });
             // 2) Bajadas: línea por línea.
-            document.querySelectorAll('.sva-sub, .faq-sub, .proceso-lead, .contact-section .mono-label').forEach(function (el) {
-                reveal(el, 'lines', 125, 0.1);
-            });
-            // 3) Rótulos chicos: letra por letra.
-            document.querySelectorAll('.site-content-wrapper .mono-tag:not([data-rise-item])').forEach(function (el) {
-                reveal(el, 'chars', 115, 0.012);
+            document.querySelectorAll('.sva-sub, .faq-sub, .proceso-lead, .contact-section .mono-label, .site-content-wrapper .mono-tag:not([data-rise-item])').forEach(function (el) {
+                reveal(el, 'lines', 115, 0.09, 1.4);
             });
             ScrollTrigger.refresh();
         });
@@ -77,23 +56,35 @@
             if (mag.length) gsap.from(mag, { autoAlpha: 0, duration: 1, ease: 'power3.out', delay: plain.length * 0.08, scrollTrigger: Object.assign({}, st) });
         });
 
-        function reveal(el, type, from, stagger) {
-            var st = { trigger: el, start: 'top 85%', once: true };
+        // En la home el fondo cambia de color al entrar cada sección: el texto
+        // espera a que su sección mande (is-bg-active) para no pasar invisible.
+        function whenBgActive(el, fn) {
+            var sec = el.closest('.site-content-wrapper > section[data-theme]');
+            if (!sec || sec.classList.contains('is-bg-active')) { fn(); return; }
+            var tm, mo = new MutationObserver(function () { if (sec.classList.contains('is-bg-active')) go(); });
+            function go() { mo.disconnect(); clearTimeout(tm); fn(); }
+            mo.observe(sec, { attributes: true, attributeFilter: ['class'] });
+            tm = setTimeout(go, 1200);
+        }
+
+        function reveal(el, type, from, stagger, dur) {
             if (!hasSplit) {
-                gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: st });
+                gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
                 return;
             }
+            var played = false;
             SplitText.create(el, {
                 type: type === 'chars' ? 'words,chars' : type,
                 mask: type === 'chars' ? 'words' : type,
+                wordsClass: 'spw', linesClass: 'spl',
                 autoSplit: true,
                 onSplit: function (self) {
-                    var targets = self[type];
-                    var vars = Object.assign({}, FROM, { yPercent: from });
-                    var tl = gsap.timeline({ scrollTrigger: st });
-                    tl.from(targets, Object.assign({}, vars, { duration: DUR, ease: pcmpEase, stagger: stagger }), 0)
-                      .from(targets, { autoAlpha: 0, duration: 0.5, ease: 'power2.out', stagger: stagger }, 0);
-                    return tl;
+                    if (played) return;                       // al re-cortar (cambio de ancho) ya queda visible
+                    var tw = gsap.from(self[type], { yPercent: from, duration: dur, ease: 'expo.out', stagger: stagger, paused: true });
+                    ScrollTrigger.create({
+                        trigger: el, start: 'top 92%', once: true,
+                        onEnter: function () { whenBgActive(el, function () { played = true; tw.play(); }); }
+                    });
                 }
             });
         }

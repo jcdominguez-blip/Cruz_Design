@@ -12,6 +12,9 @@
  * Sigue midiendo un momento después del scroll, porque algunos fondos cambian
  * de color con transición (home).
  *
+ * Videos de Vimeo: el navegador no deja leer sus píxeles, así que mientras hay uno
+ * detrás la navbar se invierte sola contra la imagen (body.nav-blend).
+ *
  * Override: body[data-nav-force="light|dark"] manda sobre ambos (lo usa el hero,
  * cuyo fondo es una capa sin pointer-events que no se puede muestrear).
  */
@@ -100,6 +103,13 @@
             return sum / points.length > THRESHOLD;
         }
 
+        var vimeo = document.querySelector('.hero-visual .vimeo-wrapper');
+        function overVimeo() {
+            if (!vimeo) return false;
+            var r = vimeo.getBoundingClientRect(), b = nav.getBoundingClientRect();
+            return r.top < b.bottom && r.bottom > b.top + b.height / 2 && document.elementsFromPoint(innerWidth / 2, b.top + b.height / 2).indexOf(vimeo) > -1;
+        }
+
         function recompute() {
             var forced = body.getAttribute('data-nav-force');
             if (forced) {
@@ -107,6 +117,9 @@
                 body.classList.toggle('nav-logo-light', forced === 'light');
                 return;
             }
+            var blend = overVimeo();
+            body.classList.toggle('nav-blend', blend);
+            if (blend) { body.classList.remove('nav-light', 'nav-logo-light'); return; }
             var l = isLight(logo, [0.15, 0.5, 0.85]);
             if (l !== null) body.classList.toggle('nav-logo-light', l);
             var t = isLight(toggle, [0.5]);

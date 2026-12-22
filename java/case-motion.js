@@ -4,10 +4,11 @@
    GSAP 3.13 + ScrollTrigger + SplitText.
 
    · Hero: el display-title sube línea por línea (máscara) + tagline.
-   · Titulares de sección (.pg-h) y cita: líneas con máscara al entrar.
+   · Titulares de sección (.pg-h): letra por letra desde la máscara de cada
+     palabra (mismo gesto que el resto de la web). Cita: por líneas.
    · Cuerpo, listas, ficha y epígrafes: suben con fundido, escalonados.
-   · Figuras (pares, anchas, ilustraciones): se abren desde abajo (clip) y la
-     imagen se asienta (scale 1.12 → 1).
+   · Figuras (pares, anchas, ilustraciones): llegan cortadas en franjas que
+     encastran, como el key visual, y la imagen se asienta (scale 1.12 → 1).
    · Bandas full-bleed: arrancan dentro de los márgenes y se expanden a todo el
      ancho atadas al scroll (+ parallax suave de la imagen).
    Sin GSAP o con reduced-motion: todo visible y estático.
@@ -31,11 +32,38 @@
         function lines(el, vars) {
             if (!hasSplit) return gsap.from(el, Object.assign({ y: 40, autoAlpha: 0, duration: 1, ease: EXPO }, vars));
             return SplitText.create(el, {
-                type: 'lines', mask: 'lines', autoSplit: true,
+                type: 'lines', mask: 'lines', linesClass: 'spl', autoSplit: true,
                 onSplit: function (self) {
                     return gsap.from(self.lines, Object.assign({ yPercent: 110, duration: 1.15, stagger: 0.08, ease: EXPO }, vars));
                 }
             });
+        }
+
+        // Letra por letra (titulares de sección)
+        function chars(el, vars) {
+            if (!hasSplit) return lines(el, vars);
+            return SplitText.create(el, {
+                type: 'words,chars', mask: 'words', wordsClass: 'spw', autoSplit: true,
+                onSplit: function (self) {
+                    return gsap.from(self.chars, Object.assign({ yPercent: 130, duration: 1.5, stagger: 0.016, ease: EXPO }, vars));
+                }
+            });
+        }
+
+        // Imagen cortada en franjas: cada una entra desde un lado y encastra.
+        var B = 7;
+        function bands(p) {
+            if (p >= 1) return 'none';
+            var right = [], left = [];
+            for (var i = 0; i < B; i++) {
+                var t = Math.max(0, Math.min(1, (p - i * 0.06) / (1 - 0.06 * (B - 1))));
+                var gap = 100 * Math.pow(1 - t, 4);
+                var y0 = (i * 100 / B).toFixed(3) + '%', y1 = ((i + 1) * 100 / B).toFixed(3) + '%';
+                var x1 = (i % 2 ? 100 - gap : 100).toFixed(2) + '%', x0 = (i % 2 ? 0 : gap).toFixed(2) + '%';
+                right.push(x1 + ' ' + y0, x1 + ' ' + y1);
+                left.unshift(x0 + ' ' + y1, x0 + ' ' + y0);
+            }
+            return 'polygon(' + right.concat(left).join(',') + ')';
         }
 
         // 0) Hero: la imagen contra-desplaza mientras la página cae (medido en
@@ -57,7 +85,7 @@
 
             // 2) Titulares de sección + cita
             root.querySelectorAll('.pg-h, .pg-quote blockquote').forEach(function (h) {
-                lines(h, { scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+                (h.matches('.pg-h') ? chars : lines)(h, { scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
             });
         });
 
@@ -88,13 +116,15 @@
             });
         }
 
-        // 4) Figuras: apertura desde abajo + imagen que se asienta
+        // 4) Figuras: franjas que encastran + imagen que se asienta
         ScrollTrigger.batch(root.querySelectorAll('.pg-fig, .pg-illus'), {
             start: 'top 88%', once: true,
             onEnter: function (els) {
-                gsap.fromTo(els, { clipPath: 'inset(100% 0% 0% 0%)' },
-                    { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, stagger: 0.12, ease: EXPO, clearProps: 'clipPath' });
                 els.forEach(function (fig, i) {
+                    var o = { p: 0 };
+                    gsap.to(o, { p: 1, duration: 1.5, delay: i * 0.14, ease: 'none',
+                        onUpdate: function () { fig.style.clipPath = bands(o.p); },
+                        onComplete: function () { fig.style.clipPath = ''; } });
                     var m = fig.querySelector('img, video');
                     if (m) gsap.fromTo(m, { scale: 1.12 }, { scale: 1, duration: 1.6, delay: i * 0.12, ease: EXPO, clearProps: 'transform' });
                 });
@@ -102,7 +132,7 @@
         });
         // Estado inicial sin parpadeo para las figuras que todavía no entraron.
         root.querySelectorAll('.pg-fig, .pg-illus').forEach(function (f) {
-            if (f.getBoundingClientRect().top > innerHeight * 0.88) f.style.clipPath = 'inset(100% 0% 0% 0%)';
+            if (f.getBoundingClientRect().top > innerHeight * 0.88) f.style.clipPath = bands(0);
         });
 
         // 5) Bandas full-bleed: de márgenes a todo el ancho con el scroll

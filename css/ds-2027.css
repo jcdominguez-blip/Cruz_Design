@@ -41,6 +41,11 @@
     --crema:   var(--paper);
 }
 
+/* Sin barra de scroll: el canal quedaba como una franja negra en el borde
+   derecho, justo donde el key visual tiene que llegar al corte. */
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; }
+
 ::selection { background: var(--ink); color: var(--paper); }
 
 /* ── Display y H1: Geist Bold ─────────────────────────────────────────── */
@@ -207,27 +212,28 @@ body.hero-cream .context-link                 { color: var(--ink-soft) !importan
 
 /* ══════════════════════════════════════════════════════════════════════════
    TEXT REVEAL 2027 (java/text-reveal-2027.js) — los textos entran al scrollear
-   Mismo gesto que los titulares de la home (pcmp): cada palabra sube desde
-   abajo de su máscara con un leve giro que se endereza; cola larga y suave.
+   Mismo gesto en toda la web: cada letra (titulares) o línea (textos) sube
+   derecha desde abajo de su máscara, rápido al principio y con cola larga.
    html.tr-on solo existe si el script corre → sin JS todo queda visible.
    ══════════════════════════════════════════════════════════════════════════ */
 html.tr-on .tr-w {
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding-bottom: 0.12em;      /* que no se corten los descendentes */
-    margin-bottom: -0.12em;
+    padding-bottom: 0.18em;      /* que no se corten los descendentes */
+    margin-bottom: -0.18em;
 }
 html.tr-on .tr .tr-i {
     display: inline-block;
     transform-origin: 0% 0%;
-    opacity: 0;
-    transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
-                opacity 0.5s ease var(--d, 0s);
+    transform: translate3d(0, 130%, 0);
+    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
 }
-html.tr-on .tr-lines .tr-i { transform: translate3d(0, 125%, 0) rotateX(-15deg) skewY(7deg); }
-html.tr-on .tr-words .tr-i { transform: translate3d(0, 115%, 0) rotateX(-15deg) skewY(7deg); }
-html.tr-on .tr.tr-in .tr-i { transform: none; opacity: 1; }
+html.tr-on .tr.tr-in .tr-i { transform: none; }
+
+/* Máscaras de SplitText (home y casos): aire para los descendentes */
+.spw-mask { padding-bottom: 0.18em; margin-bottom: -0.18em; }
+.spl-mask { padding-bottom: 0.2em;  margin-bottom: -0.2em; }
 
 /* Rótulos chicos: fundido corto con 8px de subida */
 html.tr-on .tr-fade {
@@ -330,3 +336,25 @@ a { text-decoration: none; }
    ══════════════════════════════════════════════════════════════════════════ */
 .cx-dot, .cx-ring, .cx-scroll { display: none !important; }
 .footer-global, body, .crosshair { cursor: auto; }   /* style.css ponía cruz (crosshair) */
+
+/* ── NAVBAR EN CELULAR ────────────────────────────────────────────────────
+   La marca y el menú a plomo con los textos (mismo margen de 20px). */
+@media (max-width: 760px) {
+    .navbar-brand.navbar-modern { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+/* Sobre fondos claros (footer de los casos) la barra oscura quedaba como una
+   franja gris: ahí el navbar va sin fondo, como en el resto de la web. */
+html.nav-solid body.project-page.nav-light .navbar-brand.navbar-modern {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+
+/* Navbar sobre un video de Vimeo (java/nav-contrast.js): blanco en modo
+   "diferencia" → negro sobre claro, blanco sobre oscuro, siempre legible. */
+body.nav-blend .navbar-modern,
+html.nav-solid body.project-page.nav-blend .navbar-brand.navbar-modern {
+    mix-blend-mode: difference;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}

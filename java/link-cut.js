@@ -9,6 +9,7 @@
        servicios, idioma… En las cards de proyectos el hover es la card entera
        (imagen o texto) y se cortan título, etiquetas y bajada, uno tras otro.
      · Textos de varias líneas: cada línea es un corte.
+     · [data-cut]: el mismo efecto en textos que no son links (la frase de la home).
      · Se arma recién en el primer hover (así no choca con los reveals ni con
        i18n); si cambia el idioma o el ancho, se vuelve a armar.
      · Solo con mouse; respeta "reducir movimiento"; las copias son aria-hidden.
@@ -21,7 +22,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var SKIP = [
-        '.whatsapp-fixed', '.navbar-brand > a', '.logo-vectorial', '.award-ribbon', '#award-ribbons',
+        '.navbar-brand > a', '.logo-vectorial', '.award-ribbon', '#award-ribbons',
         '.back-arrow-cta', '.cg-viewswitch', '.skip-link', '#loader', '.kv-logo', '#hero-credit',
         '#stat-strip', '.pj-close', '.sf-badge', '[data-no-cut]'
     ].join(',');
@@ -124,7 +125,7 @@
     }
 
     function init() {
-        document.querySelectorAll('a[href], button').forEach(function (a) {
+        document.querySelectorAll('a[href], button, [data-cut]').forEach(function (a) {
             if (a._lkSeen) return;
             a._lkSeen = true;
             if (a.closest(SKIP)) return;                            // (el menú cerrado es aria-hidden: se incluye igual)

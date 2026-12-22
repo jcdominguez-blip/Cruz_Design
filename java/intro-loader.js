@@ -15,7 +15,7 @@
    Contrato con el resto del sitio (igual que el loader anterior):
      · loader.js llama a window.cruzIntroExit(done) cuando "termina la carga";
        acá esperamos a la secuencia antes de llamar a done().
-     · Se emite 'cruz:intro-exit' al arrancar el paso 5 (hero-3d.js lo escucha).
+     · Se emite 'cruz:intro-exit' al arrancar el paso 5 (hero-2027.js lo escucha).
    ========================================================================== */
 (function () {
     'use strict';
@@ -36,7 +36,7 @@
         if (heroStarted) return;
         heroStarted = true;
         if (loader) loader.classList.add('hidden');
-        root.classList.remove('is-intro');            // nav, badges, WhatsApp entran
+        root.classList.remove('is-intro');            // nav y reconocimientos entran
         window.dispatchEvent(new Event('cruz:intro-exit'));
         heroKV(false);
         if (pendingDone) { const d = pendingDone; pendingDone = null; d(); }
@@ -218,20 +218,32 @@
         heroKVStarted = true;
         const vw = window.innerWidth, vh = window.innerHeight;
         const narrow = vw <= 1100;                       // mismo corte que ds-2027.css
-        const D = Math.round(narrow ? Math.min(vw * 0.58, vh * 0.32) : Math.min(vw * 0.42, vh * 0.84));
-        const N = narrow ? 12 : 16;
+        // Enorme: el círculo visible mide un poco más que el alto de la pantalla y
+        // sale por el borde derecho y por abajo (posición: css/home-2027.css).
+        const D = Math.round((narrow ? Math.min(vw * 1.02, vh * 0.52) : Math.min(vh * 1.03, vw * 0.62)) / VIS);
+        const N = narrow ? 14 : 22;
         const strips = makeStrips(box, D, N);
         box.classList.add('is-ready');
         if (!gsap) return;
-        if (reduce || instant) { gsap.set(strips, { x: 0 }); if (!reduce) breathe(); return; }
+        if (reduce) { gsap.set(strips, { x: 0 }); return; }
         // Cada franja arranca FUERA de la pantalla (alternando borde izquierdo /
         // derecho) y viaja hasta su lugar: el círculo se arma desde los extremos,
         // nunca aparece de la nada detrás del titular.
         const r = box.getBoundingClientRect();
         const fromL = -r.right - 24, fromR = vw - r.left + 24;
         gsap.set(strips, { x: (i) => (i % 2 ? fromR : fromL) });
-        gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.04, from: 'center' }, delay: 0.35,
-                          onComplete: breathe });
+        // Sale recién cuando la imagen está lista: si no, aparecería de golpe.
+        let armed = false;
+        const arm = () => {
+            if (armed) return;
+            armed = true;
+            gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.04, from: 'center' },
+                              delay: instant ? 0.1 : 0.35, onComplete: breathe });
+        };
+        const pic = new Image();
+        pic.onload = pic.onerror = arm;
+        pic.src = KV_SRC;
+        setTimeout(arm, 2500);
 
         // "Respira": cada tanto el círculo se desarma en tres cortes y se vuelve a
         // armar. Cada vez lo hace al revés que la anterior (espejo), así nunca
@@ -244,9 +256,9 @@
                 dir = -dir;
                 const tl = gsap.timeline({ delay: first ? 2.5 : 3.2, onComplete: cycle });
                 first = false;
-                tl.to(strips.slice(0, third),        { x: -D * 0.12 * d, duration: 0.7, ease: 'power3.inOut' }, 0)
-                  .to(strips.slice(third, N - third), { x:  D * 0.08 * d, duration: 0.7, ease: 'power3.inOut' }, 0.06)
-                  .to(strips.slice(N - third),        { x: -D * 0.04 * d, duration: 0.7, ease: 'power3.inOut' }, 0.12)
+                tl.to(strips.slice(0, third),        { x: -D * 0.075 * d, duration: 0.7, ease: 'power3.inOut' }, 0)
+                  .to(strips.slice(third, N - third), { x:  D * 0.05 * d, duration: 0.7, ease: 'power3.inOut' }, 0.06)
+                  .to(strips.slice(N - third),        { x: -D * 0.03 * d, duration: 0.7, ease: 'power3.inOut' }, 0.12)
                   .to(strips, { x: 0, duration: 0.9, ease: 'expo.inOut', stagger: { each: 0.02, from: d > 0 ? 'edges' : 'center' } }, 1.6);
                 loop = tl;
                 if (document.body.classList.contains('hero-covered')) tl.pause();
