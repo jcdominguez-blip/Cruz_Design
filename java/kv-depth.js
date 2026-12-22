@@ -9,9 +9,9 @@
        sección cada franja cae desde arriba y se apila (la de abajo primero).
      · ACOMPAÑA EL SCROLL: se mantiene a la altura del centro de la pantalla
        (con un leve retraso, natural) mientras dura la sección.
-     · CAMBIA DE LUGAR: según el elemento que está en pantalla (o cada ~una
-       pantalla de scroll) pasa de un lado al otro; las franjas viajan en
-       cascada (cortes que se deslizan uno tras otro).
+     · NO TAPA LA LECTURA: vive sobre el borde derecho, fuera de la columna de
+       texto. Según el elemento que está en pantalla (o cada ~una pantalla de
+       scroll) sale o entra un poco; las franjas viajan en cascada.
    El círculo NUNCA se deforma: las franjas solo se desplazan.
    Estilos: css/ds-2027.css (bloque KV DEPTH).
    ========================================================================== */
@@ -19,13 +19,13 @@
     'use strict';
 
     // sel: sección · items: elementos que marcan el cambio de lado ·
-    // grid: ubicarse del lado opuesto al ítem (grilla escalonada) · scale: tamaño
+    // scale: tamaño · cx: centro del círculo en anchos de pantalla (1 = borde derecho)
     var HOSTS = [
-        { sel: '#faq', items: '.faq-item', scale: 0.52 },
-        { sel: '.about-team', items: '.team-member', scale: 0.52 },
-        { sel: '.mtd-process', items: '.mtd-step', scale: 0.52 },
-        { sel: '.cs-main', items: '.cs-block', scale: 0.52 },
-        { sel: '.site-footer', items: null, scale: 0.38, maxY: 0.02 }   // footer: arriba, junto al título
+        { sel: '#faq', items: '.faq-item', scale: 0.52, cx: 0.98 },
+        { sel: '.about-team', items: '.team-member', scale: 0.4, cx: 1.07 },
+        { sel: '.mtd-process', items: '.mtd-step', scale: 0.52, cx: 0.98 },
+        { sel: '.cs-main', items: '.cs-block', scale: 0.38, cx: 1.07 },
+        { sel: '.site-footer', items: null, scale: 0.38, cx: 0.97, maxY: 0.02 }   // footer: arriba, junto al título
     ];
 
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,16 +100,9 @@
     };
 
     KV.prototype.targetX = function (i) {
-        var W = document.documentElement.clientWidth, cx;
-        if (narrow()) cx = (i % 2 ? -0.06 : 1.06) * W;                // asoma desde los bordes
-        else if (this.cfg.grid && this.items[i]) {
-            var r = this.items[i].getBoundingClientRect();
-            var c = (r.left + r.width / 2) / W;
-            if (c > 0.35 && c < 0.65) cx = (i % 2 ? 0.12 : 0.88) * W; // ítem centrado
-            else cx = (c < 0.5 ? 0.75 : 0.25) * W;                    // hueco opuesto
-        }
-        else cx = (i % 2 ? 0.03 : 0.97) * W;                          // alterna derecha / izquierda, al corte de la pantalla
-        return cx - this.size / 2;
+        var W = document.documentElement.clientWidth;
+        var cx = (narrow() ? 1.2 : this.cfg.cx) + (i % 2 ? 0.05 : 0);   // siempre llega al corte de la pantalla
+        return cx * W - this.size / 2;
     };
 
     KV.prototype.targetY = function () {

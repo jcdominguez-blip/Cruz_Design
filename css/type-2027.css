@@ -1,0 +1,222 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   CRUZ ESTUDIO ® — SISTEMA TIPOGRÁFICO 2027
+   Se carga ÚLTIMA en todas las páginas y es la ÚNICA fuente de tamaños.
+   Un texto nuevo se suma a uno de estos 8 niveles; no se inventan medidas.
+
+   Nivel      Desktop (1440)  Celular  Familia         Uso
+   ─────────  ──────────────  ───────  ──────────────  ─────────────────────────
+   display        115            48    Geist 700       apertura de página, cierre, cifras
+   title           81            36    Geist 700       titular de sección
+   heading         58            28    Geist 700       nombre: proyecto, servicio, paso
+   subhead         29            20    Geist 500       pregunta, subtítulo, fila de lista
+   lead            20            18    Plex Sans 400   bajada (una por sección)
+   body            17            16    Plex Sans 400   lectura
+   small           14            14    Plex Sans 500   etiquetas, botones, notas
+   label           12.5          12    Plex Sans 500   rótulo en mayúsculas (mínimo: 12px)
+
+   Proporción entre niveles de título: √2 (1,41) en desktop y 4/3 en celular.
+   Los títulos también miran el alto de la pantalla: en notebooks bajas achican
+   todos juntos y la jerarquía no cambia.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --fs-display: clamp(3rem,     min(8vw, 15vh),      10rem);
+    --fs-title:   clamp(2.25rem,  min(5.66vw, 10.6vh), 7rem);
+    --fs-heading: clamp(1.75rem,  min(4vw, 7.5vh),     5rem);
+    --fs-subhead: clamp(1.25rem,  2vw,                 2.375rem);
+    --fs-lead:    clamp(1.125rem, 1.42vw,              1.625rem);
+    --fs-body:    clamp(1rem,     1.18vw,              1.25rem);
+    --fs-small:   clamp(0.875rem, 1vw,                 1.0625rem);
+    --fs-label:   clamp(0.75rem,  0.87vw,              0.9375rem);
+
+    /* Nombres viejos → niveles nuevos (reglas que todavía los usan) */
+    --fs-h1: var(--fs-display);  --fs-h2: var(--fs-title);  --fs-h3: var(--fs-subhead);
+    --fs-body-lg: var(--fs-lead);  --fs-mono: var(--fs-label);  --fs-eyebrow: var(--fs-label);
+
+    /* Tono de lectura: 1 principal (color pleno) · 2 lectura · 3 apoyo */
+    --on-dark-2:  rgba(255, 255, 255, 0.76);
+    --on-dark-3:  rgba(255, 255, 255, 0.6);
+    --on-light-2: rgba(26, 25, 23, 0.76);
+    --on-light-3: rgba(26, 25, 23, 0.66);
+}
+
+/* ── 1 · DISPLAY ──────────────────────────────────────────────────────── */
+#hero-text h1.hero-statement, #hero-text .hs-inner,
+.featured .fw-title,
+.sf-line,
+.nav-overlay-links a,
+.mtd-hero-title, .cs-title, .about-hero-title, body.contacto-page #contact .contact-display, .privacy-title, .e404 h1,
+.gretel-hero .display-title, .gretel-hero .display-title .spl, .np-title,
+.pg-stat-n,
+.is-scene .mtd-step-num {
+    font-family: var(--font-header) !important;
+    font-weight: 700 !important;
+    font-size: var(--fs-display) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.045em !important;
+}
+
+/* ── 2 · TITLE ────────────────────────────────────────────────────────── */
+#services .section-display-title, #proceso .section-display-title, #faq .faq-title, #contact .section-display-title,
+.mf-text,
+.mtd-cta-title, .is-scene .mtd-step-title,
+.golden-section-title, .about-team-title,
+.pg-h {
+    font-family: var(--font-header) !important;
+    font-weight: 700 !important;
+    font-size: var(--fs-title) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.042em !important;
+}
+.mf-text { line-height: 1.12 !important; }
+
+/* ── 3 · HEADING ──────────────────────────────────────────────────────── */
+.featured .pw-name,
+#services .sva-num, #services .sva-name,
+#proceso .pstep-name,
+.pg-quote blockquote, .pg-quote blockquote .spl,
+.cs-slider-amount, .cs-modal-title, #csModalTitle {
+    font-family: var(--font-header) !important;
+    font-weight: 700 !important;
+    font-size: var(--fs-heading) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.036em !important;
+}
+.pg-quote blockquote, .pg-quote blockquote .spl { font-weight: 500 !important; line-height: 1.12 !important; }   /* cita: misma medida, voz más liviana */
+
+/* ── 4 · SUBHEAD ──────────────────────────────────────────────────────── */
+.faq-q-text, .trusted-title,
+.golden-title,
+.project-name, .l-name, .cg-info-title h2,
+.privacy-content h3,
+.contact-section .mono-tag, .form-sistematizado .mono-tag, .cs-block .mono-tag, .mtd-legend {
+    font-family: var(--font-header) !important;
+    font-weight: 500 !important;
+    font-size: var(--fs-subhead) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.022em !important;
+    text-transform: none !important;
+}
+
+/* ── 5 · LEAD ─────────────────────────────────────────────────────────── */
+#hero-text .hero-lead,
+#services .sva-sub, .proceso-lead, #faq .faq-sub,
+.mtd-hero-lead, .cs-lead, .about-hero-sub, .about-hero-sub .reveal-text, .about-origin-lead, .intro-text, .e404 .lead,
+.pstep-lead, .pg-list h4, .member-name, .cs-aside-mail,
+.input-container input, .input-container textarea, .mtd-input input {
+    font-family: var(--font-reading) !important;
+    font-weight: 400 !important;
+    font-size: var(--fs-lead) !important;
+    line-height: 1.5 !important;
+    letter-spacing: -0.004em !important;
+}
+.pstep-lead, .pg-list h4, .member-name { font-family: var(--font-header) !important; font-weight: 500 !important; line-height: 1.3 !important; letter-spacing: -0.012em !important; }
+.input-container label, .mtd-input label { font-family: var(--font-reading) !important; font-weight: 400 !important; font-size: var(--fs-lead); letter-spacing: 0; }
+
+/* ── 6 · BODY ─────────────────────────────────────────────────────────── */
+.sva-desc, .pstep-desc, .faq-a-inner p, .pidx-name,
+.is-scene .mtd-step-desc, .mtd-step-desc,
+.golden-desc, .about-origin-sec,
+.pg-body, .pg-list p, .pg-meta .m-v, .m-link,
+.reference-block > p, .cs-hint, .cs-check-text, .cs-aside-reassure, .cs-aside-value, .cs-modal-body,
+.privacy-content p,
+.sf-col a:not(.sf-badge), .sf-col p, .pw-viewall,
+.featured .pw-desc {
+    font-family: var(--font-reading) !important;
+    font-weight: 400 !important;
+    font-size: var(--fs-body) !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+}
+.pidx-name, .pw-viewall, .pg-meta .m-v, .m-link { font-weight: 500 !important; line-height: 1.4 !important; }
+
+/* ── 7 · SMALL ────────────────────────────────────────────────────────── */
+.featured .pw-cat, .mtd-tags li, .is-scene .mtd-tags li, .tag-outline,
+.chip-box, .mtd-chip span, .cs-under-budget,
+.cta-text, .ux-submit-btn .cta-text, .mtd-submit, .mtd-submit-txt, .cs-modal-home, .cs-modal-close,
+.view-btn, .cg-switch-button, .cg-sound, .cg-sound-label, .cg-pct, .cg-info-link,
+.l-cat, .l-year, .l-link,
+.pstep-tags, .pg-stat-l, .pg-cap, .pg-band-cap, .pg-illus figcaption,
+.cs-note, .cs-required, .cs-slider-cur, .cs-slider-end, .cg-desc-line, .cg-info-ficha,
+.member-role, .member-links a, .team-member a,
+.sf-badge, .sf-badge span:not([class*=material]), .sf-legal, .sf-legal-left, .sf-legal a, .nof-mail, .nof-loc {
+    font-family: var(--font-reading) !important;
+    font-size: var(--fs-small) !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+.featured .pw-cat, .mtd-tags li, .is-scene .mtd-tags li, .tag-outline,
+.chip-box, .mtd-chip span, .cs-under-budget, .view-btn, .view-btn.active { font-weight: 500 !important; line-height: 1.2 !important; }
+.cta-text, .ux-submit-btn .cta-text, .mtd-submit, .mtd-submit-txt { font-weight: 600 !important; line-height: 1.2 !important; }
+
+/* ── 8 · LABEL ────────────────────────────────────────────────────────── */
+.sf-col-title, .pg-meta .m-k, .pg-kicker, .np-cue, .e404 .code,
+.all-projects-title, .cg-info-client, .cg-info-client span, .cs-aside-label, .lang-opt, .we-ribbon-text,
+.input-container input:focus + label, .input-container input:not(:placeholder-shown) + label,
+.input-container textarea:focus + label, .input-container textarea:not(:placeholder-shown) + label,
+.mtd-input input:focus + label, .mtd-input input:not(:placeholder-shown) + label {
+    font-family: var(--font-reading) !important;
+    font-weight: 500 !important;
+    font-size: var(--fs-label) !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+.we-ribbon-text { line-height: 1 !important; letter-spacing: 0.02em !important; text-transform: none !important; }
+
+/* ══ TONO DE LECTURA ══════════════════════════════════════════════════════ */
+.proceso-lead, .pstep-desc, .golden-desc, .about-origin-sec, .cs-lead, .cs-hint, .cs-aside-reassure,
+.pg-body, .pg-list p, .privacy-content p, .reference-block > p, .cs-modal-body { color: var(--on-dark-2) !important; }
+.pstep-tags, .pg-stat-l, .pg-meta .m-k, .pg-kicker, .cs-note, .cs-required, .cs-slider-end, .cs-slider-cur,
+.cs-aside-label, .member-role, .l-cat, .l-year,
+.consulta-page .input-container label, .contact-section .input-container label { color: var(--on-dark-3) !important; }
+#services .sva-sub, #faq .faq-sub, .sva-desc, .faq-a-inner p, .mtd-hero-lead { color: var(--on-light-2) !important; }
+.sf-col-title, .sf-col p, .sf-legal, .sf-legal a, .mtd-input label { color: var(--on-light-3) !important; opacity: 1; }
+#services .sva-num { color: rgba(26, 25, 23, 0.5); }
+.pidx-item { color: rgba(255, 255, 255, 0.5); }
+.pidx-item.is-past { color: rgba(255, 255, 255, 0.5); }
+.pidx-item.is-active { color: #FFFFFF; }
+.pg-body strong { color: #FFFFFF; font-weight: 600; }
+
+/* ══ RITMO: ajustes de caja que acompañan a la escala ═════════════════════ */
+#hero-text h1.hero-statement { max-width: 7.6em; }
+.golden-label, .cg-info-num { display: none !important; }         /* sin numeritos: la jerarquía la da el tamaño */
+#proceso .section-display-title { max-width: 11em; }
+#proceso .pstep { grid-template-columns: minmax(0, 1fr); }
+.faq-q { grid-template-columns: minmax(0, 1fr) auto; }
+.faq-section { --faq-numw: 0px !important; }
+.nav-overlay-links a { line-height: 1.08 !important; }
+
+.chip-box, .mtd-chip span { padding: 0.85em 1.6em; }
+.tag-outline { padding: 0.5em 1.05em 0.54em; }
+.contact-section .mono-tag, .form-sistematizado .mono-tag, .cs-block .mono-tag, .mtd-legend { color: inherit; margin-bottom: clamp(18px, 1.8vw, 28px); max-width: 24em; text-wrap: balance; }
+.contact-section .mono-tag, .form-sistematizado .mono-tag, .cs-block .mono-tag { color: #FFFFFF; }
+.mtd-legend { color: var(--ink); }
+.cs-hint { margin: -8px 0 22px; }
+
+/* Estudio: nombres de los anillos (unidades del SVG, ≈ nivel small en pantalla) */
+.ring-name, .ring-name--center { font-size: 12.5px; font-weight: 500; letter-spacing: 0; }
+
+/* Estudio: el titular usa toda la columna; el cuerpo guarda su ancho de lectura */
+.golden-text-wrapper { max-width: none; }
+.golden-section-title { text-wrap: balance; }
+.golden-state { max-width: 34em; }
+
+/* Proyectos (lista): todo apoyado en la misma línea de base */
+.list-row { align-items: baseline; }
+
+.pg-quote blockquote { max-width: 22ch; text-wrap: balance; }
+.cs-required { opacity: 1 !important; }
+
+/* Proyectos: el selector de vistas se retira al llegar al footer */
+.cg-viewswitch { transition: opacity 0.3s ease; }
+body.at-footer .cg-viewswitch { opacity: 0; pointer-events: none; }
+
+/* Casos: sin filetes de adorno (regla del sistema) */
+.pg-stats, .pg-stat, .pg-list, .pg-list li, .pg-list > * { border-color: transparent !important; }
+
+/* Política de privacidad: mismo margen y ancho de lectura que el resto */
+.privacy-title { margin-bottom: clamp(36px, 4vw, 64px); }
+.privacy-content { max-width: 44em; }
+.privacy-content h3 { color: #FFFFFF !important; margin: clamp(32px, 3vw, 48px) 0 10px; }
+.privacy-content strong { color: #FFFFFF; font-weight: 600; }

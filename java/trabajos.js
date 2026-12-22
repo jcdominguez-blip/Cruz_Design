@@ -37,6 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // casos, sin repeticiones y con preview al hover. EXPLORAR queda a un click.
     setView('list');
 
+    // Al llegar al footer el selector se retira (no tapa el título de cierre).
+    const foot = document.querySelector('.site-footer, footer');
+    if (foot && 'IntersectionObserver' in window) {
+        new IntersectionObserver(e => document.body.classList.toggle('at-footer', e[0].isIntersecting),
+            { rootMargin: '0px 0px -72% 0px' }).observe(foot);
+    }
+
     /* ---------- 2. MENÚ HAMBURGUESA (match index) ---------- */
     const menuToggle = document.getElementById('mobile-menu');
     const navLinks   = document.getElementById('nav-links');

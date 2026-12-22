@@ -27,9 +27,9 @@
     })();
     // Micro-copy de la galería según idioma.
     var CX_UI = {
-        es: { clientPre: '[ CLIENTE: ', clientPost: ' ]', soundOn: 'SÍ', soundOff: 'NO',
+        es: { clientPre: '[ CLIENTE: ', clientPost: ' ]', soundOn: 'sí', soundOff: 'no',
               hintDrag: 'arrastrá para explorar <em>↔</em>', hintSwipe: 'deslizá para explorar <em>↔</em>' },
-        en: { clientPre: '[ CLIENT: ', clientPost: ' ]', soundOn: 'ON', soundOff: 'OFF',
+        en: { clientPre: '[ CLIENT: ', clientPost: ' ]', soundOn: 'on', soundOff: 'off',
               hintDrag: 'drag to explore <em>↔</em>', hintSwipe: 'swipe to explore <em>↔</em>' }
     }[CX_LANG];
 

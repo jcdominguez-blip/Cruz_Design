@@ -36,9 +36,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="/java/page-loader.js?v=34"></script>
     <!-- i18n: defer al final del head → corre antes que los scripts defer del body -->
-    <script defer src="/java/i18n-dict.js?v=8"></script>
+    <script defer src="/java/i18n-dict.js?v=9"></script>
     <script defer src="/java/i18n.js?v=1"></script>
-    <link rel="stylesheet" href="/css/ds-2027.css?v=17">
+    <link rel="stylesheet" href="/css/ds-2027.css?v=18">
+    <link rel="stylesheet" href="/css/type-2027.css?v=1">
 </head>
 <body class="consulta-page">
 
@@ -68,10 +69,10 @@
     <div class="nav-overlay-bg"></div>
     <div class="nav-overlay-inner">
         <ul class="nav-overlay-links">
-            <li><a href="/trabajos"><span class="nol-idx">01</span><span class="nol-txt" data-i18n="nav.projects">Proyectos</span></a></li>
-            <li><a href="/metodologia"><span class="nol-idx">02</span><span class="nol-txt" data-i18n="nav.methodology">Metodología</span></a></li>
-            <li><a href="/about"><span class="nol-idx">03</span><span class="nol-txt" data-i18n="nav.studio">Estudio</span></a></li>
-            <li><a href="/consulta"><span class="nol-idx">04</span><span class="nol-txt" data-i18n="nav.quote">Presupuesto</span></a></li>
+            <li><a href="/trabajos"><span class="nol-txt" data-i18n="nav.projects">Proyectos</span></a></li>
+            <li><a href="/metodologia"><span class="nol-txt" data-i18n="nav.methodology">Metodología</span></a></li>
+            <li><a href="/about"><span class="nol-txt" data-i18n="nav.studio">Estudio</span></a></li>
+            <li><a href="/consulta"><span class="nol-txt" data-i18n="nav.quote">Presupuesto</span></a></li>
         </ul>
         <div class="nav-overlay-foot">
             <a href="mailto:estudiocruzdesign@gmail.com" class="nof-mail">estudiocruzdesign@gmail.com</a>
@@ -99,7 +100,7 @@
 
         <!-- 01 · Identidad — nombre + rol + email -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q1.label">[01] — ¿CÓMO TE LLAMÁS Y CUÁL ES TU ROL?</span>
+            <span class="mono-tag" data-i18n="consulta.q1.label">¿Cómo te llamás y cuál es tu rol?</span>
             <div class="cs-fields">
                 <div class="input-container">
                     <input type="text" name="Nombre y apellido" id="csNombre" placeholder=" " required>
@@ -118,7 +119,7 @@
 
         <!-- 02 · Nombre de la empresa / proyecto -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q2.label">[02] — ¿CUÁL ES EL NOMBRE DE TU EMPRESA O PROYECTO?</span>
+            <span class="mono-tag" data-i18n="consulta.q2.label">¿Cuál es el nombre de tu empresa o proyecto?</span>
             <div class="input-container">
                 <input type="text" name="Empresa o proyecto" id="csEmpresa" placeholder=" " required>
                 <label for="csEmpresa" data-i18n="consulta.q2.field">El nombre de mi empresa es…</label>
@@ -127,7 +128,7 @@
 
         <!-- 03 · Desafío / mensaje abierto (movido antes de las áreas) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q3.label">[03] — CONTANOS BREVEMENTE, ¿QUÉ DESAFÍOS ESTÁN BUSCANDO RESOLVER?</span>
+            <span class="mono-tag" data-i18n="consulta.q3.label">Contanos brevemente, ¿qué desafíos están buscando resolver?</span>
             <div class="input-container">
                 <textarea name="Desafío a resolver" id="csMensaje" rows="3" placeholder=" " required></textarea>
                 <label for="csMensaje" data-i18n="consulta.q3.field">Busco resolver…</label>
@@ -136,7 +137,7 @@
 
         <!-- 04 · Áreas / servicios (selección múltiple) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" id="csQ4" data-i18n="consulta.q4.label">[04] — ¿EN QUÉ ÁREAS ESTÁS BUSCANDO QUE TRABAJEMOS?</span>
+            <span class="mono-tag" id="csQ4" data-i18n="consulta.q4.label">¿En qué áreas estás buscando que trabajemos?</span>
             <p class="cs-hint" data-i18n="consulta.q4.hint">Podés marcar más de una.</p>
             <div class="services-grid" role="group" aria-labelledby="csQ4">
                 <label class="service-chip"><input type="checkbox" name="Servicios" value="Diseño de marca gráfica"><span class="chip-box" data-i18n="consulta.q4.o1">Diseño de marca gráfica</span></label>
@@ -151,7 +152,7 @@
 
         <!-- 05 · Mercado -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q5.label">[05] — ¿DÓNDE JUEGA TU MARCA?</span>
+            <span class="mono-tag" data-i18n="consulta.q5.label">¿Dónde juega tu marca?</span>
             <p class="cs-hint" data-i18n="consulta.q5.hint">¿En qué mercado vendés hoy?</p>
             <div class="services-grid" role="radiogroup">
                 <label class="service-chip"><input type="radio" name="País de venta" value="Argentina" required><span class="chip-box" data-i18n="consulta.q5.o1">Argentina</span></label>
@@ -163,7 +164,7 @@
 
         <!-- 06 · Enlaces web/RRSS (opcional) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q6.label">[06] — TU PRESENCIA DIGITAL</span>
+            <span class="mono-tag" data-i18n="consulta.q6.label">Tu presencia digital</span>
             <div class="input-container">
                 <input type="text" name="Web y RRSS" id="csEnlaces" placeholder=" ">
                 <label for="csEnlaces" data-i18n="consulta.q6.field">Compartinos el enlace a tu web y redes (si ya tenés)</label>
@@ -172,7 +173,7 @@
 
         <!-- 07 · Estrategia previa (opcional) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q7.label">[07] — ¿VENÍS TRABAJANDO TU MARCA?</span>
+            <span class="mono-tag" data-i18n="consulta.q7.label">¿Venís trabajando tu marca?</span>
             <div class="input-container">
                 <input type="text" name="Estrategia de marca previa" id="csEstrategia" placeholder=" ">
                 <label for="csEstrategia" data-i18n="consulta.q7.field">¿Ya implementaste alguna estrategia de marca? Contanos brevemente</label>
@@ -181,7 +182,7 @@
 
         <!-- 08 · Agencia previa (opcional) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q8.label">[08] — ¿TRABAJASTE ANTES CON UN ESTUDIO O PROFESIONAL?</span>
+            <span class="mono-tag" data-i18n="consulta.q8.label">¿Trabajaste antes con un estudio o profesional?</span>
             <div class="services-grid" role="radiogroup">
                 <label class="service-chip"><input type="radio" name="Trabajó con agencia" value="Sí"><span class="chip-box" data-i18n="consulta.q8.o1">Sí</span></label>
                 <label class="service-chip"><input type="radio" name="Trabajó con agencia" value="No"><span class="chip-box" data-i18n="consulta.q8.o2">No</span></label>
@@ -190,7 +191,7 @@
 
         <!-- 09 · Presupuesto (slider) -->
         <div class="cs-block gsap-reveal">
-            <span class="mono-tag" data-i18n="consulta.q9.label">[09] — PRESUPUESTO</span>
+            <span class="mono-tag" data-i18n="consulta.q9.label">Presupuesto</span>
             <p class="cs-hint" data-i18n="consulta.q9.hint">Para no darte soluciones genéricas, ¿qué rango de inversión tienen estimado?</p>
 
             <div class="cs-slider" data-cs-slider>
@@ -230,7 +231,7 @@
         <div class="cs-actions gsap-reveal">
             <p class="cs-error" id="csError" role="alert" aria-live="assertive" hidden></p>
             <button type="submit" class="cta-submit ux-submit-btn" id="csSubmit">
-                <span class="cta-text" data-i18n="consulta.submit">ENVIAR CONSULTA</span>
+                <span class="cta-text" data-i18n="consulta.submit">Enviar consulta</span>
                 <span class="material-symbols-outlined">north_east</span>
             </button>
             <p class="cs-required mono-label" data-i18n="consulta.required">* Los campos con asterisco son obligatorios. El resto, si lo tenés a mano.</p>
@@ -271,8 +272,8 @@
         <h2 class="cs-modal-title" id="csModalTitle" data-i18n="consulta.modal.title">¡Gracias! Recibimos tu consulta.</h2>
         <p class="cs-modal-body" data-i18n="consulta.modal.body">Tu mensaje llegó a nuestro equipo. Nos pondremos en contacto a la brevedad para coordinar una primera charla.</p>
         <div class="cs-modal-actions">
-            <a href="/" class="cs-modal-home" data-i18n="consulta.modal.home">VOLVER AL INICIO</a>
-            <button type="button" class="cs-modal-close" data-cs-close data-i18n="consulta.modal.close">CERRAR</button>
+            <a href="/" class="cs-modal-home" data-i18n="consulta.modal.home">Volver al inicio</a>
+            <button type="button" class="cs-modal-close" data-cs-close data-i18n="consulta.modal.close">Cerrar</button>
         </div>
     </div>
 </div>
@@ -313,7 +314,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
 
-<script defer src="/java/nav-menu.js?v=40"></script>
+<script defer src="/java/nav-menu.js?v=41"></script>
 <script defer src="/java/nav-contrast.js?v=29"></script>
 <script defer src="/java/cursor.js?v=27"></script>
 <script defer src="/java/lib/lenis.min.js?v=13"></script>
@@ -334,7 +335,7 @@
 <script defer src="/java/consulta.js?v=8"></script>
 <script defer src="/java/site-footer.js?v=4"></script>
 <script defer src="/java/lead-tracking.js?v=1"></script>
-<script defer src="/java/kv-depth.js?v=14"></script>
+<script defer src="/java/kv-depth.js?v=15"></script>
 <script defer src="/java/link-cut.js?v=7"></script>
 <script defer src="/java/text-reveal-2027.js?v=6"></script>
 </body>

@@ -71,7 +71,7 @@
 
     function layout() {
       const fs = parseFloat(getComputedStyle(links[0]).fontSize);
-      const d = Math.round(fs * 0.74 / VIS);
+      const d = Math.round(fs * 0.34 / VIS);
       if (d === D) return;
       D = d;
       kv.style.width = kv.style.height = D + 'px';
@@ -87,7 +87,7 @@
       let l = 0, t = 0;
       for (let e = w; e && e !== inner; e = e.offsetParent) { l += e.offsetLeft; t += e.offsetTop; }
       const max = inner.clientWidth - D * (0.5 + VIS / 2) - 12;      // nunca se corta contra el borde
-      tx = Math.min(l + w.offsetWidth + D * 0.26 - D * (1 - VIS) / 2, max);
+      tx = Math.min(l + w.offsetWidth + D * 0.34 - D * (1 - VIS) / 2, max);
       ty = t + w.offsetHeight / 2 - D / 2;
     }
     function frame(now) {

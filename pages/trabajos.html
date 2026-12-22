@@ -57,9 +57,10 @@
     <meta name="twitter:image" content="https://www.cruzestudio.com.ar/img/tac-index.png">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.cruzestudio.com.ar/"}, {"@type": "ListItem", "position": 2, "name": "Trabajos", "item": "https://www.cruzestudio.com.ar/trabajos"}]}, {"@type": "CollectionPage", "name": "Proyectos de branding e identidad corporativa — Cruz Estudio", "url": "https://www.cruzestudio.com.ar/trabajos", "description": "Portfolio de Cruz Estudio: branding, identidad corporativa, señalética y producto digital para Trenes Argentinos Cargas, Fleni, CRD Capital y más.", "publisher": {"@id": "https://www.cruzestudio.com.ar/#estudio"}, "hasPart": [{"@type": "CreativeWork", "name": "Trenes Argentinos Cargas", "url": "https://www.cruzestudio.com.ar/trenescargas"}, {"@type": "CreativeWork", "name": "Fleni", "url": "https://www.cruzestudio.com.ar/fleni-kine"}, {"@type": "CreativeWork", "name": "CRD Capital", "url": "https://www.cruzestudio.com.ar/crd"}, {"@type": "CreativeWork", "name": "Monotributo Fácil", "url": "https://www.cruzestudio.com.ar/monotributo-facil"}, {"@type": "CreativeWork", "name": "Gobierno de San Cristóbal", "url": "https://www.cruzestudio.com.ar/sc"}, {"@type": "CreativeWork", "name": "ROVEX", "url": "https://www.cruzestudio.com.ar/rovex"}, {"@type": "CreativeWork", "name": "SUUAM Argentina", "url": "https://www.cruzestudio.com.ar/suuam"}, {"@type": "CreativeWork", "name": "Unión Ferroviaria", "url": "https://www.cruzestudio.com.ar/union-ferroviaria"}, {"@type": "CreativeWork", "name": "Estación Sur Vinos", "url": "https://www.cruzestudio.com.ar/estacion-sur"}, {"@type": "CreativeWork", "name": "Cervecería Pinta Gaucha", "url": "https://www.cruzestudio.com.ar/pinta-gaucha"}, {"@type": "CreativeWork", "name": "Vientos de Ruta", "url": "https://www.cruzestudio.com.ar/vientos-de-ruta"}, {"@type": "CreativeWork", "name": "Prisma Solutions", "url": "https://www.cruzestudio.com.ar/prisma"}, {"@type": "CreativeWork", "name": "So Hat", "url": "https://www.cruzestudio.com.ar/sohat"}, {"@type": "CreativeWork", "name": "Typefusion®", "url": "https://www.cruzestudio.com.ar/typefusion"}, {"@type": "CreativeWork", "name": "Runakay", "url": "https://www.cruzestudio.com.ar/runakay"}, {"@type": "CreativeWork", "name": "Aurea®", "url": "https://www.cruzestudio.com.ar/aurea"}]}]}</script>
     <!-- i18n: defer al final del head → corre antes que los scripts defer del body -->
-    <script defer src="/java/i18n-dict.js?v=8"></script>
+    <script defer src="/java/i18n-dict.js?v=9"></script>
     <script defer src="/java/i18n.js?v=1"></script>
-    <link rel="stylesheet" href="/css/ds-2027.css?v=17">
+    <link rel="stylesheet" href="/css/ds-2027.css?v=18">
+    <link rel="stylesheet" href="/css/type-2027.css?v=1">
 </head>
 <body class="bg-dark site-wrapper">
 
@@ -88,10 +89,10 @@
     <div class="nav-overlay-bg"></div>
     <div class="nav-overlay-inner">
         <ul class="nav-overlay-links">
-            <li><a href="/trabajos"><span class="nol-idx">01</span><span class="nol-txt" data-i18n="nav.projects">Proyectos</span></a></li>
-            <li><a href="/metodologia"><span class="nol-idx">02</span><span class="nol-txt" data-i18n="nav.methodology">Metodología</span></a></li>
-            <li><a href="/about"><span class="nol-idx">03</span><span class="nol-txt" data-i18n="nav.studio">Estudio</span></a></li>
-            <li><a href="/consulta"><span class="nol-idx">04</span><span class="nol-txt" data-i18n="nav.quote">Presupuesto</span></a></li>
+            <li><a href="/trabajos"><span class="nol-txt" data-i18n="nav.projects">Proyectos</span></a></li>
+            <li><a href="/metodologia"><span class="nol-txt" data-i18n="nav.methodology">Metodología</span></a></li>
+            <li><a href="/about"><span class="nol-txt" data-i18n="nav.studio">Estudio</span></a></li>
+            <li><a href="/consulta"><span class="nol-txt" data-i18n="nav.quote">Presupuesto</span></a></li>
         </ul>
         <div class="nav-overlay-foot">
             <a href="mailto:estudiocruzdesign@gmail.com" class="nof-mail">estudiocruzdesign@gmail.com</a>
@@ -102,9 +103,9 @@
 
     <!-- Switcher de vistas (fijo, siempre accesible: inmersiva / grid / list) -->
     <div class="cg-viewswitch" id="cg-viewswitch">
-        <button class="view-btn active" data-view="canvas" data-i18n="trab.explore">EXPLORAR</button>
-        <button class="view-btn" data-view="grid">GRID</button>
-        <button class="view-btn" data-view="list">LIST</button>
+        <button class="view-btn active" data-view="canvas" data-i18n="trab.explore">Explorar</button>
+        <button class="view-btn" data-view="grid" data-i18n="trab.grid">Grilla</button>
+        <button class="view-btn" data-view="list" data-i18n="trab.list">Lista</button>
     </div>
 
     <!-- ═══════════ VISTA INMERSIVA (canvas arrastrable + zoom) ═══════════ -->
@@ -129,7 +130,7 @@
         <div class="cg-info-title" id="cg-info-title"><h2>—</h2></div>
         <div class="cg-info-desc" id="cg-info-desc"></div>
         <div class="cg-info-ficha" id="cg-info-ficha"></div>
-        <a class="cg-info-link" id="cg-info-link" href="#" data-i18n="trab.viewcase">ver caso ↗</a>
+        <a class="cg-info-link" id="cg-info-link" href="#" data-i18n="trab.viewcase">Ver caso ↗</a>
     </div>
 
     <!-- Controles de zoom + porcentaje -->
@@ -141,7 +142,7 @@
             <button class="cg-switch-button" data-cg-zoom="1.0"><span class="cg-dot"></span>ZOOM IN</button>
             <button class="cg-switch-button" data-cg-zoom="fit"><span class="cg-dot"></span>FIT</button>
         </div>
-        <button class="cg-sound is-on" id="cg-sound" data-i18n-attr="aria-label:trab.sound.aria" aria-label="Sonido" data-i18n-html="trab.sound">SONIDO <em class="cg-sound-label">SÍ</em></button>
+        <button class="cg-sound is-on" id="cg-sound" data-i18n-attr="aria-label:trab.sound.aria" aria-label="Sonido" data-i18n-html="trab.sound">Sonido <em class="cg-sound-label">sí</em></button>
     </div>
 
     <!-- Botón cerrar (flecha) -->
@@ -157,7 +158,7 @@
         <div class="archive-wrapper">
             <header class="archive-header">
                 <div class="header-left">
-                    <h3 class="all-projects-title">ALL PROJECTS</h3>
+                    <h3 class="all-projects-title" data-i18n="trab.all">Todos los proyectos</h3>
                 </div>
                 <div class="header-right">
                     <p class="intro-text" data-i18n="trab.intro">
@@ -173,40 +174,40 @@
                 <article class="project-item"
                     onclick="location.href='/fleni-kine'"
                     data-images='["/img/casos/fleni-kine/fleni-01.webp", "/img/casos/fleni-kine/fleni-02.webp", "/img/casos/fleni-kine/fleni-03.webp", "/img/casos/fleni-kine/fleni-mano.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/fleni-kine/fleni-01.webp" alt="Fleni Kine"><div class="inner-info"><h4 class="project-name">Fleni Kine</h4><div class="tags-group"><span class="tag-outline">MARCA</span><span class="tag-outline">UX/UI</span><span class="tag-outline">2026</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Fleni Kine</span><span class="l-cat">Marca / Producto UX/UI</span><span class="l-year">2026</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/fleni-kine/fleni-01.webp" alt="Fleni Kine"><div class="inner-info"><h4 class="project-name">Fleni Kine</h4><div class="tags-group"><span class="tag-outline">Marca</span><span class="tag-outline">UX/UI</span><span class="tag-outline">2026</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Fleni Kine</span><span class="l-cat">Marca / Producto UX/UI</span><span class="l-year">2026</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- NUEVO 2026 — CRD Capital -->
                 <article class="project-item"
                     onclick="location.href='/crd'"
                     data-images='["/img/casos/crd/crd-papeleria.webp", "/img/casos/crd/crd-redes.webp", "/img/casos/crd/crd-remera.webp", "/img/casos/crd/crd-stickers.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/crd/crd-papeleria.webp" alt="CRD Capital"><div class="inner-info"><h4 class="project-name">CRD Capital</h4><div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">UX/UI WEB</span><span class="tag-outline">2026</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">CRD Capital</span><span class="l-cat">Branding / UX/UI Web</span><span class="l-year">2026</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/crd/crd-papeleria.webp" alt="CRD Capital"><div class="inner-info"><h4 class="project-name">CRD Capital</h4><div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">UX/UI web</span><span class="tag-outline">2026</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">CRD Capital</span><span class="l-cat">Branding / UX/UI Web</span><span class="l-year">2026</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- NUEVO 2026 — Monotributo Fácil -->
                 <article class="project-item"
                     onclick="location.href='/monotributo-facil'"
                     data-images='["/img/casos/monotributo-facil/mf-portada.webp", "/img/casos/monotributo-facil/mf-pines.webp", "/img/casos/monotributo-facil/mf-merch.webp", "/img/casos/monotributo-facil/mf-tarjetas.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/monotributo-facil/mf-portada.webp" alt="Monotributo Fácil"><div class="inner-info"><h4 class="project-name">Monotributo Fácil</h4><div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">COMUNICACIÓN</span><span class="tag-outline">2026</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Monotributo Fácil</span><span class="l-cat">Branding / Estrategia de comunicación</span><span class="l-year">2026</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/monotributo-facil/mf-portada.webp" alt="Monotributo Fácil"><div class="inner-info"><h4 class="project-name">Monotributo Fácil</h4><div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">Comunicación</span><span class="tag-outline">2026</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Monotributo Fácil</span><span class="l-cat">Branding / Estrategia de comunicación</span><span class="l-year">2026</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- NUEVO 2026 — Crowdium -->
                 <article class="project-item"
                     onclick="location.href='/crowdium'"
                     data-images='["/img/casos/crowdium/crowdium-portada.webp", "/img/casos/crowdium/crowdium-marca.webp", "/img/casos/crowdium/crowdium-campanas-poster.webp", "/img/casos/crowdium/crowdium-color-poster.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/crowdium/crowdium-portada.webp" alt="Crowdium"><div class="inner-info"><h4 class="project-name">Crowdium</h4><div class="tags-group"><span class="tag-outline">MARCA</span><span class="tag-outline">UX/UI WEB</span><span class="tag-outline">2026</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Crowdium</span><span class="l-cat">Marca / UX/UI Web</span><span class="l-year">2026</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/crowdium/crowdium-portada.webp" alt="Crowdium"><div class="inner-info"><h4 class="project-name">Crowdium</h4><div class="tags-group"><span class="tag-outline">Marca</span><span class="tag-outline">UX/UI web</span><span class="tag-outline">2026</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Crowdium</span><span class="l-cat">Marca / UX/UI Web</span><span class="l-year">2026</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- NUEVO 2026 — Espacio Maisha -->
                 <article class="project-item"
                     onclick="location.href='/espacio-maisha'"
                     data-images='["/img/casos/espacio-maisha/maisha-cuaderno.webp", "/img/casos/espacio-maisha/maisha-redes.webp", "/img/casos/espacio-maisha/maisha-tipografia.webp", "/img/casos/espacio-maisha/maisha-paleta.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/espacio-maisha/maisha-cuaderno.webp" alt="Espacio Maisha"><div class="inner-info"><h4 class="project-name">Espacio Maisha</h4><div class="tags-group"><span class="tag-outline">REBRANDING</span><span class="tag-outline">IDENTIDAD</span><span class="tag-outline">2026</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Espacio Maisha</span><span class="l-cat">Rebranding / Identidad visual</span><span class="l-year">2026</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/casos/espacio-maisha/maisha-cuaderno.webp" alt="Espacio Maisha"><div class="inner-info"><h4 class="project-name">Espacio Maisha</h4><div class="tags-group"><span class="tag-outline">Rebranding</span><span class="tag-outline">Identidad</span><span class="tag-outline">2026</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Espacio Maisha</span><span class="l-cat">Rebranding / Identidad visual</span><span class="l-year">2026</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 01 — TRENES ARGENTINOS CARGAS (featured) -->
@@ -218,7 +219,7 @@
                             <img loading="eager" fetchpriority="high" decoding="async" src="/img/cover-tac.webp" alt="TAC">
                             <div class="inner-info">
                                 <h2 class="project-name">Trenes Argentinos Cargas</h2>
-                                <div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">WEB SYSTEM</span><span class="tag-outline">2025</span></div>
+                                <div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">Web system</span><span class="tag-outline">2025</span></div>
                             </div>
                         </div>
                     </div>
@@ -227,7 +228,7 @@
                             <span class="l-name">Trenes Argentinos Cargas</span>
                             <span class="l-cat">Branding / Web Design</span>
                             <span class="l-year">2025</span>
-                            <span class="l-link">VIEW CASE ↗</span>
+                            <span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span>
                         </div>
                     </div>
                 </article>
@@ -241,7 +242,7 @@
                             <img loading="lazy" decoding="async" src="/img/estacion-sur-img-1.webp" alt="Estación Sur Vinos">
                             <div class="inner-info">
                                 <h4 class="project-name">Estación Sur Vinos</h4>
-                                <div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">SOCIAL MEDIA</span><span class="tag-outline">2024</span></div>
+                                <div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">Social media</span><span class="tag-outline">2024</span></div>
                             </div>
                         </div>
                     </div>
@@ -250,7 +251,7 @@
                             <span class="l-name">Estación Sur Vinos</span>
                             <span class="l-cat" data-i18n="trab.cat.contentstrat">Branding / Estrategia de Contenido</span>
                             <span class="l-year">2024</span>
-                            <span class="l-link">VIEW CASE ↗</span>
+                            <span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span>
                         </div>
                     </div>
                 </article>
@@ -260,7 +261,7 @@
                     onclick="location.href='../pages/suuam.html'"
                     data-images='["/img/cover-suuam.webp","/img/w-simbolo.webp","/img/w-6.webp"]'>
                     <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-suuam.webp" alt="SUUAM"><div class="inner-info"><h4 class="project-name">SUUAM® App de Asistencia</h4><div class="tags-group"><span class="tag-outline">UX/UI</span><span class="tag-outline">2024</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">SUUAM® App de Asistencia</span><span class="l-cat">UX/UI / Product</span><span class="l-year">2024</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">SUUAM® App de Asistencia</span><span class="l-cat">UX/UI / Product</span><span class="l-year">2024</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 04 — PRISMA DASHBOARD -->
@@ -268,15 +269,15 @@
                     onclick="location.href='../pages/prisma.html'"
                     data-images='["/img/cover-prisma.webp","/img/w-pr1.webp","/img/w-pr14.webp","/img/w-pr12.webp","/img/w-pr1VS.webp"]'>
                     <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-prisma.webp" alt="Prisma"><div class="inner-info"><h4 class="project-name">Prisma Dashboard</h4><div class="tags-group"><span class="tag-outline">UX/UI</span><span class="tag-outline">2024</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Prisma Dashboard</span><span class="l-cat">Product Design</span><span class="l-year">2024</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Prisma Dashboard</span><span class="l-cat">Product Design</span><span class="l-year">2024</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 05 — UNIÓN FERROVIARIA -->
                 <article class="project-item"
                     onclick="location.href='../pages/union-ferroviaria.html'"
                     data-images='["/img/cover-union.webp","/img/w-UF.webp","/img/w-UF-1.webp","/img/w-3UF.webp","/img/w-UFAPP.webp","/img/w-UFAPP3.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-union.webp" alt="Union Ferroviaria"><div class="inner-info"><h4 class="project-name">Unión Ferroviaria</h4><div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">UX/UI</span><span class="tag-outline">2023</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Unión Ferroviaria</span><span class="l-cat">Branding / App</span><span class="l-year">2023</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-union.webp" alt="Union Ferroviaria"><div class="inner-info"><h4 class="project-name">Unión Ferroviaria</h4><div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">UX/UI</span><span class="tag-outline">2023</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Unión Ferroviaria</span><span class="l-cat">Branding / App</span><span class="l-year">2023</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 06 — ROVEX -->
@@ -289,8 +290,8 @@
                             <div class="inner-info">
                                 <h4 class="project-name">ROVEX</h4>
                                 <div class="tags-group">
-                                    <span class="tag-outline">BRANDING</span>
-                                    <span class="tag-outline">WEB DESIGN</span>
+                                    <span class="tag-outline">Branding</span>
+                                    <span class="tag-outline">Web design</span>
                                     <span class="tag-outline">2026</span>
                                 </div>
                             </div>
@@ -301,7 +302,7 @@
                             <span class="l-name">ROVEX Repuestos</span>
                             <span class="l-cat" data-i18n="trab.cat.webdesign">Branding / Diseño Web</span>
                             <span class="l-year">2026</span>
-                            <span class="l-link">VIEW CASE ↗</span>
+                            <span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span>
                         </div>
                     </div>
                 </article>
@@ -310,8 +311,8 @@
                 <article class="project-item"
                     onclick="location.href='../pages/sc.html'"
                     data-images='["/img/cover-sc.webp","../img/1-SC.webp","../img/3-SC.webp","../img/sc-12.webp","../img/sc-13.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-sc.webp" alt="SC"><div class="inner-info"><h4 class="project-name">Muni. San Cristóbal</h4><div class="tags-group"><span class="tag-outline">BRAND IDENTITY</span><span class="tag-outline">2023</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Municipio San Cristóbal</span><span class="l-cat">Government Branding</span><span class="l-year">2023</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-sc.webp" alt="SC"><div class="inner-info"><h4 class="project-name">Muni. San Cristóbal</h4><div class="tags-group"><span class="tag-outline">Brand identity</span><span class="tag-outline">2023</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Municipio San Cristóbal</span><span class="l-cat">Government Branding</span><span class="l-year">2023</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 08 — PINTA GAUCHA -->
@@ -323,7 +324,7 @@
                             <img loading="lazy" decoding="async" src="/img/pinta-02.webp" alt="Pinta Gaucha">
                             <div class="inner-info">
                                 <h4 class="project-name">Cervecería Pinta Gaucha</h4>
-                                <div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">RETAIL</span><span class="tag-outline">2024</span></div>
+                                <div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">Retail</span><span class="tag-outline">2024</span></div>
                             </div>
                         </div>
                     </div>
@@ -332,7 +333,7 @@
                             <span class="l-name">Cervecería Pinta Gaucha</span>
                             <span class="l-cat">Branding / Retail Experience / UI-UX</span>
                             <span class="l-year">2024</span>
-                            <span class="l-link">VIEW CASE ↗</span>
+                            <span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span>
                         </div>
                     </div>
                 </article>
@@ -341,16 +342,16 @@
                 <article class="project-item"
                     onclick="location.href='../pages/vientos-de-ruta.html'"
                     data-images='["/img/cover-vdr.webp","/img/w-VD1.webp","/img/w-VD12.webp","/img/w-VD13.webp","/img/w-VD14.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-vdr.webp" alt="VDR"><div class="inner-info"><h4 class="project-name">Vientos de Ruta</h4><div class="tags-group"><span class="tag-outline">FRONT-END</span><span class="tag-outline">2022</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Vientos de Ruta (VDR)</span><span class="l-cat">Development / Brand</span><span class="l-year">2022</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-vdr.webp" alt="VDR"><div class="inner-info"><h4 class="project-name">Vientos de Ruta</h4><div class="tags-group"><span class="tag-outline">Front-end</span><span class="tag-outline">2022</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Vientos de Ruta (VDR)</span><span class="l-cat">Development / Brand</span><span class="l-year">2022</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 10 — SO HAT -->
                 <article class="project-item"
                     onclick="location.href='../pages/sohat.html'"
                     data-images='["/img/cover-sohat.webp","/img/w-2-SH.webp","/img/w-3-SH.webp","/img/w-4-SH.webp","/img/w-6-SH.webp","/img/w-7-SH.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-sohat.webp" alt="So Hat"><div class="inner-info"><h4 class="project-name">So Hat Accessories</h4><div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">2024</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">So Hat Accessories</span><span class="l-cat">Branding / Fashion</span><span class="l-year">2024</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-sohat.webp" alt="So Hat"><div class="inner-info"><h4 class="project-name">So Hat Accessories</h4><div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">2024</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">So Hat Accessories</span><span class="l-cat">Branding / Fashion</span><span class="l-year">2024</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 11 — TYPEFUSION -->
@@ -358,15 +359,15 @@
                     onclick="location.href='../pages/typefusion.html'"
                     data-images='["/img/cover-typefusion.webp","/img/w-TF1.webp"]'>
                     <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-typefusion.webp" alt="Typefusion"><div class="inner-info"><h4 class="project-name">Typefusion® App</h4><div class="tags-group"><span class="tag-outline">UX/UI</span><span class="tag-outline">2022</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Typefusion® App</span><span class="l-cat">Product Design</span><span class="l-year">2022</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Typefusion® App</span><span class="l-cat">Product Design</span><span class="l-year">2022</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 12 — RUNAKAY -->
                 <article class="project-item"
                     onclick="location.href='../pages/runakay.html'"
                     data-images='["/img/cover-runakay.webp","/img/w-tp1.webp","/img/w-simbolo.webp","/img/w-ilustraciones.webp","/img/w-Mesa-de-trabajo-4.webp"]'>
-                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-runakay.webp" alt="Runakay"><div class="inner-info"><h4 class="project-name">Runakay Identity</h4><div class="tags-group"><span class="tag-outline">BRANDING</span><span class="tag-outline">2023</span></div></div></div></div>
-                    <div class="list-component"><div class="list-row"><span class="l-name">Runakay Identity</span><span class="l-cat">Brand Design</span><span class="l-year">2023</span><span class="l-link">VIEW CASE ↗</span></div></div>
+                    <div class="grid-component"><div class="visual-box"><img loading="lazy" decoding="async" src="/img/cover-runakay.webp" alt="Runakay"><div class="inner-info"><h4 class="project-name">Runakay Identity</h4><div class="tags-group"><span class="tag-outline">Branding</span><span class="tag-outline">2023</span></div></div></div></div>
+                    <div class="list-component"><div class="list-row"><span class="l-name">Runakay Identity</span><span class="l-cat">Brand Design</span><span class="l-year">2023</span><span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span></div></div>
                 </article>
 
                 <!-- 13 — AUREA -->
@@ -379,7 +380,7 @@
                             <div class="inner-info">
                                 <h4 class="project-name">Aurea® Identity</h4>
                                 <div class="tags-group">
-                                    <span class="tag-outline">BRANDING</span>
+                                    <span class="tag-outline">Branding</span>
                                     <span class="tag-outline">2024</span>
                                 </div>
                             </div>
@@ -390,7 +391,7 @@
                             <span class="l-name">Aurea® Identity</span>
                             <span class="l-cat">Branding / Strategy</span>
                             <span class="l-year">2024</span>
-                            <span class="l-link">VIEW CASE ↗</span>
+                            <span class="l-link" data-i18n="trab.viewcase">Ver caso ↗</span>
                         </div>
                     </div>
                 </article>
@@ -452,9 +453,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/Flip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/CustomEase.min.js"></script>
     <script src="/java/cursor-preview.js?v=13"></script>
-    <script src="/java/trabajos-canvas.js?v=13"></script>
-    <script src="/java/trabajos.js?v=17"></script>
-<script defer src="/java/nav-menu.js?v=40"></script>
+    <script src="/java/trabajos-canvas.js?v=14"></script>
+    <script src="/java/trabajos.js?v=18"></script>
+<script defer src="/java/nav-menu.js?v=41"></script>
 <script defer src="/java/nav-contrast.js?v=29"></script>
 <script defer src="/java/cursor.js?v=27"></script>
 <script defer src="/java/lib/lenis.min.js?v=13"></script>
@@ -462,7 +463,7 @@
 <script defer src="/java/site-footer.js?v=4"></script>
 <script defer src="/java/lead-tracking.js?v=1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script defer src="/java/kv-depth.js?v=14"></script>
+<script defer src="/java/kv-depth.js?v=15"></script>
 <script defer src="/java/link-cut.js?v=7"></script>
 <script defer src="/java/text-reveal-2027.js?v=6"></script>
 </body>

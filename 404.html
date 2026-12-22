@@ -23,32 +23,30 @@
         main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 900px; }
         .code {
             font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-            color: rgba(255, 255, 255, .5); margin: 0 0 22px;
+            color: rgba(255, 255, 255, .6); margin: 0 0 22px;
         }
         h1 {
-            font-family: 'Geist', sans-serif; font-weight: 600;
-            font-size: clamp(2.4rem, 7vw, 6rem); line-height: .95; letter-spacing: -.04em;
-            margin: 0 0 28px;
+                        margin: 0 0 28px;
         }
-        p { font-size: 1.05rem; line-height: 1.5; color: rgba(255, 255, 255, .7); margin: 0 0 36px; max-width: 46ch; }
+        p { color: rgba(255, 255, 255, .76); margin: 0 0 36px; max-width: 46ch; }
         nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
         nav a {
             font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+            font-size: var(--fs-body); font-weight: 500;
             color: #FFFFFF; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35);
             padding-bottom: 4px; transition: border-color .3s ease;
         }
         nav a:hover { border-color: #FFFFFF; }
     </style>
-    <link rel="stylesheet" href="/css/ds-2027.css?v=17">
+    <link rel="stylesheet" href="/css/ds-2027.css?v=18">
+    <link rel="stylesheet" href="/css/type-2027.css?v=1">
 </head>
-<body>
+<body class="e404">
     <header><a href="/" aria-label="Cruz Estudio — inicio"><img src="/img/nuevo-logo-cre.svg" alt="Cruz Estudio"></a></header>
     <main>
         <p class="code">Error 404</p>
         <h1>Esta página no existe.</h1>
-        <p>Puede que el enlace esté roto o que la página se haya movido. Seguí por acá:</p>
+        <p class="lead">Puede que el enlace esté roto o que la página se haya movido. Seguí por acá:</p>
         <nav>
             <a href="/">Inicio</a>
             <a href="/trabajos">Proyectos</a>
@@ -57,7 +55,7 @@
     </main>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script defer src="/java/kv-depth.js?v=14"></script>
+<script defer src="/java/kv-depth.js?v=15"></script>
 <script defer src="/java/link-cut.js?v=7"></script>
 <script defer src="/java/text-reveal-2027.js?v=6"></script>
 </body>

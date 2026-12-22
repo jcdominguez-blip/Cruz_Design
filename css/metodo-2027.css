@@ -33,14 +33,12 @@
 .is-scene .mtd-step-num {
     margin: 0 0 clamp(12px, 2.4vh, 30px);
     font-family: var(--font-header); font-weight: 700;
-    font-size: clamp(4.5rem, min(11vw, 20vh), 14rem);
     line-height: 0.9; letter-spacing: -0.06em;
     color: var(--ink);
 }
 .is-scene .mtd-step-title {
     margin: 0;
     font-weight: 700;
-    font-size: clamp(2.3rem, min(5vw, 9vh), 6.5rem);
     line-height: 1; letter-spacing: -0.045em;
     color: var(--ink);
     transform: none !important;
@@ -50,7 +48,6 @@
     max-width: 30em;
     margin: 0 0 clamp(18px, 3vh, 32px);
     font-weight: 400;
-    font-size: clamp(1rem, 1.25vw, 1.5rem);
     line-height: 1.5;
     color: var(--ink);
 }
@@ -58,7 +55,6 @@
 .is-scene .mtd-tags li {
     padding: 0.5em 1.05em 0.54em;
     border: 1.25px solid var(--ink);
-    font-size: clamp(0.85rem, 0.95vw, 1.1rem);
     letter-spacing: 0; text-transform: none; line-height: 1.15;
     color: var(--ink);
 }
@@ -69,7 +65,5 @@
         left: clamp(20px, 5vw, 44px); width: auto; right: clamp(20px, 5vw, 44px);
         transform: none;
     }
-    .is-scene .mtd-step-num { font-size: clamp(3.5rem, min(20vw, 12svh), 9rem); margin-bottom: 10px; }
-    .is-scene .mtd-step-title { font-size: clamp(2.1rem, min(10.4vw, 6.6svh), 5rem); }
-    .is-scene .mtd-step-desc { font-size: clamp(1rem, 2.3vw, 1.4rem); }
+    .is-scene .mtd-step-num { margin-bottom: 10px; }
 }
