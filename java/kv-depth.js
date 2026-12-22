@@ -198,7 +198,7 @@
     function init() {
         HOSTS.forEach(function (cfg) {
             document.querySelectorAll(cfg.sel).forEach(function (host) {
-                if (host.classList.contains('kv-host')) return;
+                if (host.classList.contains('kv-host') || host.classList.contains('is-scene')) return;
                 instances.push(new KV(host, cfg));
             });
         });

@@ -358,3 +358,33 @@ html.nav-solid body.project-page.nav-blend .navbar-brand.navbar-modern {
     background: transparent !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PUNTAS REDONDEADAS — toda card, foto o pieza enmarcada
+   ══════════════════════════════════════════════════════════════════════════ */
+:root { --r-card: clamp(18px, 1.7vw, 32px); }
+.visual-box, .pg-fig, .pg-embed, .team-photo, #proj-card,
+.sw-cursor-card, .sw-card-image, .cs-modal-card, .cg-item { border-radius: var(--r-card); }
+.visual-box, .pg-embed, .team-photo { overflow: hidden; }
+.view-switcher-cta, .view-btn, .view-btn.active,
+.cg-viewswitch, .cg-viewswitch .view-btn, .cg-pct, .cg-switch, .cg-sound { border-radius: 999px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MENÚ — la página actual la señala un key visual chico al final de la palabra
+   (java/nav-menu.js). Es uno solo: viaja al link que se señala y vuelve.
+   ══════════════════════════════════════════════════════════════════════════ */
+.nav-overlay-links a,
+.nav-overlay-links a:hover,
+.nav-overlay-links a.is-current { color: #FFFFFF; }
+.nav-overlay-links a .nol-idx,
+.nav-overlay-links a:hover .nol-idx,
+.nav-overlay-links a.is-current .nol-idx { color: rgba(255, 255, 255, 0.5); opacity: 1; }
+.nav-overlay-links a.is-current::after { content: none; }
+.nav-overlay-foot, .nav-overlay-foot a:hover { color: rgba(255, 255, 255, 0.7); }
+.nav-kv { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.nav-kv i { position: absolute; left: 0; width: 100%; background-image: url(/img/kv/kv-circulo-800.webp); background-repeat: no-repeat; will-change: transform; }
+
+/* Metodología: chips y campos activos (el acento quedaba blanco sobre blanco) */
+.mtd-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.mtd-input input:focus { border-bottom-color: var(--ink); }

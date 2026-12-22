@@ -138,7 +138,7 @@
         // 5) Bandas full-bleed: de márgenes a todo el ancho con el scroll
         root.querySelectorAll('.pg-band').forEach(function (band) {
             gsap.fromTo(band,
-                { clipPath: function () { var m = margin(); return 'inset(0px ' + m + 'px 0px ' + m + 'px round 6px)'; } },
+                { clipPath: function () { var m = margin(); return 'inset(0px ' + m + 'px 0px ' + m + 'px round 28px)'; } },
                 { clipPath: 'inset(0px 0px 0px 0px round 0px)', ease: 'none',
                   scrollTrigger: { trigger: band, start: 'top 90%', end: 'top 15%', scrub: 0.6, invalidateOnRefresh: true } });
             var m = band.querySelector('img, video');

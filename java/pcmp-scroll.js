@@ -32,13 +32,19 @@
         window.dispatchEvent(new Event('resize'));
         initNav(gsap);
 
+        // Servicios, proceso, FAQ y contacto los anima section-motion.js (atados al scroll).
+        var OWN = window.cruzSectionMotion ? '#services, #proceso, #faq, #contact' : null;
+        var mine = function (el) { return !OWN || !el.closest(OWN); };
+
         document.fonts.ready.then(function () {
             // 1) Titulares: letra por letra.
             document.querySelectorAll('.section-display-title, .trusted-title, .faq-title').forEach(function (el) {
+                if (!mine(el)) return;
                 reveal(el, 'chars', 130, 0.018, 1.5);
             });
             // 2) Bajadas: línea por línea.
             document.querySelectorAll('.sva-sub, .faq-sub, .proceso-lead, .contact-section .mono-label, .site-content-wrapper .mono-tag:not([data-rise-item])').forEach(function (el) {
+                if (!mine(el)) return;
                 reveal(el, 'lines', 115, 0.09, 1.4);
             });
             ScrollTrigger.refresh();
@@ -46,6 +52,7 @@
 
         // 4) Componentes: suben 40px con fundido, escalonados.
         document.querySelectorAll('[data-rise-stagger]').forEach(function (wrap) {
+            if (!mine(wrap)) return;
             var items = [].slice.call(wrap.querySelectorAll('[data-rise-item]'));
             if (!items.length) return;
             // Los [data-magnetic] mueven x/y con el cursor → a ellos solo fundido.

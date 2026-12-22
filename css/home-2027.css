@@ -119,7 +119,12 @@ body.hero-covered #award-ribbons { transform: translate(110%, -50%); visibility:
 
 /* Con la escena activa: todo en un mismo plano fijo */
 .is-scene .studio-stage { height: 100vh; height: 100svh; background: transparent; }
-body.hero-covered .is-scene .studio-stage { background: var(--paper); }
+body.hero-covered .is-scene .studio-stage,
+body.scene-on .is-scene .studio-stage { background: var(--paper); }
+/* Hero y frase nunca coinciden: una sola clase apaga uno y prende la otra */
+.is-scene .mf { visibility: hidden; }
+body.scene-on .is-scene .mf { visibility: visible; }
+body.scene-on #hero-text, body.scene-on #hero-kv { visibility: hidden !important; }
 .is-scene .studio-video-container { position: absolute; inset: 0; height: 100%; pointer-events: none; }
 .is-scene .studio-video { will-change: transform; }
 .is-scene .mf { position: absolute; inset: 0; min-height: 0; padding-block: clamp(28px, 5vh, 70px); }
@@ -170,6 +175,7 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
     height: 100%;
     min-height: min(78vh, 640px);
     overflow: hidden;
+    border-radius: var(--r-card);
     background: var(--card);
     color: var(--on) !important;            /* style.css tiñe a:hover de azul */
     will-change: transform, clip-path;
@@ -206,12 +212,19 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
     color: inherit !important;
 }
 .featured .pw-cat {
-    display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 18px;
+    display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px;
     font-family: var(--font-reading); font-weight: 500;
     font-size: clamp(0.85rem, 0.92vw, 1.05rem); letter-spacing: 0; text-transform: none;
     color: inherit !important;
 }
 .featured .pw-cat span::before, .featured .pw-cat span::after { content: none; }
+/* Etiquetas: cada rubro en su cápsula de contorno */
+.featured .pw-cat > span {
+    padding: 0.5em 1.05em 0.54em;
+    border: 1.25px solid currentColor;
+    border-radius: 999px;
+    line-height: 1.15;
+}
 
 .pw-media-box { position: relative; overflow: hidden; transform-origin: 100% 50%; will-change: transform; }
 .pw-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -244,3 +257,41 @@ html:not(.pcmp-on) .featured { background: var(--ink); }
 /* 2px de solape: el redondeo entre la escena fijada y el contenido dejaba ver
    una línea del fondo oscuro. */
 .site-content-wrapper { margin-top: -2px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SECCIONES EN MOVIMIENTO (java/section-motion.js) — servicios, proceso, FAQ y
+   contacto entran atadas al scroll. html.sm-on solo existe si el script corre.
+   ══════════════════════════════════════════════════════════════════════════ */
+html.sm-on #services, html.sm-on #proceso, html.sm-on #faq, html.sm-on #contact { overflow-x: clip; }
+html.sm-on .faq-section [data-faq-reveal],
+html.sm-on [data-rh] { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.sm-on .sm-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.18em; white-space: nowrap; }
+html.sm-on .sm-c { display: inline-block; will-change: transform; }
+
+/* Titulares de estas secciones: a la altura de "Proyectos destacados" */
+#services .section-display-title, #faq .faq-title, #contact .section-display-title { font-size: clamp(2.6rem, 6.4vw, 8rem); line-height: 1; letter-spacing: -0.045em; }
+#proceso .section-display-title { font-size: clamp(2.6rem, min(6vw, 10.5vh), 7.5rem); line-height: 1; letter-spacing: -0.045em; }
+#services .sva-header, #faq .faq-head, #proceso .proceso-head, #contact .contact-intro { max-width: 1500px; }
+#services .sva-sub, #faq .faq-sub { margin-top: clamp(18px, 2vw, 32px); max-width: 34em; font-size: clamp(1.05rem, 1.5vw, 1.7rem); line-height: 1.45; }
+
+#services .sva-num, #services .sva-name { font-size: clamp(1.75rem, 4.2vw, 5rem); line-height: 1.06; letter-spacing: -0.035em; }
+#services .section-display-title, #proceso .section-display-title, #faq .faq-title, #contact .section-display-title { text-wrap: balance; }
+#services .sva-num { min-width: 1.3em; font-variant-numeric: tabular-nums; }
+#services .sva-row { padding: clamp(16px, 1.7vw, 28px) 0; gap: clamp(16px, 3vw, 56px); }
+#services .sva-toggle { width: clamp(18px, 2vw, 32px); height: clamp(18px, 2vw, 32px); }
+
+/* Proceso: el nombre del paso sube letra por letra; el que se va sigue de largo hacia arriba */
+#proceso .pstep-name { font-size: clamp(2.4rem, 5.4vw, 6.5rem); line-height: 1; padding-bottom: 0.14em; margin-bottom: clamp(10px, 1.4vw, 20px); }
+.sm-on .pstep-name .pline { transform: none; transition: none; }
+.sm-on .pstep-name .sm-c {
+    transform: translateY(125%);
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) calc(0.12s + var(--i, 0) * 0.02s);
+}
+.sm-on .pstep.is-on .sm-c { transform: none; }
+.sm-on .pstep.is-past .sm-c { transform: translateY(-125%); transition: transform 0.45s cubic-bezier(0.7, 0, 0.84, 0) calc(var(--i, 0) * 0.008s); }
+@media (min-width: 901px) {
+    .sm-on .pstep-lead, .sm-on .pstep-desc, .sm-on .pstep-tags, .sm-on .pstep-num { transform: translateY(64px); }
+    .sm-on .pstep.is-past > *, .sm-on .pstep.is-past .pstep-lead, .sm-on .pstep.is-past .pstep-desc, .sm-on .pstep.is-past .pstep-tags { transform: translateY(-40px); }
+    .sm-on .pstep.is-past .pstep-body { transform: none; }
+    .sm-on .pstep.is-on .pstep-num, .sm-on .pstep.is-on .pstep-lead, .sm-on .pstep.is-on .pstep-desc, .sm-on .pstep.is-on .pstep-tags { transform: none; }
+}

@@ -33,7 +33,7 @@
         '#proj-overlay', '.proj-overlay', '.lang-switch',
         // reveals existentes (home pcmp, casos, line-reveal, split-reveal, reveal-headers, scroll-text, studio)
         '[data-rh]', '[data-split]', '[data-scroll-text]', '[data-scroll-text-section]',
-        '.studio-section', '.featured .pw-card',
+        '.studio-section', '.featured .pw-card', '.mtd-process.is-scene', 'html.sm-on #contact',
         '.section-display-title', '.trusted-title', '.faq-title', '.sva-sub', '.faq-sub', '.proceso-lead',
         '.contact-section .mono-label', '.site-content-wrapper .mono-tag',
         '.display-title', '.projv2-hero-title', '.pg-h', '.pg-quote', '.gretel-hero',
@@ -130,7 +130,7 @@
                     requestAnimationFrame(function () { el.classList.add('tr-in'); });
                 });
             });
-        }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
 
         var vh = window.innerHeight;
         candidates.forEach(function (el) {

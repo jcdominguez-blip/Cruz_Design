@@ -29,7 +29,7 @@
 
     function setActive(n) {
       if (n < 1) n = 1; if (n > N) n = N;
-      steps.forEach(function (s) { s.classList.toggle('is-on', +s.getAttribute('data-idx') === n); });
+      steps.forEach(function (s) { var i = +s.getAttribute('data-idx'); s.classList.toggle('is-on', i === n); s.classList.toggle('is-past', i < n); });
       idxItems.forEach(function (it) {
         var i = +it.getAttribute('data-idx');
         it.classList.toggle('is-active', i === n);

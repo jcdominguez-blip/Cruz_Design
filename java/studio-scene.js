@@ -67,7 +67,7 @@
         C = { x: o.left - s.left + o.width / 2, y: o.top - s.top + o.height / 2, d: orb.offsetWidth * VIS };
     }
     function draw() {
-        var w, h, cx = W / 2, cy = H / 2, r = 0, k = st.shrink;
+        var w, h, cx = W / 2, cy = H / 2, r = mix(28, 0, st.enter), k = st.shrink;
         if (k <= 0) {                                              // crece al entrar
             w = mix(W * 0.46, W, st.enter); h = mix(H * 0.5, H, st.enter);
             cy = mix(H * 0.32, H / 2, st.enter);
@@ -94,11 +94,23 @@
     var small = matchMedia('(max-width: 760px)').matches;
     var side = function (i) { return (i % 2 ? 1 : -1) * 130; };
     gsap.set(orb, { autoAlpha: 0 });
+    /* Hero y frase NUNCA a la vez: una sola clase (body.scene-on), que sale de la
+       posición real del scroll y no de las animaciones, apaga uno y prende la otra
+       en el mismo cuadro (css/home-2027.css). */
+    function gate(s) { document.body.classList.toggle('scene-on', s.scroll() >= s.start); }
     var tl = gsap.timeline({
         scrollTrigger: {
             trigger: section, start: 'top top', end: small ? '+=190%' : '+=240%',
-            pin: stage, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
-            onToggle: function (s) { stage.classList.toggle('is-live', s.isActive); }
+            pin: stage, scrub: 0.5, anticipatePin: small ? 1 : 0, invalidateOnRefresh: true,
+            onToggle: function (s) { stage.classList.toggle('is-live', s.isActive); gate(s); },
+            onUpdate: gate, onRefresh: gate,
+            // Volver al hero de golpe: la escena se rebobina entera en el acto (sin
+            // el retraso del scrub), así la frase no queda a medio irse sobre el hero.
+            onLeaveBack: function (s) {
+                var tw = s.getTween && s.getTween();
+                if (tw) tw.progress(1);
+                tl.progress(0); st.shrink = 0; draw(); gate(s);
+            }
         }
     });
     tl.to(st, { shrink: 1, duration: 1, ease: 'power2.inOut', onUpdate: draw }, 0.12)

@@ -36,7 +36,7 @@ window.CRUZ_I18N = {
     'hero.s2.l3': 'tu marca <span class="hl">compita</span>.',
     // Hero estático 2026 (titular único + bajada)
     'hero.title': 'Damos forma a las ideas.',
-    'hero.lead': 'Somos un estudio creativo independiente de diseño, comunicación y producto digital. Trabajamos cerca de nuestros clientes, pensando y creando a la par. Exploramos ideas, probamos caminos y transformamos conceptos en identidades que puedan crecer, adaptarse y vivir en el mundo real.',
+    'hero.lead': 'Somos un estudio creativo independiente de diseño, comunicación y producto digital. Trabajamos cerca de nuestros clientes, pensando y creando a la par. Exploramos ideas, probamos caminos y transformamos conceptos en identidades.',
     'manifesto.l1': 'Pensamos a la par.',
     'manifesto.l2': 'Diseñamos con método.',
     'manifesto.l3': 'Construimos en código propio.',
@@ -553,7 +553,7 @@ window.CRUZ_I18N = {
     'hero.s2.l3': 'brand can <span class="hl">compete</span>.',
     // Static hero 2026 (single headline + lead)
     'hero.title': 'We give shape to ideas.',
-    'hero.lead': 'We are an independent creative studio working in design, communication and digital product. We stay close to our clients, thinking and creating side by side. We explore ideas, try out paths and turn concepts into identities that can grow, adapt and live in the real world.',
+    'hero.lead': 'We are an independent creative studio working in design, communication and digital product. We stay close to our clients, thinking and creating side by side. We explore ideas, try out paths and turn concepts into identities.',
     'manifesto.l1': 'We think side by side.',
     'manifesto.l2': 'We design with method.',
     'manifesto.l3': 'We build in our own code.',
