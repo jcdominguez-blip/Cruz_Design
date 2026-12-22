@@ -337,11 +337,20 @@ a { text-decoration: none; }
 .cx-dot, .cx-ring, .cx-scroll { display: none !important; }
 .footer-global, body, .crosshair { cursor: auto; }   /* style.css ponía cruz (crosshair) */
 
-/* ── NAVBAR EN CELULAR ────────────────────────────────────────────────────
-   La marca y el menú a plomo con los textos (mismo margen de 20px). */
-@media (max-width: 760px) {
-    .navbar-brand.navbar-modern { padding-left: 20px !important; padding-right: 20px !important; }
+/* ── NAVBAR: UNA SOLA MEDIDA ──────────────────────────────────────────────
+   Logo, alto y márgenes iguales en todas las páginas (home, internas y casos).
+   Cada hoja vieja traía los suyos; esta regla manda sobre todas.
+   En celular, la marca y el menú van a plomo con los textos (20px). */
+:root { --nav-logo-h: 15px; --nav-h: 66px; --nav-x: 65px; }
+@media (max-width: 768px) { :root { --nav-h: 60px; --nav-x: 20px; } }
+.navbar-brand.navbar-modern {
+    box-sizing: border-box;
+    height: var(--nav-h) !important; min-height: 0 !important;
+    padding: 0 var(--nav-x) !important;
+    display: flex; align-items: center;
 }
+.navbar-modern .logo { display: flex; align-items: center; margin: 0; padding: 0; line-height: 0; }
+.navbar-modern .logo-vectorial { display: block; height: var(--nav-logo-h) !important; width: auto !important; max-width: none; margin: 0; }
 
 /* Sobre fondos claros (footer de los casos) la barra oscura quedaba como una
    franja gris: ahí el navbar va sin fondo, como en el resto de la web. */

@@ -17,9 +17,10 @@
             font-family: 'IBM Plex Sans', sans-serif;
             display: flex;
             flex-direction: column;
-            padding: 28px clamp(20px, 4vw, 60px);
+            padding: 0 var(--nav-x) 28px;
         }
-        header img { height: 22px; width: auto; display: block; }
+        header { height: var(--nav-h); display: flex; align-items: center; }
+        header img { height: var(--nav-logo-h); width: auto; display: block; }
         main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 900px; }
         .code {
             font-family: 'IBM Plex Sans', sans-serif;
@@ -38,7 +39,7 @@
         }
         nav a:hover { border-color: #FFFFFF; }
     </style>
-    <link rel="stylesheet" href="/css/ds-2027.css?v=18">
+    <link rel="stylesheet" href="/css/ds-2027.css?v=19">
     <link rel="stylesheet" href="/css/type-2027.css?v=1">
 </head>
 <body class="e404">
