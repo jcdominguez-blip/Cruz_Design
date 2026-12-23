@@ -39,6 +39,10 @@
     --on-light-3: rgba(26, 25, 23, 0.66);
 }
 
+/* Los fragmentos internos (palabras de los reveals, franjas del hover, negritas)
+   llevan la familia de SU texto. style.css la fijaba en Geist para todo (*). */
+:where(span, strong, em, b, i, small, mark, sup, sub) { font-family: inherit; }
+
 /* ── 1 · DISPLAY ──────────────────────────────────────────────────────── */
 #hero-text h1.hero-statement, #hero-text .hs-inner,
 .featured .fw-title,

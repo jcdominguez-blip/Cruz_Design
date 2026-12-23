@@ -304,30 +304,44 @@ a { text-decoration: none; }
    LINK CUT (java/link-cut.js) — hover de links, CTA y cards: el texto se corta en 3 franjas
    horizontales que se deslizan en cascada; una copia entra desde la izquierda.
    ══════════════════════════════════════════════════════════════════════════ */
+/* La tinta de una letra puede salir de su caja (espaciado negativo, descendentes).
+   Por eso la ventana tiene un aire a cada lado (--lk-air) y la copia espera más
+   lejos que ese aire (--lk-gap): nunca asoma un pedazo antes del texto ni se
+   recorta la última letra. Arriba y abajo no se recorta. */
 .lk-on {
+    --lk-air: 0.1em;
+    --lk-gap: 0.3em;
     position: relative;
     display: inline-block;
-    overflow: hidden;
+    box-sizing: content-box;
+    padding: 0 var(--lk-air);
+    margin: 0 calc(-1 * var(--lk-air));
+    overflow: hidden;                       /* navegadores sin overflow: clip */
     vertical-align: bottom;
     white-space: nowrap;
 }
+@supports (overflow: clip) { .lk-on { overflow: visible; overflow-x: clip; } }
 .lk-b { display: block; }
-.lk-b2, .lk-b3 { position: absolute; left: 0; top: 0; width: 100%; }
-.lk-b1 { clip-path: inset(-20% 0 66.4% 0); }
-.lk-b2 { clip-path: inset(33.4% 0 33.4% 0); }
-.lk-b3 { clip-path: inset(66.4% 0 -20% 0); }
+.lk-b2, .lk-b3 { position: absolute; left: var(--lk-air); top: 0; }
+/* Quieto: el texto entero. Los cortes aparecen solo mientras se mueve (.lk-mv) */
+.lk-host:not(.lk-mv) .lk-b1 { clip-path: none; }
+.lk-host:not(.lk-mv) .lk-b2, .lk-host:not(.lk-mv) .lk-b3 { visibility: hidden; }
+/* 1px de solapamiento entre franjas: sin línea fina en las uniones */
+.lk-b1 { clip-path: inset(-40% -1em calc(66.66% - 1px) -1em); }
+.lk-b2 { clip-path: inset(33.33% -1em calc(33.33% - 1px) -1em); }
+.lk-b3 { clip-path: inset(66.66% -1em -40% -1em); }
 .lk-r {
     position: relative;
     display: inline-block;
     transition: transform 0.62s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.lk-c { position: absolute; top: 0; right: 100%; }
+.lk-c { position: absolute; top: 0; right: calc(100% + var(--lk-gap)); }
 .lk-ln { display: block; width: fit-content; max-width: 100%; }   /* textos de varias líneas: cada línea es un corte (al ancho de su texto) */
 /* --lk-d: retraso por texto/línea (JS) → en una card los textos se cortan en cascada */
 .lk-b1 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.1s); }   /* al salir: de abajo hacia arriba */
 .lk-b2 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.05s); }
 .lk-b3 .lk-r { transition-delay: var(--lk-d, 0s); }
-.lk-hot .lk-r { transform: translate3d(100%, 0, 0); }
+.lk-hot .lk-r { transform: translate3d(calc(100% + var(--lk-gap)), 0, 0); }
 .lk-hot .lk-b1 .lk-r { transition-delay: var(--lk-d, 0s); }          /* al entrar: de arriba hacia abajo */
 .lk-hot .lk-b3 .lk-r { transition-delay: calc(var(--lk-d, 0s) + 0.1s); }
 

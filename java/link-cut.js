@@ -10,6 +10,8 @@
        (imagen o texto) y se cortan título, etiquetas y bajada, uno tras otro.
      · Textos de varias líneas: cada línea es un corte.
      · [data-cut]: el mismo efecto en textos que no son links (la frase de la home).
+     · Los cortes existen solo mientras el texto se mueve (.lk-mv); quieto, es
+       el texto entero: sin fragmentos sueltos ni líneas en las uniones.
      · Se arma recién en el primer hover (así no choca con los reveals ni con
        i18n); si cambia el idioma o el ancho, se vuelve a armar.
      · Solo con mouse; respeta "reducir movimiento"; las copias son aria-hidden.
@@ -121,8 +123,17 @@
             if (t._lkBuilt) d += 0.04;
         });
         if (fresh) void host.offsetWidth;          // estado inicial calculado → la transición corre
-        host.classList.add('lk-hot');
+        host._lkMs = 0.62 + 0.1 + d + 0.2;         // duración + cascada (ver --lk-d) + colchón, en segundos
+        move(host, true);
     }
+
+    function move(host, hot) {
+        clearTimeout(host._lkTm);
+        host.classList.add('lk-mv');
+        host.classList.toggle('lk-hot', hot);
+        host._lkTm = setTimeout(function () { host.classList.remove('lk-mv'); }, (host._lkMs || 1) * 1000);
+    }
+    function disarm(host) { if (host.classList.contains('lk-hot')) move(host, false); }
 
     function init() {
         document.querySelectorAll('a[href], button, [data-cut]').forEach(function (a) {
@@ -139,9 +150,9 @@
             host._lkOn = true;
             host.classList.add('lk-host');
             host.addEventListener('pointerenter', function () { arm(host); });
-            host.addEventListener('pointerleave', function () { host.classList.remove('lk-hot'); });
+            host.addEventListener('pointerleave', function () { disarm(host); });
             host.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) arm(host); });
-            host.addEventListener('focusout', function () { host.classList.remove('lk-hot'); });
+            host.addEventListener('focusout', function () { disarm(host); });
         });
     }
 

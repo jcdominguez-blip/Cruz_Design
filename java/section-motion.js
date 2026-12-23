@@ -33,6 +33,8 @@
     // text-reveal-2027: el hover en franjas (link-cut.js) lo sabe rearmar.
     function split(el, byChar) {
         var out = [], text = el.textContent.replace(/\s+/g, ' ').trim();
+        el.textContent = text;
+        var pos = byChar ? charLefts(el.firstChild) : null, fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
         el.textContent = '';
         text.split(' ').forEach(function (w, k) {
             if (k) el.appendChild(document.createTextNode(' '));
@@ -43,8 +45,30 @@
                 m.appendChild(s); out.push(s);
             });
             el.appendChild(m);
+            if (pos) { kern(m, pos.slice(n, n + m.childNodes.length), fs); n += m.childNodes.length + 1; }
         });
         return out;
+    }
+
+    // Al separar un texto en letras se pierde el kerning y queda más ancho. Se mide
+    // dónde caía cada letra y se la devuelve a su lugar (en em: sirve a todo tamaño).
+    function charLefts(node) {
+        var r = document.createRange(), i = 0;
+        return Array.from(node.data).map(function (c) {
+            r.setStart(node, i); i += c.length; r.setEnd(node, i);
+            return r.getBoundingClientRect().left;
+        });
+    }
+    function kern(word, lefts, fs) {
+        var c = word.children, acc = 0;
+        if (!word.offsetWidth) return;
+        var now = [].map.call(c, function (s) { return s.getBoundingClientRect().left; });
+        for (var k = 1; k < c.length; k++) {
+            var want = (lefts[k] - lefts[0]) - (now[k] - now[0]), m = want - acc;
+            if (Math.abs(m) > fs * 0.25) return;                 // medida inválida (salto de línea): se deja como está
+            acc = want;
+            if (Math.abs(m) > 0.01) c[k].style.marginLeft = (m / fs).toFixed(4) + 'em';
+        }
     }
 
     function title(el) {
