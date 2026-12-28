@@ -188,8 +188,9 @@
 
     /* ── KEY VISUAL DEL HERO ────────────────────────────────────────────
        Toma el lugar de la esfera wireframe. Entra en franjas junto con el
-       titular y después "respira" con cortes suaves cada tanto (solo
-       desplazamientos en X; el círculo no se deforma). */
+       titular y después se corta de formas distintas: en una parte, dos,
+       tres, varias o muchas franjas finas (solo desplazamientos en X: la
+       silueta circular se conserva siempre). */
     function makeStrips(container, D, N) {
         container.style.width = container.style.height = D + 'px';
         container.innerHTML = '';
@@ -221,8 +222,11 @@
         // Enorme: el círculo visible mide un poco más que el alto de la pantalla y
         // sale por el borde derecho y por abajo (posición: css/home-2027.css).
         const D = Math.round((narrow ? Math.min(vw * 1.02, vh * 0.52) : Math.min(vh * 1.03, vw * 0.62)) / VIS);
-        const N = narrow ? 14 : 22;
+        const N = narrow ? 32 : 52;                      // franjas finas: permiten cualquier corte
         const strips = makeStrips(box, D, N);
+        // Para entrar y salir las franjas viajan agrupadas en ROWS filas.
+        const ROWS = narrow ? 14 : 22;
+        strips.forEach((s, i) => { s._row = Math.floor(i * ROWS / N); });
         box.classList.add('is-ready');
         if (!gsap) return;
         if (reduce) { gsap.set(strips, { x: 0 }); return; }
@@ -231,13 +235,13 @@
         // nunca aparece de la nada detrás del titular.
         const r = box.getBoundingClientRect();
         const fromL = -r.right - 24, fromR = vw - r.left + 24;
-        gsap.set(strips, { x: (i) => (i % 2 ? fromR : fromL) });
+        gsap.set(strips, { x: (i, s) => (s._row % 2 ? fromR : fromL) });
         // Sale recién cuando la imagen está lista: si no, aparecería de golpe.
         let armed = false;
         const arm = () => {
             if (armed) return;
             armed = true;
-            gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.04, from: 'center' },
+            gsap.to(strips, { x: 0, duration: 1.5, ease: 'expo.out', stagger: (i, s) => Math.abs(s._row - (ROWS - 1) / 2) * 0.04,
                               delay: instant ? 0.1 : 0.35, onComplete: breathe });
         };
         const pic = new Image();
@@ -245,21 +249,61 @@
         pic.src = KV_SRC;
         setTimeout(arm, 2500);
 
-        // "Respira": cada tanto el círculo se desarma en tres cortes y se vuelve a
-        // armar. Cada vez lo hace al revés que la anterior (espejo), así nunca
-        // es el mismo movimiento dos veces seguidas.
+        // Los cortes: el círculo pasa por dos formas distintas y se vuelve a armar.
+        // Se recorren todas en orden cambiante antes de repetir una, y cada vez
+        // varían la altura de los cortes, el lado y el recorrido.
         function breathe() {
-            const third = Math.round(N / 3);
-            let dir = 1, loop = null, first = true;
-            function cycle() {
-                const d = dir;
+            const rnd = gsap.utils.random;
+            const TOP = Math.round(N * (1 - VIS) / 2), H = N - 2 * TOP;   // franjas donde hay círculo
+            const MAX = 0.072;                                           // recorrido base (× D): se sigue leyendo el círculo
+            // Hacia la izquierda está el texto → recorrido corto; hacia la derecha, más largo.
+            const px = (v) => v * D * (v < 0 ? 0.65 : 1.5);
+
+            // Reparte el alto visible en partes (pesos con algo de azar) → índice de corte de cada una
+            const cuts = (weights) => {
+                const w = weights.map((v) => v * rnd(0.75, 1.25)), sum = w.reduce((p, c) => p + c, 0);
+                let acc = 0;
+                return w.map((v) => { acc += v; return TOP + Math.round(acc / sum * H); });
+            };
+            // Partes de arriba hacia abajo, con su desplazamiento → posición de cada franja
+            const parts = (ends, shift) => {
+                const out = [];
+                let k = 0;
+                for (let i = 0; i < N; i++) {
+                    while (k < ends.length - 1 && i >= ends[k]) k++;
+                    out.push({ x: px(shift[k]), k });
+                }
+                return out;
+            };
+            const zigzag = (n, d, min, max) => Array.from({ length: n }, (_, k) => (k % 2 ? 1 : -1) * d * rnd(min, max));
+
+            const FORMS = {
+                una: (d) => parts(cuts(rnd([[3, 2, 4], [4, 2, 3], [2, 3, 4], [5, 1.4, 3]])), [0, d * MAX, 0]),
+                dos: (d) => parts(cuts(rnd([[1, 1], [2, 3], [3, 2]])), [-d * rnd(0.035, 0.055), d * rnd(0.035, 0.055)]),
+                tres: (d) => parts(cuts(rnd([[1, 1, 1], [2, 3, 2], [3, 2, 3]])), zigzag(3, d, 0.035, 0.065)),
+                varias: (d) => { const n = rnd([5, 6, 7]); return parts(cuts(Array.from({ length: n }, () => rnd(0.6, 1.8))), zigzag(n, d, 0.018, 0.062)); },
+                muchas: (d) => { const n = Math.round(H * 0.72); return parts(cuts(Array.from({ length: n }, () => rnd(0.5, 1.6))), zigzag(n, d, 0.004, 0.05)); }
+            };
+            let bag = ['muchas', 'dos', 'varias', 'una', 'tres'], last = null, dir = 1, loop = null, first = true;
+            const next = () => {
+                if (!bag.length) {
+                    bag = gsap.utils.shuffle(Object.keys(FORMS));
+                    if (bag[0] === last) bag.push(bag.shift());
+                }
+                last = bag.shift();
                 dir = -dir;
-                const tl = gsap.timeline({ delay: first ? 2.5 : 3.2, onComplete: cycle });
+                return FORMS[last](dir);
+            };
+            const go = (tl, form, at) => {
+                const n = form[N - 1].k + 1, step = Math.min(0.07, 0.36 / n);   // de arriba hacia abajo, en cascada
+                tl.to(strips, { x: (i) => form[i].x, duration: 0.85, ease: 'power3.inOut', stagger: (i) => form[i].k * step }, at);
+            };
+            function cycle() {
+                const tl = gsap.timeline({ delay: first ? 1.2 : 1.8, onComplete: cycle });
                 first = false;
-                tl.to(strips.slice(0, third),        { x: -D * 0.075 * d, duration: 0.7, ease: 'power3.inOut' }, 0)
-                  .to(strips.slice(third, N - third), { x:  D * 0.05 * d, duration: 0.7, ease: 'power3.inOut' }, 0.06)
-                  .to(strips.slice(N - third),        { x: -D * 0.03 * d, duration: 0.7, ease: 'power3.inOut' }, 0.12)
-                  .to(strips, { x: 0, duration: 0.9, ease: 'expo.inOut', stagger: { each: 0.02, from: d > 0 ? 'edges' : 'center' } }, 1.6);
+                go(tl, next(), 0);
+                go(tl, next(), 2.5);
+                tl.to(strips, { x: 0, duration: 1, ease: 'expo.inOut', stagger: { amount: 0.4, from: dir > 0 ? 'edges' : 'center' } }, 5);
                 loop = tl;
                 if (document.body.classList.contains('hero-covered')) tl.pause();
             }
@@ -285,6 +329,9 @@
         setTimeout(launch, 1500);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-    else start();
+    // Este script es "defer": GSAP y hero-2027.js cargan después. Se espera a
+    // DOMContentLoaded (ya corrieron todos); si no, con la imagen en caché la intro
+    // arrancaba sin GSAP y el círculo quedaba quieto.
+    if (document.readyState === 'complete') start();
+    else document.addEventListener('DOMContentLoaded', start, { once: true });
 })();

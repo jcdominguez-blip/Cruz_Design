@@ -74,11 +74,13 @@
         var arm = function () {
             var strips = box ? box.querySelectorAll('.kv-strip') : [];
             if (!strips.length) return false;
+            var rows = strips[strips.length - 1]._row;
             var r = box.getBoundingClientRect();
             var L = -(r.right + 40) / r.width * 100, R = (innerWidth - r.left + 40) / r.width * 100;
             gsap.to(strips, {
-                xPercent: function (i) { return i % 2 ? R : L; },
-                ease: 'power2.in', stagger: { amount: 0.25, from: 'end' }, duration: 0.75,
+                xPercent: function (i, s) { return s._row % 2 ? R : L; },
+                ease: 'power2.in', duration: 0.75,
+                stagger: function (i, s) { return (1 - s._row / rows) * 0.25; },          // sale primero la de abajo
                 scrollTrigger: { trigger: spacer, start: 'top top', end: 'bottom 45%', scrub: 0.4 }
             });
             return true;
