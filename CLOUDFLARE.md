@@ -50,7 +50,8 @@ A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL d
 - Servidores DNS actuales: `ns1.donweb.com` y `ns2.donweb.com`. Sin DNSSEC.
 - Correo: el estudio usa Gmail; los registros de mail de Donweb se copian igual, por las dudas.
 - Formularios: van por servicios externos (Formspree / FormSubmit), no dependen del hosting.
-- Los 16 registros DNS están en `cloudflare-dns.zone`, comparados uno por uno con Donweb.
+- Los 17 registros DNS están en `cloudflare-dns.zone`, comparados con la zona completa del panel de Donweb
+  (`esdkim._domainkey` no lo detecta la importación automática de Cloudflare: se agrega a mano).
 
 ## Etapa B — Preparación (la web sigue en Donweb, nadie nota nada)
 

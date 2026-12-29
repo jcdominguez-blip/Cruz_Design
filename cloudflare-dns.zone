@@ -12,6 +12,7 @@ ftp            14400 IN A     200.58.111.113
 ftp            14400 IN AAAA  2800:6c0:2::c:277
 autodiscover   14400 IN CNAME cruzestudio.com.ar.
 autoconfig     14400 IN CNAME cruzestudio.com.ar.
+esdkim._domainkey 14400 IN CNAME dkim.mkt.ferozo.com.
 @              14400 IN MX    0 mail.cruzestudio.com.ar.
 @              14400 IN MX    20 mx1.cruzestudio.com.ar.
 @              14400 IN TXT   "google-site-verification=avHwWFY25Z2Hx8XpGCI8G9pr-LtK6t2sc4y_2MuH3Yo"
