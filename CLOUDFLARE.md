@@ -42,27 +42,43 @@ La configuración está en `wrangler.jsonc`. El newsletter no se usa, así que
 
 A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL de vista previa.
 
-## Etapa B — Antes de cambiar el dominio
+## Situación del dominio (relevada el 29/12/2026)
 
-- [ ] **Backup completo del hosting** por FTP o desde el panel de Donweb (incluye `suscribir.php`).
-- [ ] **Correo**: revisar en Donweb si hay casillas `@cruzestudio.com.ar`. Si las hay, configurar
-      Cloudflare Email Routing (gratis) para reenviarlas a Gmail antes del cambio.
-- [ ] Anotar **todos los registros DNS** actuales en Donweb (A, CNAME, MX, TXT de Google, etc.).
-- [ ] Renovar el dominio (vence el 21/01). Conviene ver en nic.ar quién es el titular y si sale
-      más barato renovar ahí directo.
+- **Titular en NIC.ar: DATTATEC.COM S.R.L. (Donweb)**, no el estudio. Por eso la renovación
+  (vence el **21/01/2027**) y el cambio de servidores DNS se hacen desde el panel de Donweb,
+  no desde nic.ar. Conviene pedirle a Donweb el pase de titularidad al CUIT del estudio.
+- Servidores DNS actuales: `ns1.donweb.com` y `ns2.donweb.com`. Sin DNSSEC.
+- Correo: el estudio usa Gmail; los registros de mail de Donweb se copian igual, por las dudas.
+- Formularios: van por servicios externos (Formspree / FormSubmit), no dependen del hosting.
+- Los 16 registros DNS están en `cloudflare-dns.zone`, comparados uno por uno con Donweb.
 
-## Etapa C — Cambiar el dominio (el día del cambio)
+## Etapa B — Preparación (la web sigue en Donweb, nadie nota nada)
 
-1. Cloudflare → **Add a domain** → `cruzestudio.com.ar` → plan **Free**. Revisar que se hayan
-   importado los registros DNS anotados (sobre todo MX y TXT).
-2. En **nic.ar** (con clave fiscal del titular) → el dominio → **Delegaciones**: reemplazar los
-   servidores de Donweb por los dos que indica Cloudflare. Puede tardar unas horas en propagarse.
-3. En el Worker `cruzestudio` → **Settings → Domains & Routes → Add → Custom domain**: agregar `www.cruzestudio.com.ar` y `cruzestudio.com.ar`.
-4. Canónico `https://www.`:
-   - SSL/TLS → Edge Certificates → **Always Use HTTPS**: activado.
-   - Rules → **Redirect Rules** → plantilla "Redirect from root to www" (301), conservando la ruta y la query.
-5. Verificar: `cruzestudio.com.ar/trabajos` → redirige a `https://www.cruzestudio.com.ar/trabajos`.
-6. Google Search Console: enviar de nuevo `https://www.cruzestudio.com.ar/sitemap.xml`.
+- [ ] **Renovar el dominio** en Donweb antes del 21/01.
+- [ ] **Backup del hosting** (FTP o panel de Donweb), incluido `suscribir.php`.
+- [ ] **Cloudflare → Add a domain** → `cruzestudio.com.ar` → plan **Free**. Un dominio Free
+      pendiente se borra solo a los 28 días si no se completa el paso de Donweb.
+- [ ] **Registros DNS** = los de `cloudflare-dns.zone`, **todos con la nube gris (DNS only)**.
+- [ ] **Rutas del Worker** `cruzestudio`: `www.cruzestudio.com.ar/*` y `cruzestudio.com.ar/*`.
+      Con la nube gris no hacen nada: quedan armadas esperando.
+- [ ] **Redirect Rule** `cruzestudio.com.ar` → `https://www.cruzestudio.com.ar` (301, conserva
+      ruta y query) y **Always Use HTTPS** activado.
+- [ ] **Donweb → dominio → servidores DNS**: reemplazar los dos de Donweb por los dos que asigna
+      Cloudflare. Recién acá se toca el dominio; como los registros son iguales, la web se sigue
+      viendo desde Donweb. Tarda hasta 24 h.
+- [ ] Zona **Active** y certificado (Universal SSL) **Active** en Cloudflare.
+
+## Etapa C — El click
+
+Cloudflare → DNS → pasar a **nube naranja (Proxied)** `cruzestudio.com.ar` (A y AAAA) y `www`.
+La web pasa a salir de Cloudflare en unos 5 minutos, sin esperar propagación.
+
+- **Volver atrás:** las mismas nubes a gris. Vuelve a Donweb mientras el hosting siga pago.
+- `mail`, `mx1`, `ftp`, `autodiscover` y `autoconfig` quedan **siempre** en gris.
+- Sale lo que esté publicado en el Worker (rama `propuesta-mejoras-2026`). El diseño 2027 se
+  publica aparte, antes o después del click.
+- Después: verificar `cruzestudio.com.ar/trabajos` → `https://www.cruzestudio.com.ar/trabajos`,
+  enviar un formulario de prueba y reenviar el sitemap en Search Console.
 
 ## Etapa D — Dar de baja Donweb
 

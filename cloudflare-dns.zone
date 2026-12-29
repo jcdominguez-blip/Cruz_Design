@@ -1,0 +1,20 @@
+; Zona DNS de cruzestudio.com.ar — copia exacta de la de Donweb (29/12/2026).
+; Se importa en Cloudflare con la nube GRIS (DNS only): la web sigue en Donweb
+; hasta el día de la mudanza. Ver CLOUDFLARE.md, etapa C.
+$ORIGIN cruzestudio.com.ar.
+@                300 IN A     200.58.111.113
+@                300 IN AAAA  2800:6c0:2::c:277
+www              300 IN CNAME cruzestudio.com.ar.
+mail           14400 IN A     200.58.111.113
+mail           14400 IN AAAA  2800:6c0:2::c:277
+mx1            14400 IN A     200.58.122.206
+ftp            14400 IN A     200.58.111.113
+ftp            14400 IN AAAA  2800:6c0:2::c:277
+autodiscover   14400 IN CNAME cruzestudio.com.ar.
+autoconfig     14400 IN CNAME cruzestudio.com.ar.
+@              14400 IN MX    0 mail.cruzestudio.com.ar.
+@              14400 IN MX    20 mx1.cruzestudio.com.ar.
+@              14400 IN TXT   "google-site-verification=avHwWFY25Z2Hx8XpGCI8G9pr-LtK6t2sc4y_2MuH3Yo"
+@              14400 IN TXT   "v=spf1 include:comp.hostmar.com include:esmsv.hostmar.com -all"
+_dmarc         14400 IN TXT   "v=DMARC1; p=none"
+mail._domainkey 14400 IN TXT   "v=DKIM1; g=*; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoD/qV4TSJXlizTCC8tSBRwvMzLKtUSZDezxlJOldPCL/NWID29Oax7Cy5iQFV8A8sCMtEKMbz7q28QKg/7FYEJOWTl0mROim5rArodpa3/e6pg65JRI3K3NcyCAWNLcEKP7Lwrkjfyerg5BZpMuQGHBC53RIPdtiU2fm3+pnDEpQVpQwT1ik6TyBB2Hc" "F885hA+mFvC5vAqrm3abBnu/aIO5gZ7dlyjlL53QX5xiqi0p/Fu57+6hzrAyOBsO/O4CzAsBf0LmPg3ANTnfUdnAT7bpMbow6oftRXCdjVr02hxJiq5axnZFGtUSS3JZ9n3ILCFRqL2kxpIlVROGOxstywIDAQAB"
