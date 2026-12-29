@@ -42,7 +42,14 @@ La configuración está en `wrangler.jsonc`. El newsletter no se usa, así que
 
 A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL de vista previa.
 
-## Situación del dominio (relevada el 29/12/2026)
+## Estado: mudanza hecha el 29/12/2026
+
+`www.cruzestudio.com.ar` sale de Cloudflare con el diseño 2027. **Todo push a `propuesta-mejoras-2026`
+se publica en la web en línea.** Las etapas B y C quedan como registro de lo que se hizo.
+Pendiente: confirmar en NIC.ar la renovación del dominio, backup del hosting, probar un formulario,
+reenviar el sitemap en Search Console y la etapa D.
+
+## Situación del dominio (relevada el 29/12/2026, antes de la mudanza)
 
 - **Titular en NIC.ar: DATTATEC.COM S.R.L. (Donweb)**, no el estudio. Por eso la renovación
   (vence el **21/01/2027**) y el cambio de servidores DNS se hacen desde el panel de Donweb,
@@ -57,17 +64,17 @@ A partir de acá cada `git push` publica solo, y cada rama tiene su propia URL d
 
 - [ ] **Renovar el dominio** en Donweb antes del 21/01.
 - [ ] **Backup del hosting** (FTP o panel de Donweb), incluido `suscribir.php`.
-- [ ] **Cloudflare → Add a domain** → `cruzestudio.com.ar` → plan **Free**. Un dominio Free
+- [x] **Cloudflare → Add a domain** → `cruzestudio.com.ar` → plan **Free**. Un dominio Free
       pendiente se borra solo a los 28 días si no se completa el paso de Donweb.
-- [ ] **Registros DNS** = los de `cloudflare-dns.zone`, **todos con la nube gris (DNS only)**.
-- [ ] **Rutas del Worker** `cruzestudio`: `www.cruzestudio.com.ar/*` y `cruzestudio.com.ar/*`.
+- [x] **Registros DNS** = los de `cloudflare-dns.zone`, **todos con la nube gris (DNS only)**.
+- [x] **Rutas del Worker** `cruzestudio`: `www.cruzestudio.com.ar/*` y `cruzestudio.com.ar/*`.
       Con la nube gris no hacen nada: quedan armadas esperando.
-- [ ] **Redirect Rule** `cruzestudio.com.ar` → `https://www.cruzestudio.com.ar` (301, conserva
+- [x] **Redirect Rule** `cruzestudio.com.ar` → `https://www.cruzestudio.com.ar` (301, conserva
       ruta y query) y **Always Use HTTPS** activado.
-- [ ] **Donweb → dominio → servidores DNS**: reemplazar los dos de Donweb por los dos que asigna
+- [x] **Donweb → dominio → servidores DNS**: reemplazar los dos de Donweb por los dos que asigna
       Cloudflare. Recién acá se toca el dominio; como los registros son iguales, la web se sigue
       viendo desde Donweb. Tarda hasta 24 h.
-- [ ] Zona **Active** y certificado (Universal SSL) **Active** en Cloudflare.
+- [x] Zona **Active** y certificado (Universal SSL) **Active** en Cloudflare.
 
 ## Etapa C — El click
 
