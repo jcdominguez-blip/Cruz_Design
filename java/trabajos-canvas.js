@@ -27,9 +27,9 @@
     })();
     // Micro-copy de la galería según idioma.
     var CX_UI = {
-        es: { clientPre: '[ CLIENTE: ', clientPost: ' ]', soundOn: 'sí', soundOff: 'no',
+        es: { clientPre: '[ Cliente: ', clientPost: ' ]', soundOn: 'sí', soundOff: 'no',
               hintDrag: 'arrastrá para explorar <em>↔</em>', hintSwipe: 'deslizá para explorar <em>↔</em>' },
-        en: { clientPre: '[ CLIENT: ', clientPost: ' ]', soundOn: 'on', soundOff: 'off',
+        en: { clientPre: '[ Client: ', clientPost: ' ]', soundOn: 'on', soundOff: 'off',
               hintDrag: 'drag to explore <em>↔</em>', hintSwipe: 'swipe to explore <em>↔</em>' }
     }[CX_LANG];
 
@@ -71,7 +71,7 @@
           desc: 'Articulamos una identidad y estrategia de contenido que aleja a la marca del clásico bodegón, posicionándola como una boutique especializada de alto valor percibido.',
           ficha: ['Branding', 'Estrategia de Contenido', '2024'] },
         { num: '03', img: '/img/cover-suuam.webp', href: '/suuam',
-          client: 'SUUAM®',
+          client: 'Suuam®',
           title: 'Interfaz de confianza para transformar la asistencia vehicular.',
           desc: 'Diseñamos un entorno digital estructurado que transmite seguridad inmediata y respaldo tecnológico, optimizando la experiencia de los usuarios en situación de emergencia.',
           ficha: ['UX/UI', 'Product', '2024'] },
@@ -86,7 +86,7 @@
           desc: 'Transformamos un legado de peso histórico en un ecosistema visual y digital ágil, acercando los beneficios y servicios al usuario mediante una interfaz contemporánea.',
           ficha: ['Branding', 'App', '2023'] },
         { num: '06', img: '/img/header-rovex.webp', href: '/rovex',
-          client: 'ROVEX',
+          client: 'Rovex',
           title: 'Solidez gráfica industrial para el mercado de maquinaria pesada.',
           desc: 'Construimos una identidad corporativa que proyecta fuerza y continuidad operativa, posicionando a la marca como el socio técnico definitivo frente a la competencia.',
           ficha: ['Branding', 'Diseño Web', '2026'] },
@@ -431,7 +431,7 @@
         var ficha = document.getElementById('cg-info-ficha');
         var link = document.getElementById('cg-info-link');
         if (num) num.textContent = project.num;
-        if (client) client.textContent = CX_UI.clientPre + project.client.toUpperCase() + CX_UI.clientPost;
+        if (client) client.textContent = CX_UI.clientPre + project.client + CX_UI.clientPost;
         if (title) title.textContent = project.title;
         if (ficha) ficha.textContent = project.ficha.join('  ·  ');
         if (link) link.setAttribute('href', project.href);

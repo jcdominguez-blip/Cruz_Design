@@ -12,7 +12,7 @@
    lead            20            18    Plex Sans 400   bajada (una por sección)
    body            17            16    Plex Sans 400   lectura
    small           14            14    Plex Sans 500   etiquetas, botones, notas
-   label           12.5          12    Plex Sans 500   rótulo en mayúsculas (mínimo: 12px)
+   label           12.5          12    Plex Sans 500   rótulo (mínimo: 12px)
 
    Proporción entre niveles de título: √2 (1,41) en desktop y 4/3 en celular.
    Los títulos también miran el alto de la pantalla: en notebooks bajas achican
@@ -42,6 +42,11 @@
 /* Los fragmentos internos (palabras de los reveals, franjas del hover, negritas)
    llevan la familia de SU texto. style.css la fijaba en Geist para todo (*). */
 :where(span, strong, em, b, i, small, mark, sup, sub) { font-family: inherit; }
+
+/* La identidad 2027 no usa caja alta en ningún texto: anula cualquier
+   text-transform viejo. Los textos se escriben en caja baja; solo las siglas
+   (UX/UI, SEO) van en mayúsculas. */
+*, *::before, *::after { text-transform: none !important; }
 
 /* ── 1 · DISPLAY ──────────────────────────────────────────────────────── */
 #hero-text h1.hero-statement, #hero-text .hs-inner,
@@ -163,10 +168,9 @@
     font-weight: 500 !important;
     font-size: var(--fs-label) !important;
     line-height: 1.4 !important;
-    letter-spacing: 0.06em !important;
-    text-transform: uppercase !important;
+    letter-spacing: 0 !important;
 }
-.we-ribbon-text { line-height: 1 !important; letter-spacing: 0.02em !important; text-transform: none !important; }
+.we-ribbon-text { line-height: 1 !important; letter-spacing: 0 !important; }
 
 /* ══ TONO DE LECTURA ══════════════════════════════════════════════════════ */
 .proceso-lead, .pstep-desc, .golden-desc, .about-origin-sec, .cs-lead, .cs-hint, .cs-aside-reassure,

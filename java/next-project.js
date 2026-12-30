@@ -18,7 +18,7 @@
         { slug: 'espacio-maisha',    name: 'Espacio Maisha',           img: '/img/casos/espacio-maisha/maisha-cuaderno.webp' },
         { slug: 'sc',                name: 'San Cristóbal',            img: '/img/cover-sc.webp' },
         { slug: 'rovex',             name: 'Rovex',                    img: '/img/rovex-index.webp' },
-        { slug: 'suuam',             name: 'SUUAM',                    img: '/img/cover-suuam.webp' },
+        { slug: 'suuam',             name: 'Suuam',                    img: '/img/cover-suuam.webp' },
         { slug: 'union-ferroviaria', name: 'Unión Ferroviaria',        img: '/img/cover-union.webp' },
         { slug: 'estacion-sur',      name: 'Estación Sur Vinos',       img: '/img/estacion-sur-img-1.webp' },
         { slug: 'pinta-gaucha',      name: 'Pinta Gaucha',             img: '/img/nueva-img-pinta-01.webp' },
