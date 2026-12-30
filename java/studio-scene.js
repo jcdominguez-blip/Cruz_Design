@@ -43,12 +43,33 @@
     }
     buildOrb();
 
-    // El video solo corre cuando se ve.
+    // Pantalla más alta que ancha → video vertical; si no, horizontal. Se baja uno
+    // solo, y si se gira el celular se cambia sin perder el momento del video.
+    if (video && video.hasAttribute('data-video-h')) {
+        var tall = matchMedia('(max-aspect-ratio: 1/1)');
+        var pick = function () {
+            var k = tall.matches ? 'v' : 'h', t = video.currentTime, on = !video.paused;
+            video.poster = video.getAttribute('data-poster-' + k);
+            video.src = video.getAttribute('data-video-' + k);
+            if (t) video.addEventListener('loadedmetadata', function () { video.currentTime = t; }, { once: true });
+            if (on) { var p = video.play(); if (p) p.catch(function () {}); }
+        };
+        pick();
+        if (tall.addEventListener) tall.addEventListener('change', pick);
+    }
+
+    // El video solo corre cuando se ve: la primera vez se ve desde el principio.
     if (video && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (e) {
-            if (e[0].isIntersecting) { var p = video.play(); if (p) p.catch(function () {}); }
+        var seen = false;
+        var sync = function () {
+            if (seen) { var p = video.play(); if (p) p.catch(function () {}); }
             else video.pause();
-        }, { rootMargin: '20% 0px' }).observe(stage);
+        };
+        new IntersectionObserver(function (e) {
+            seen = e[e.length - 1].isIntersecting;           // con scroll rápido llegan varias: vale la última
+            sync();
+        }, { rootMargin: '-2% 0px' }).observe(stage);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && seen) sync(); });
     }
 
     var gsap = window.gsap;

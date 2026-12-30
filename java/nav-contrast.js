@@ -10,7 +10,9 @@
  *   · el brillo real de la foto / video que pase por detrás (muestreo en canvas).
  * Clases: body.nav-logo-light (marca) y body.nav-light (toggle + idioma).
  * Sigue midiendo un momento después del scroll, porque algunos fondos cambian
- * de color con transición (home).
+ * de color con transición (home). Si lo que hay detrás es un video corriendo,
+ * mide todo el tiempo: el video cambia de color aunque nadie scrollee.
+ * [data-nav-media]: contenedor cuyo video interior no recibe el puntero.
  *
  * Videos de Vimeo: el navegador no deja leer sus píxeles, así que mientras hay uno
  * detrás la navbar se invierte sola contra la imagen (body.nav-blend).
@@ -29,6 +31,7 @@
         var body = document.body;
         var logo = nav.querySelector('.logo-vectorial') || nav.querySelector('.logo');
         var toggle = nav.querySelector('.nav-toggle');
+        var live = false;         // ¿hay un video corriendo detrás?
         var cv = document.createElement('canvas');
         cv.width = cv.height = 6;
         var cx = cv.getContext('2d', { willReadFrequently: true });
@@ -85,7 +88,9 @@
             for (var i = 0; i < stack.length; i++) {
                 var el = stack[i];
                 if (nav.contains(el)) continue;
+                if (el.hasAttribute('data-nav-media')) el = el.querySelector('video, img') || el;
                 if (el.tagName === 'IMG' || el.tagName === 'VIDEO') {
+                    if (el.tagName === 'VIDEO' && !el.paused) live = true;
                     var l = mediaLum(el, x, y);
                     if (l !== null) return l;
                 }
@@ -111,6 +116,7 @@
         }
 
         function recompute() {
+            live = false;
             var forced = body.getAttribute('data-nav-force');
             if (forced) {
                 body.classList.toggle('nav-light', forced === 'light');
@@ -127,11 +133,13 @@
         }
 
         // Durante el scroll y un rato después (fondos que cambian con transición).
-        var until = 0, running = false;
+        var until = 0, running = false, watch = 0;
         function loop() {
             recompute();
-            if (performance.now() < until) requestAnimationFrame(loop);
-            else running = false;
+            if (performance.now() < until) { requestAnimationFrame(loop); return; }
+            running = false;
+            clearTimeout(watch);
+            if (live) watch = setTimeout(function () { if (!running) loop(); }, 180);
         }
         function kick(ms) {
             until = Math.max(until, performance.now() + (ms || 1300));

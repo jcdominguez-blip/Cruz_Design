@@ -121,7 +121,10 @@ body.scene-on .is-scene .studio-stage { background: var(--paper); }
 .is-scene .mf { visibility: hidden; }
 body.scene-on .is-scene .mf { visibility: visible; }
 body.scene-on #hero-text, body.scene-on #hero-kv { visibility: hidden !important; }
-.is-scene .studio-video-container { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+/* El contenedor recibe el puntero (el recorte limita dónde) para que
+   nav-contrast.js sepa que el video está detrás de la marca. */
+.is-scene .studio-video-container { position: absolute; inset: 0; height: 100%; }
+.is-scene .studio-video { pointer-events: none; }
 .is-scene .studio-video { will-change: transform; }
 .is-scene .mf { position: absolute; inset: 0; min-height: 0; padding-block: clamp(28px, 5vh, 70px); }
 @media (max-width: 760px) {
