@@ -74,7 +74,7 @@ window.RESUMEN_EN = {
 
   /* ── 01 CRD ── */
   'Caso 01/10': 'Case 01/10',
-  'FINANZAS &amp; INVERSIONES': 'FINANCE &amp; INVESTMENTS',
+  'Finanzas &amp; inversiones': 'Finance &amp; investments',
   'Inteligencia financiera sin ruido': 'Financial intelligence without the noise',
   'Construir claridad donde el mercado solo ofrece pantallas complejas.': 'Building clarity where the market only offers complex screens.',
   'Diseño UX/UI Web': 'UX/UI web design',
@@ -88,7 +88,7 @@ window.RESUMEN_EN = {
 
   /* ── 02 NLK ── */
   'Caso 02/10': 'Case 02/10',
-  'REAL ESTATE &amp; FINANZAS': 'REAL ESTATE &amp; FINANCE',
+  'Real estate &amp; finanzas': 'Real estate &amp; finance',
   'Ordenar la escala de un ecosistema': 'Bringing order to an ecosystem at scale',
   'Coherencia visual para un holding con más de 25 años de trayectoria.': 'Visual consistency for a holding company with over 25 years of history.',
   'Rediseño de estilo gráfico de comunicación': 'Communication style redesign',
@@ -101,7 +101,7 @@ window.RESUMEN_EN = {
 
   /* ── 03 TechFinance ── */
   'Caso 03/10': 'Case 03/10',
-  'INVERSIONES EN ECONOMÍA REAL': 'REAL ECONOMY INVESTMENTS',
+  'Inversiones en economía real': 'Real economy investments',
   'Solidez técnica para activos reales': 'Technical solidity for real assets',
   'Ajustar los fundamentos para escalar una propuesta internacional.': 'Refining the fundamentals to scale an international offering.',
   'Rediseño de estilo de comunicación': 'Communication style redesign',
@@ -114,7 +114,7 @@ window.RESUMEN_EN = {
 
   /* ── 04 Crowdium ── */
   'Caso 04/10': 'Case 04/10',
-  'PROPTECH &amp; CROWDFUNDING': 'PROPTECH &amp; CROWDFUNDING',
+  'Proptech &amp; crowdfunding': 'Proptech &amp; crowdfunding',
   'La comunidad líder, a la altura de su escala': 'The leading community, living up to its scale',
   'Diez años de trayectoria traducidos en una experiencia digital de conversión.': 'Ten years of track record turned into a conversion-driven digital experience.',
   'Diseño de estilo de comunicación': 'Communication style design',
@@ -129,7 +129,7 @@ window.RESUMEN_EN = {
 
   /* ── 05 Monotributo Fácil ── */
   'Caso 05/10': 'Case 05/10',
-  'SERVICIOS CONTABLES DIGITALES': 'DIGITAL ACCOUNTING SERVICES',
+  'Servicios contables digitales': 'Digital accounting services',
   'Sacarle el estrés a los impuestos': 'Taking the stress out of taxes',
   'Cercanía inmediata con respaldo profesional real.': 'Instant closeness with real professional backing.',
   'Estrategia de comunicación': 'Communication strategy',
@@ -142,7 +142,7 @@ window.RESUMEN_EN = {
 
   /* ── 06 Mango ── */
   'Caso 06/10': 'Case 06/10',
-  'PRODUCTO DIGITAL PARA FREELANCERS': 'DIGITAL PRODUCT FOR FREELANCERS',
+  'Producto digital para freelancers': 'Digital product for freelancers',
   'Ponerle criterio al valor del trabajo independiente': 'Bringing judgment to the value of independent work',
   'Una identidad clara y una web directa para que cotizar deje de ser un terreno incierto.': 'A clear identity and a straightforward website so quoting is no longer uncertain territory.',
   'Diseño Web': 'Web design',
@@ -160,7 +160,7 @@ window.RESUMEN_EN = {
 
   /* ── 07 Fleni Kine ── */
   'Caso 07/10': 'Case 07/10',
-  'SALUD &amp; PRODUCTO DIGITAL': 'HEALTHCARE &amp; DIGITAL PRODUCT',
+  'Salud &amp; producto digital': 'Healthcare &amp; digital product',
   'Precisión clínica en cada carga de datos': 'Clinical precision in every data entry',
   'Digitalizar el trabajo cotidiano del kinesiólogo sin sumar fricción.': 'Digitizing the physiotherapist’s daily work without adding friction.',
   'Fleni Kine es una aplicación interna desarrollada para el sector de kinesiología con un objetivo operativo concreto: reemplazar los formularios tradicionales de carga y registro de pacientes por una herramienta digital ágil, estructurada y confiable.':
@@ -172,7 +172,7 @@ window.RESUMEN_EN = {
 
   /* ── 08 Espacio Maisha ── */
   'Caso 08/10': 'Case 08/10',
-  'ORGANIZACIÓN, ADOPCIÓN Y FORMACIÓN': 'ORGANIZATION, ADOPTION AND TRAINING',
+  'Organización, adopción y formación': 'Organization, adoption and training',
   'Acompañar con calidez y respaldo institucional': 'Supporting with warmth and institutional backing',
   'Una identidad renovada para una tarea profundamente humana.': 'A renewed identity for deeply human work.',
   'Espacio Maisha es una organización dedicada al acompañamiento, asesoramiento, supervisión y dictado de cursos de formación en torno a la adopción. Su labor combina contención sensible para las familias con formación rigurosa para profesionales y equipos vinculados a la temática.':
@@ -184,7 +184,7 @@ window.RESUMEN_EN = {
 
   /* ── 09 Bears ── */
   'Caso 09/10': 'Case 09/10',
-  'FITNESS, CADENA DE CROSSFIT': 'FITNESS, CROSSFIT GYM CHAIN',
+  'Fitness, cadena de crossfit': 'Fitness, crossfit gym chain',
   'Carácter construido para la escala física': 'Character built for physical scale',
   'Una identidad de alto impacto pensada para vivir en el box y en la calle.': 'A high-impact identity designed to live in the box and on the street.',
   'Bears es una cadena de gimnasios de CrossFit con una propuesta enfocada en el entrenamiento de alta intensidad, la constancia y el sentido de pertenencia comunitaria.':
@@ -196,7 +196,7 @@ window.RESUMEN_EN = {
 
   /* ── 10 Del Plata Rafting ── */
   'Caso 10/10': 'Case 10/10',
-  'DEPORTE, MUNDIAL DE RAFTING 2026 (BRASIL)': 'SPORT, 2026 WORLD RAFTING CHAMPIONSHIP (BRAZIL)',
+  'Deporte, Mundial de Rafting 2026 (Brasil)': 'Sport, 2026 World Rafting Championship (Brazil)',
   'Representar en la élite internacional': 'Representing among the international elite',
   'Un emblema deportivo con síntesis técnica para competir en el Mundial 2026.': 'A sports emblem with technical synthesis to compete at the 2026 World Championship.',
   'Del Plata Rafting es el equipo argentino de rafting que representó al país en el Mundial de Rafting 2026 en Brasil. Un proyecto marcado por la exigencia competitiva, el trabajo coordinado en aguas rápidas y la visibilidad en un escenario deportivo internacional.':
