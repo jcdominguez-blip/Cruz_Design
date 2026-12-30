@@ -19,15 +19,17 @@
 /2026/media/*
   Cache-Control: public, max-age=31536000, immutable
 
-# CSS y JS: caché larga, se refrescan con ?v= en cada página
+# CSS y JS: 10 minutos y después se consulta si cambiaron (si no, 304 y no se bajan de nuevo).
+# Sin "immutable": mientras se propaga una publicación, un navegador podía recibir el archivo
+# viejo con el ?v= nuevo y quedárselo un año. Seguir subiendo ?v= al cambiar un archivo.
 /css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, must-revalidate
 /java/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, must-revalidate
 /2026/css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, must-revalidate
 /2026/js/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, must-revalidate
 
 # hero-lab es una página de pruebas: fuera de Google
 /hero-lab
